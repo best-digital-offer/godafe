@@ -37,6 +37,9 @@ function readLiteral(node) {
 }
 const coreTools = readLiteral(findInitializer("tools"));
 const toolExplanations = readLiteral(findInitializer("explanations"));
+const guideTitles = readLiteral(findInitializer("guides"));
+const guideSlugs = readLiteral(findInitializer("guideSlugs"));
+const guideBodies = readLiteral(findInitializer("guideBody"));
 const asliSourceText = await readFile(path.join(root, "src/asliTools.ts"), "utf8");
 const asliSource = ts.createSourceFile("asliTools.ts", asliSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const fileTools = readLiteral(findInitializer("allAsliTools", asliSource));
@@ -156,6 +159,44 @@ for (const [slug, name, description] of coreTools) {
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
+for (let index = 0; index < guideSlugs.length; index++) {
+  const slug = `guide-${guideSlugs[index]}`;
+  const titleText = guideTitles[index];
+  const body = guideBodies[index];
+  const title = `${titleText} | Godafe`;
+  const description = `${body} Compare your own connection with the Godafe internet speed test.`.slice(0, 155);
+  const canonical = `${origin}/${slug}/`;
+  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = setMeta(html, "name", "description", description);
+  html = setMeta(html, "property", "og:type", "article");
+  html = setMeta(html, "property", "og:site_name", "Godafe");
+  html = setMeta(html, "property", "og:url", canonical);
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", description);
+  html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
+  const related = ["internet-speed-test", "wifi-speed-test", "ping-test"].map((toolSlug) => `<li><a href="/${toolSlug}/">${escapeHtml(coreTools.find(([candidate]) => candidate === toolSlug)?.[1] ?? "Network tool")}</a></li>`).join("");
+  const article = `<main class="shell py-12"><p><a href="/">Home</a> / <a href="/guides/">Guides</a></p><article><h1>${escapeHtml(titleText)}</h1><p>${escapeHtml(body)}</p><h2>Put this guidance into practice</h2><p>Run more than one test under similar conditions and note the device, connection type and time. A result is one route snapshot; compare patterns instead of treating one number as a guarantee.</p><p>For troubleshooting, compare the same device over WiFi and Ethernet where possible. Pause large transfers before measuring, and avoid drawing conclusions from tests taken under very different network conditions.</p><p><a href="/internet-speed-test/">Run a free internet speed test</a> or explore these related tools:</p><ul>${related}</ul><p>Read our <a href="/methodology/">testing methodology</a> and <a href="/privacy/">privacy policy</a>.</p></article></main>`;
+  html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${article}</div>`);
+  const output = path.join(root, "dist", slug, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, html);
+}
+const toolsDirectory = `<main class="shell py-12"><p><a href="/">Home</a> / Tools</p><h1>All Internet and Network Tools</h1><p>Choose a speed test, network check, IP lookup or calculator. Each tool page explains its method and limits, including what a browser can and cannot measure.</p>${coreGroups.map(([category, items]) => `<section><h2>${escapeHtml(category)}</h2><ul>${items.map(([slug, name, description]) => `<li><a href="/${slug}/">${escapeHtml(name)}</a> — ${escapeHtml(description)}</li>`).join("")}</ul></section>`).join("")}<p>Need file and document utilities? <a href="/file-tools/">Browse file tools</a>.</p></main>`;
+let toolsHtml = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>All Internet and Network Tools | Godafe</title>");
+toolsHtml = setMeta(toolsHtml, "name", "description", "Browse Godafe internet speed tests, network diagnostics, IP lookups and bandwidth calculators with clear notes about measurement limits.");
+toolsHtml = setMeta(toolsHtml, "property", "og:url", `${origin}/tools/`);
+toolsHtml = toolsHtml.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${origin}/tools/" />`);
+toolsHtml = toolsHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${toolsDirectory}</div>`);
+await mkdir(path.join(root, "dist/tools"), { recursive: true });
+await writeFile(path.join(root, "dist/tools/index.html"), toolsHtml);
+const guideDirectory = `<main class="shell py-12"><p><a href="/">Home</a> / Guides</p><h1>Internet speed and network guides</h1><p>Plain-language explanations of speed, latency, WiFi and how to interpret browser measurements. Use a guide to choose a relevant check, then compare repeated results under similar conditions.</p><ul>${guideTitles.map((title, index) => `<li><article><h2><a href="/guide-${guideSlugs[index]}/">${escapeHtml(title)}</a></h2><p>${escapeHtml(guideBodies[index])}</p></article></li>`).join("")}</ul><p>Explore <a href="/tools/">all network tools</a> or read the <a href="/methodology/">testing methodology</a>.</p></main>`;
+let guidesHtml = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>Internet Speed and Network Guides | Godafe</title>");
+guidesHtml = setMeta(guidesHtml, "name", "description", "Practical guides to internet speed, download and upload, ping, WiFi, Ethernet and speed test results.");
+guidesHtml = setMeta(guidesHtml, "property", "og:url", `${origin}/guides/`);
+guidesHtml = guidesHtml.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${origin}/guides/" />`);
+guidesHtml = guidesHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${guideDirectory}</div>`);
+await mkdir(path.join(root, "dist/guides"), { recursive: true });
+await writeFile(path.join(root, "dist/guides/index.html"), guidesHtml);
 const fileGuide = (slug, name, description) => {
   let how;
   if (pdfTools.includes(slug)) {
@@ -257,7 +298,7 @@ const legacyOutput = path.join(root, "dist/products/test/index.html");
 await mkdir(path.dirname(legacyOutput), { recursive: true });
 await writeFile(legacyOutput, legacyPage);
 let sitemap = await readFile(path.join(root, "dist/sitemap.xml"), "utf8");
-for (const slug of [...coreTools.map(([toolSlug]) => toolSlug), ...Object.keys(legalPages)]) {
+for (const slug of ["tools", "guides", ...coreTools.map(([toolSlug]) => toolSlug), ...guideSlugs.map((guideSlug) => `guide-${guideSlug}`), ...Object.keys(legalPages)]) {
   const url = `${origin}/${slug}/`;
   if (!sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
 }
@@ -268,5 +309,5 @@ for (const [slug] of fileTools) {
   if (!fileToolAvailable(slug)) sitemap = sitemap.replace(new RegExp(`<url><loc>${escapeRegExp(url)}</loc></url>\\s*`, "g"), "");
 }
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
-console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} editorial guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
 
