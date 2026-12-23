@@ -1,5 +1,71 @@
-Get-Content: 
-Line |
-   2 |  Get-Content -Raw -NoNewline -LiteralPath 'src/legalPages.json'
-     |                   ~~~~~~~~~~
-     | A parameter cannot be found that matches parameter name 'NoNewline'.
+{
+  "about": {
+    "title": "About Godafe",
+    "description": "Godafe offers free browser-based internet speed tests, network diagnostics and practical guides. Learn what the tools measure and how to contact the site operator.",
+    "sections": [
+      {"heading":"What Godafe provides", "body":"Godafe provides browser-based internet performance checks and practical network guidance. The tools report measurements from the current device and route to a test endpoint. Results can vary with the browser, device, network, server and time of day."},
+      {"heading":"How to use results", "body":"Use results as a snapshot to help troubleshoot a connection. They are not a guarantee of performance for a particular provider, application or service. Read our testing methodology for more information."},
+      {"heading":"Contact", "body":"Questions or feedback? Email support@godafe.com."}
+    ]
+  },
+  "contact": {
+    "title": "Contact Godafe",
+    "description": "Contact Godafe support by email or postal mail for questions about the website, its tools, privacy or accessibility.",
+    "sections": [
+      {"heading":"Email support", "body":"For questions about Godafe, its tools, privacy or accessibility, email support@godafe.com. Please do not send passwords, payment details or private network credentials."},
+      {"heading":"Postal address", "body":"Sree Hemadurga Towers, 207, 2nd Floor, A Block, Alwin Cross, Hyderabad 500059, India."},
+      {"heading":"What to include", "body":"If you are reporting a problem, include the tool name, the approximate time and your browser/device details when relevant. Avoid including personal or sensitive information."}
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "Learn what information Godafe and its service providers process, how browser storage is used, and how advertising technologies may work if ads are enabled.",
+    "sections": [
+      {"heading":"Who operates this site", "body":"Godafe is operated by the site operator. For privacy questions, contact support@godafe.com or write to Sree Hemadurga Towers, 207, 2nd Floor, A Block, Alwin Cross, Hyderabad 500059, India."},
+      {"heading":"Information processed when you use the site", "body":"When your browser requests a page or tool, the hosting and delivery services may process technical request data such as your IP address, browser and device information, requested URL, timestamps and security or performance logs. These details are used to deliver, secure and troubleshoot the site. Godafe does not offer user accounts."},
+      {"heading":"Tool inputs and network requests", "body":"The speed test sends requests to the configured Godafe test endpoints to measure data transfer and response timing; results are shown in the current session and are not saved to a Godafe account. Browser-based file tools are designed to process selected files on your device; the file contents are not intentionally uploaded by those tools. DNS lookup tools send the requested domain to Google Public DNS. IP address and ISP lookup tools send a lookup request to ipapi.co, which can receive your IP address and the lookup details. Those third-party services process requests under their own policies."},
+      {"heading":"Browser storage", "body":"Godafe stores your selected language preference and WiFi comparison entries in browser local storage on your device. This is not a Godafe account or server-side history. You can remove this information by clearing the site's storage in your browser settings. Your browser may separately store data needed for its normal operation."},
+      {"heading":"Advertising and cookies", "body":"Godafe is not currently serving Google AdSense advertisements. If advertising is enabled, Google and other advertising partners may use cookies, web beacons, IP addresses and other identifiers to deliver, measure and personalize ads, including based on visits to this and other websites. Google advertising cookies can enable Google and its partners to serve ads based on your visits. You can learn about Google's ad settings at https://adssettings.google.com/ and interest-based advertising choices at https://www.aboutads.info/. More information about how Google uses data on partner sites is available at https://policies.google.com/technologies/partner-sites. This policy will be updated if advertising vendors or practices change."},
+      {"heading":"Your choices and requests", "body":"You can clear Godafe's local storage through your browser settings and use the advertising choices linked above. To ask a question or make a privacy request, email support@godafe.com. We may need enough information to understand and respond to the request. Applicable rights depend on the law that applies to you."},
+      {"heading":"Changes and date", "body":"We may update this policy when the site or its services change. Last updated: December 23, 2026."}
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "description": "Terms for using Godafe's free internet speed tests, network diagnostics and browser-based tools.",
+    "sections": [
+      {"heading":"Using Godafe", "body":"Godafe provides free internet speed tests, network diagnostics and related information for general use. You may use the site only in ways that comply with applicable laws and respect the rights and systems of others."},
+      {"heading":"Results and availability", "body":"Measurements are estimates and can be affected by your device, browser, WiFi, other traffic, the test endpoint and network conditions. They do not guarantee the performance of an internet provider, application or service. The site and tools may change or be unavailable at times."},
+      {"heading":"Responsible use", "body":"Use diagnostic tools only for systems and information you are authorized to check. Do not attempt to disrupt the site, bypass security controls or use it for unlawful activity."},
+      {"heading":"Contact", "body":"Questions about these terms can be sent to support@godafe.com or by post to Sree Hemadurga Towers, 207, 2nd Floor, A Block, Alwin Cross, Hyderabad 500059, India. Last updated: December 23, 2026."}
+    ]
+  },
+  "cookies": {
+    "title": "Cookie and Browser Storage Notice",
+    "description": "Find out how Godafe uses browser local storage and how advertising cookies may be used if advertising is enabled.",
+    "sections": [
+      {"heading":"Browser local storage", "body":"Godafe uses browser local storage to remember your language preference and WiFi comparison entries on your device. Local storage is distinct from a cookie and is not a server-side account history. You can clear it using your browser's site-data controls."},
+      {"heading":"Advertising cookies", "body":"Godafe is not currently serving Google AdSense advertisements. If ads are enabled, Google and advertising partners may set or read cookies and use web beacons, IP addresses and other identifiers for ad delivery, measurement and personalization. Google explains its advertising cookies and opt-out choices at https://adssettings.google.com/ and https://www.aboutads.info/."},
+      {"heading":"Consent and choices", "body":"Where required, advertising consent choices will be presented through an appropriate consent tool when advertising is configured. Your browser also lets you manage or delete cookies and site data. Last updated: December 23, 2026."}
+    ]
+  },
+  "advertising-disclosure": {
+    "title": "Advertising Disclosure",
+    "description": "Godafe's advertising disclosure explains the site's current ad status and how advertising may be identified if enabled.",
+    "sections": [
+      {"heading":"Current advertising status", "body":"Godafe is not currently serving advertisements. This page is published to explain the site's approach before advertising is enabled."},
+      {"heading":"If advertising is enabled", "body":"Advertisements will be presented as advertising and kept distinguishable from Godafe's tools, test results and editorial guidance. An advertising provider such as Google may use cookies, web beacons, IP addresses and other identifiers to deliver, measure or personalize advertisements, subject to applicable settings and consent requirements. Advertisers do not determine the measurements returned by Godafe's tools."},
+      {"heading":"Questions", "body":"For questions about advertising or privacy, email support@godafe.com. Last updated: December 23, 2026."}
+    ]
+  },
+  "methodology": {
+    "title": "Testing Methodology",
+    "description": "How Godafe measures internet throughput and response timing, and what browser-based network tests can and cannot show.",
+    "sections": [
+      {"heading":"Speed test", "body":"The speed test selects a configured endpoint, transfers data to estimate download and upload throughput, and samples request timing for latency and jitter. Browser timing includes device, browser and network effects. Results can change with endpoint selection, congestion, WiFi conditions and background activity."},
+      {"heading":"Other diagnostics", "body":"Some network checks use browser requests to the site or named third-party services. Browser request timing is not the same as an ICMP ping. A browser cannot reliably reveal WiFi radio signal strength, perform every kind of traceroute, or test arbitrary ports. Where a tool is limited by browser capabilities, its result describes that limitation rather than claiming a lower-level measurement."},
+      {"heading":"Interpreting results", "body":"Run more than one test and compare results under similar conditions. Use Ethernet to help distinguish a WiFi bottleneck when possible. A browser speed test is a snapshot of one route and does not represent every application or service."}
+    ]
+  }
+}
+
