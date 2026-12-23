@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /backend/
 
-Sitemap: https://godafe.com/sitemap.xml
+Sitemap: https://godafe.vercel.app/sitemap.xml

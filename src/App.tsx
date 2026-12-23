@@ -10,12 +10,21 @@ import { Tools } from "@/components/Tools";
 import { WifiTest } from "@/components/WifiTest";
 import { ToolPage } from "@/ToolPage";
 import { AsliToolPage } from "@/AsliToolPage";
+import { asliTools } from "@/asliTools";
 
 export default function App() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
-  if (slug === "file-tools" || slug.startsWith("file-tools/")) return <AsliToolPage slug={slug.replace(/^file-tools\/?/, "")} />;
+  if (slug === "file-tools") return <AsliToolPage slug="" />;
+  if (slug.startsWith("file-tools/")) {
+    const fileToolSlug = slug.replace(/^file-tools\/?/, "");
+    if (asliTools.some(([toolSlug]) => toolSlug === fileToolSlug)) return <AsliToolPage slug={fileToolSlug} />;
+    window.location.replace("/");
+    return null;
+  }
+  const guideRoutes = new Set(["guide-good-internet-speed", "guide-check-internet-speed", "guide-why-wifi-slow", "guide-improve-internet-speed", "guide-download-speed-explained", "guide-upload-speed-explained", "guide-ping-explained", "guide-internet-speed-needed", "guide-gaming-internet-speed", "guide-wifi-vs-ethernet", "guide-internet-speed-fluctuates", "guide-how-speed-tests-work"]);
   const known = new Set(["tools", "guides", "about", "contact", "privacy", "terms", "cookies", "methodology", "internet-speed-test", "wifi-speed-test", "download-speed-test", "upload-speed-test", "broadband-speed-test", "network-speed-test", "internet-connection-test", "isp-speed-test", "adsl-speed-test", "mobile-internet-speed-test", "ping-test", "jitter-test", "latency-test", "packet-loss-test", "dns-lookup", "dns-propagation-checker", "ip-ping-test", "traceroute", "port-checker", "network-quality-test", "what-is-my-ip", "ip-address-lookup", "ipv4-checker", "ipv6-checker", "ip-location", "my-isp", "download-time-calculator", "upload-time-calculator", "bandwidth-calculator", "data-transfer-calculator", "mbps-to-mbs", "gb-download-time-calculator", "internet-speed-requirements", "streaming-speed-calculator", "gaming-speed-calculator", "wifi-signal-strength", "wifi-troubleshooter", "wifi-channel-guide", "wifi-speed-guide", "internet-speed-troubleshooter"]);
-  if (known.has(slug) || slug.startsWith("guide-")) return <ToolPage slug={slug} />;
+  if (known.has(slug) || guideRoutes.has(slug)) return <ToolPage slug={slug} />;
+  if (slug) { window.location.replace("/"); return null; }
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">

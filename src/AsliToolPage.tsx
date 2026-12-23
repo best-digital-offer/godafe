@@ -62,7 +62,7 @@ export function AsliToolPage({ slug }: { slug: string }) {
     if (meta) meta.content = tool ? guideText(tool[0], tool[2]).slice(0, 155) : "Browse 155 online document, PDF, image, CSV and utility tools in the Godafe tools directory.";
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
-    canonical.href = `https://godafe.com/file-tools${tool ? `/${tool[0]}` : ""}/`;
+    canonical.href = `https://godafe.vercel.app/file-tools${tool ? `/${tool[0]}` : ""}/`;
   }, [tool]);
 
   const convert = async () => {
