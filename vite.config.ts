@@ -16,4 +16,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    // Route speed-test traffic to the local measurement server during development.
+    proxy: {
+      "/backend": { target: "http://127.0.0.1:8080", changeOrigin: true },
+    },
+  },
 });

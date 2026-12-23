@@ -1,0 +1,116 @@
+import { useEffect, useMemo, useState } from "react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Closing";
+import { asliTools } from "@/asliTools";
+import QRCode from "qrcode";
+
+function parseCsv(input: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [], field = "", quoted = false;
+  for (let i = 0; i < input.length; i++) {
+    const c = input[i];
+    if (quoted) {
+      if (c === '"' && input[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n") { row.push(field.replace(/\r$/, "")); rows.push(row); row = []; field = ""; }
+    else field += c;
+  }
+  row.push(field);
+  if (row.some(Boolean)) rows.push(row);
+  return rows;
+}
+
+function saveFile(data: BlobPart, name: string, type: string) {
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  const link = document.createElement("a"); link.href = url; link.download = name; link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const csvFormats = ["json", "xml", "sql", "html", "markdown", "tsv", "yaml", "txt", "vcard"];
+const rasterFormats = new Set(["png-to-jpg", "jpg-to-png", "jpg-to-webp", "webp-to-jpg", "webp-to-png", "png-to-webp", "avif-to-webp", "avif-to-jpg"]);
+const guideText = (slug: string, description: string) => {
+  if (slug.startsWith("csv-to-") || slug === "csv-converter-hub") return `${description} Select a CSV with a header row. Fields enclosed in double quotes and commas inside quoted fields are supported. Review the downloaded data before importing it into another system.`;
+  if ([...rasterFormats].includes(slug)) return `${description} Choose an image your browser can decode, convert it, and inspect the downloaded image. This conversion runs locally; transparency may be lost when exporting JPG.`;
+  return `${description} Select the source file and check the resulting download before relying on it. This tool’s dedicated conversion engine is not installed in the current local version, so file processing is unavailable here.`;
+};
+
+export function AsliToolPage({ slug }: { slug: string }) {
+  const [file, setFile] = useState<File | null>(null);
+  const [message, setMessage] = useState("");
+  const [format, setFormat] = useState("json");
+  const [query, setQuery] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [calendarDate, setCalendarDate] = useState("");
+  const [counter, setCounter] = useState(0);
+  const [utilityResult, setUtilityResult] = useState("");
+  const [qrText, setQrText] = useState("");
+  const [qrImage, setQrImage] = useState("");
+  const tool = asliTools.find((item) => item[0] === slug);
+  const groups = useMemo(() => [
+    { title: "Documents and PDF", items: asliTools.filter((x) => /pdf|word|excel|csv|txt|epub|ppt|ofx|qbo|qfx|qif|iif|bank|markdown|ipynb/.test(x[0])) },
+    { title: "Images and media", items: asliTools.filter((x) => /jpg|png|webp|avif|heic|jfif|bmp|gif|ico|tiff|psd|svg|video/.test(x[0])) },
+    { title: "Other utilities", items: asliTools.filter((x) => /calculator|zakat|date-converter|tasbih|qr-code/.test(x[0])) },
+  ], []);
+
+  useEffect(() => {
+    const title = tool ? `${tool[1]} Online | Godafe` : "Free File and Image Tools | Godafe";
+    document.title = title;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (meta) meta.content = tool ? guideText(tool[0], tool[2]).slice(0, 155) : "Browse 155 online document, PDF, image, CSV and utility tools in the Godafe tools directory.";
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
+    canonical.href = `https://godafe.com/file-tools${tool ? `/${tool[0]}` : ""}/`;
+  }, [tool]);
+
+  const convert = async () => {
+    if (!file) return;
+    const target = slug.startsWith("csv-to-") ? slug.slice("csv-to-".length) : slug === "csv-converter-hub" ? format : "";
+    if (target) {
+      try {
+        const rows = parseCsv(await file.text());
+        if (!rows.length) { setMessage("The CSV file is empty."); return; }
+        const headers = rows[0], records = rows.slice(1);
+        let output = "", mime = "text/plain";
+        if (target === "json") { output = JSON.stringify(records.map((r) => Object.fromEntries(headers.map((h, i) => [h, r[i] ?? ""]))), null, 2); mime = "application/json"; }
+        else if (target === "tsv" || target === "txt") output = rows.map((r) => r.join(target === "tsv" ? "\t" : ", ")).join("\n");
+        else if (target === "markdown") output = `| ${headers.join(" | ")} |\n| ${headers.map(() => "---").join(" | ")} |\n${records.map((r) => `| ${headers.map((_, i) => r[i] ?? "").join(" | ")} |`).join("\n")}`;
+        else if (target === "html") { const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"); output = `<!doctype html><meta charset="utf-8"><table>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`; mime = "text/html"; }
+        else if (target === "xml") { const tag = (s: string) => s.replace(/[^\w.-]/g, "_") || "field"; output = `<?xml version="1.0" encoding="UTF-8"?><rows>${records.map((r) => `<row>${headers.map((h, i) => `<${tag(h)}>${(r[i] ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</${tag(h)}>`).join("")}</row>`).join("")}</rows>`; mime = "application/xml"; }
+        else if (target === "sql") output = records.map((r) => `INSERT INTO records (${headers.map((h) => `\`${h.replaceAll("`", "``")}\``).join(",")}) VALUES (${headers.map((_, i) => `'${(r[i] ?? "").replaceAll("'", "''")}'`).join(",")});`).join("\n");
+        else if (target === "yaml") output = records.map((r) => `- ${headers.map((h, i) => `${h}: ${JSON.stringify(r[i] ?? "")}`).join("\n  ")}`).join("\n");
+        else if (target === "vcard") output = records.map((r) => `BEGIN:VCARD\nVERSION:3.0\n${headers.map((h, i) => `X-${h.toUpperCase().replace(/[^A-Z0-9]/g, "_")}:${r[i] ?? ""}`).join("\n")}\nEND:VCARD`).join("\n");
+        else { setMessage("That CSV output format is unavailable."); return; }
+        saveFile(output, `${file.name.replace(/\.[^.]+$/, "")}.${target}`, mime);
+        setMessage(`Converted to ${target.toUpperCase()} in your browser. The file was not uploaded.`);
+      } catch { setMessage("Could not read or convert this CSV file."); }
+      return;
+    }
+
+    if (!rasterFormats.has(slug)) { setMessage("This tool needs its dedicated conversion library or secure backend, which is not installed in this local version."); return; }
+    const mime = slug.endsWith("png") ? "image/png" : slug.endsWith("webp") ? "image/webp" : "image/jpeg";
+    const objectUrl = URL.createObjectURL(file), image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement("canvas"); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      if (!context) { URL.revokeObjectURL(objectUrl); setMessage("Could not create an image canvas."); return; }
+      context.drawImage(image, 0, 0);
+      canvas.toBlob((blob) => { URL.revokeObjectURL(objectUrl); if (!blob) { setMessage("This browser cannot export that image format."); return; } saveFile(blob, `${file.name.replace(/\.[^.]+$/, "")}.${mime.split("/")[1]}`, mime); setMessage("Converted locally in your browser. The image was not uploaded."); }, mime, 0.92);
+    };
+    image.onerror = () => { URL.revokeObjectURL(objectUrl); setMessage("This browser cannot decode that image format. HEIC and AVIF support varies by browser."); };
+    image.src = objectUrl;
+  };
+
+  return <><Header/><main id="main" className="shell py-12">
+    <p className="mb-6 text-sm text-mute"><a href="/" className="underline">Home</a> / <a href="/file-tools/" className="underline">File tools</a>{tool && ` / ${tool[1]}`}</p>
+    {!tool ? <><h1 className="wide text-4xl">Free file, document and image tools</h1><p className="mt-4 max-w-3xl text-mute">Browse 155 tools by category. Supported image, CSV, age, and calendar utilities run locally; other converters explain their engine requirements.</p><input aria-label="Search file tools" placeholder="Search tools by name" value={query} onChange={(e) => setQuery(e.target.value)} className="mt-6 h-12 w-full max-w-xl rounded-lg border border-line bg-ink px-3"/>
+      {groups.map((group) => { const items = group.items.filter((x) => x[1].toLowerCase().includes(query.toLowerCase())); return <section className="mt-10" key={group.title}><h2 className="wide text-2xl">{group.title}</h2><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((item) => <a key={item[0]} href={`/file-tools/${item[0]}/`} className="glass rounded-card p-5"><h3 className="wide text-lg">{item[1]}</h3><p className="mt-2 text-sm text-mute">{item[2]}</p><span className="mt-3 inline-block text-sm text-cyan">Open tool and guide →</span></a>)}</div></section>; })}
+    </> : <><h1 className="wide text-4xl">{tool[1]}</h1><p className="mt-4 max-w-2xl text-lg text-mute">{tool[2]}</p>{slug==="qr-code-generator"?<section className="glass mt-8 max-w-xl rounded-card p-6"><label className="block text-sm text-mute">Text or URL<input value={qrText} onChange={e=>{setQrText(e.target.value);setQrImage("")}} maxLength={1500} placeholder="https://example.com" className="mt-2 h-12 w-full rounded-lg border border-line bg-ink px-3 text-text"/></label><button disabled={!qrText.trim()} onClick={()=>{void QRCode.toDataURL(qrText,{width:360,margin:2,errorCorrectionLevel:"M"}).then(setQrImage).catch(()=>setUtilityResult("Could not generate a QR code for this input."))}} className="key mt-4 rounded-lg px-5 py-3 disabled:opacity-50">Generate QR code</button>{qrImage&&<div className="mt-5"><img src={qrImage} alt="Generated QR code" className="mx-auto w-64 rounded-lg bg-white p-2"/><a href={qrImage} download="godafe-qr-code.png" className="mt-3 inline-block text-cyan underline">Download PNG</a></div>}<p aria-live="polite" className="mt-3 text-cyan">{utilityResult}</p><p className="mt-2 text-sm text-mute">Generated locally in your browser. The text is not uploaded.</p></section>:slug==="age-calculator"?<section className="glass mt-8 max-w-2xl rounded-card p-6"><label className="block text-sm text-mute">Date of birth<input type="date" value={birthDate} max={new Date().toISOString().slice(0,10)} onChange={e=>setBirthDate(e.target.value)} className="mt-2 h-12 rounded-lg border border-line bg-ink px-3 text-text"/></label><button className="key mt-4 rounded-lg px-5 py-3" onClick={()=>{if(!birthDate){setUtilityResult("Choose a date of birth.");return}const d=new Date(`${birthDate}T00:00:00`),now=new Date();if(d>now){setUtilityResult("Date of birth cannot be in the future.");return}let years=now.getFullYear()-d.getFullYear(),months=now.getMonth()-d.getMonth(),days=now.getDate()-d.getDate();if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}if(months<0){years--;months+=12}setUtilityResult(`${years} years, ${months} months and ${days} days`)}}>Calculate age</button><p aria-live="polite" className="mt-4 text-cyan">{utilityResult}</p></section>:slug==="date-converter"?<section className="glass mt-8 max-w-2xl rounded-card p-6"><label className="block text-sm text-mute">Gregorian date<input type="date" value={calendarDate} onChange={e=>setCalendarDate(e.target.value)} className="mt-2 h-12 rounded-lg border border-line bg-ink px-3 text-text"/></label><button className="key mt-4 rounded-lg px-5 py-3" onClick={()=>{if(!calendarDate){setUtilityResult("Choose a Gregorian date.");return}const d=new Date(`${calendarDate}T12:00:00Z`);const fmt=(cal:string)=>new Intl.DateTimeFormat("en-u-ca-"+cal,{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"}).format(d);setUtilityResult(`Gregorian: ${new Intl.DateTimeFormat("en",{dateStyle:"long",timeZone:"UTC"}).format(d)} · Shamsi: ${fmt("persian")} · Islamic: ${fmt("islamic")}`)}}>Convert date</button><p aria-live="polite" className="mt-4 text-cyan">{utilityResult}</p><p className="mt-2 text-sm text-mute">Islamic calendar observation can vary by region; this browser uses its built-in calculated calendar.</p></section>:slug==="tasbih-counter"?<section className="glass mt-8 max-w-md rounded-card p-6 text-center"><p className="readout text-6xl">{counter}</p><button className="key mt-6 min-h-14 w-full rounded-xl text-lg" onClick={()=>setCounter(n=>n+1)}>Count</button><button className="key-quiet mt-3 min-h-11 rounded-lg px-5" onClick={()=>setCounter(0)}>Reset</button><p className="mt-3 text-sm text-mute">Count stays in this page session and is not saved.</p></section>:<section className="glass mt-8 max-w-2xl rounded-card p-6"><label className="block text-sm text-mute">Choose a file<input type="file" accept={slug.startsWith("csv-") ? ".csv,text/csv" : undefined} onChange={(e) => { setFile(e.target.files?.[0] ?? null); setMessage(""); }} className="mt-2 block w-full rounded-lg border border-line bg-ink p-3"/></label>
+      {slug === "csv-converter-hub" && <label className="mt-4 block text-sm text-mute">Output format<select aria-label="CSV output format" value={format} onChange={(e) => setFormat(e.target.value)} className="mt-2 h-11 rounded-lg border border-line bg-ink px-3 text-text">{csvFormats.map((x) => <option key={x} value={x}>{x.toUpperCase()}</option>)}</select></label>}
+      <button disabled={!file} onClick={() => void convert()} className="key mt-5 min-h-12 rounded-xl px-5 disabled:opacity-50">Process file</button><p aria-live="polite" className="mt-4 text-cyan">{message}</p><p className="mt-4 text-sm text-mute">CSV and supported raster-image conversions run locally in your browser. Other operations need a conversion engine not included here. This page makes no upload or deletion claim for unsupported processing.</p></section>}
+      <article className="mt-10 max-w-3xl"><h2 className="wide text-2xl">How to use {tool[1]}</h2><ol className="mt-4 list-decimal space-y-2 pl-5 text-mute"><li>Select a compatible source file.</li><li>Choose an output format if the tool offers options.</li><li>Process the file, download the result and check it before relying on it.</li></ol><h2 className="wide mt-8 text-xl">Guide and limitations</h2><p className="mt-3 text-mute">{guideText(tool[0], tool[2])}</p><a className="mt-6 inline-block text-cyan underline" href="/file-tools/">Browse all file tools</a></article>
+    </>}
+  </main><Footer/></>;
+}

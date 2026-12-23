@@ -1,0 +1,8 @@
+{
+  "name": "Godafe Internet Speed Test",
+  "short_name": "Godafe",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070b16",
+  "theme_color": "#070b16"
+}

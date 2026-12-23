@@ -1,0 +1,10 @@
+[
+  {
+    "id": "same-origin",
+    "name": "",
+    "downloadUrl": "/backend/garbage",
+    "uploadUrl": "/backend/empty",
+    "pingUrl": "/backend/empty",
+    "ipUrl": "/backend/getIP"
+  }
+]
