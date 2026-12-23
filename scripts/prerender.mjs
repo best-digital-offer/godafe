@@ -12,13 +12,13 @@ const template = await readFile(path.join(root, "dist/index.html"), "utf8");
 const legalPages = JSON.parse(await readFile(path.join(root, "src/legalPages.json"), "utf8"));
 const toolSourceText = await readFile(path.join(root, "src/ToolPage.tsx"), "utf8");
 const toolSource = ts.createSourceFile("ToolPage.tsx", toolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-function findInitializer(variableName) {
+function findInitializer(variableName, source = toolSource) {
   let initializer;
   const visit = (node) => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === variableName) initializer = node.initializer;
     ts.forEachChild(node, visit);
   };
-  visit(toolSource);
+  visit(source);
   if (!initializer) throw new Error(`Missing tool catalogue value: ${variableName}`);
   return initializer;
 }
@@ -32,10 +32,20 @@ function readLiteral(node) {
     return [key, readLiteral(property.initializer)];
   }));
   if (ts.isAsExpression(node) || ts.isSatisfiesExpression(node)) return readLiteral(node.expression);
+  if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "Set") return new Set(readLiteral(node.arguments[0]));
   throw new Error(`Unsupported tool catalogue syntax: ${node.getText(toolSource).slice(0, 80)}`);
 }
 const coreTools = readLiteral(findInitializer("tools"));
 const toolExplanations = readLiteral(findInitializer("explanations"));
+const asliSourceText = await readFile(path.join(root, "src/asliTools.ts"), "utf8");
+const asliSource = ts.createSourceFile("asliTools.ts", asliSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+const fileTools = readLiteral(findInitializer("allAsliTools", asliSource));
+const fileToolSourceText = await readFile(path.join(root, "src/AsliToolPage.tsx"), "utf8");
+const fileToolSource = ts.createSourceFile("AsliToolPage.tsx", fileToolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const csvFormats = readLiteral(findInitializer("csvFormats", fileToolSource));
+const pdfTools = readLiteral(findInitializer("pdfTools", fileToolSource));
+const rasterFormats = readLiteral(findInitializer("rasterFormats", fileToolSource));
+const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug);
 const origin = "https://godafe.vercel.app";
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
 const localeIds = {
@@ -146,12 +156,78 @@ for (const [slug, name, description] of coreTools) {
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
+const fileGuide = (slug, name, description) => {
+  let how;
+  if (pdfTools.includes(slug)) {
+    const notes = {
+      "pdf-merger": "Choose at least two PDFs. The browser reads each document and copies its pages into a new file in the order selected.",
+      "pdf-splitter": "Enter one-based page numbers or ranges such as 1, 3-5. The output contains the selected pages in ascending page order.",
+      "pdf-rotator": "Enter page numbers or ranges; leave the field empty to rotate every page. Selected pages turn 90 degrees clockwise.",
+      "remove-pdf-pages": "Enter page numbers or ranges to remove. At least one page must remain in the output.",
+      "organize-pdf-pages": "Enter the complete new page order as comma-separated one-based page numbers, such as 3, 1, 2.",
+      "pdf-watermark": "Enter watermark text, then choose pages or leave the page field empty for all pages. The tool draws a light diagonal text mark.",
+    };
+    how = `${notes[slug]} Processing uses pdf-lib in your browser. Encrypted PDFs and very large files may fail or exceed available browser memory.`;
+  } else if (slug.startsWith("csv-to-") || slug === "csv-converter-hub") {
+    const target = slug === "csv-converter-hub" ? "the selected format" : slug.slice("csv-to-".length).toUpperCase();
+    how = `Select a CSV file with a header row. The browser parses quoted fields and rows, then writes the data as ${target}. The contents stay in the browser. Review the output before importing it; special characters and target-format rules can affect how another app reads it.`;
+  } else if (rasterFormats.has(slug)) {
+    const output = slug.split("-to-")[1]?.toUpperCase() ?? "the selected image format";
+    how = `Select an image your browser can decode and save the canvas as ${output}. Conversion runs in your browser. Image format support varies by browser; transparency can be lost when the output is JPG.`;
+  } else if (slug === "qr-code-generator") how = "Enter text or a URL and generate a PNG QR code in the browser. Scan the downloaded image with a phone before printing or sharing it.";
+  else if (slug === "age-calculator") how = "Choose a date of birth and calculate elapsed calendar years, months and days through today using the browser date. The date is not uploaded.";
+  else if (slug === "date-converter") how = "Choose a Gregorian date. The browser displays the matching Gregorian, Persian (Shamsi) and calculated Islamic calendar dates. Islamic dates may differ by local observation.";
+  else if (slug === "tasbih-counter") how = "Use Count to increase the number and Reset to return it to zero. The count stays in the current page session and is not saved.";
+  else how = `${description} This route is currently a guide only; its dedicated conversion engine is not installed, so it cannot process a file in this version.`;
+  return how;
+};
+for (const [slug, name, description] of fileTools) {
+  const available = fileToolAvailable(slug);
+  const how = fileGuide(slug, name, description);
+  const faq = [
+    { question: `How do I use ${name}?`, answer: how },
+    { question: `Are files uploaded when I use ${name}?`, answer: available ? "No. This available file or utility operation runs in the browser. Godafe does not receive the selected file contents or entered value." : "No file is processed or uploaded by this guide-only route. Its required processing engine is not installed in the current version." },
+    { question: `What should I check in the ${name} result?`, answer: "Open the result in an application that supports its format and check its content and layout before relying on or sharing it. Conversion does not guarantee that every feature in a source file is preserved." },
+  ];
+  const faqSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }).replace(/</g, "\\u003c");
+  const title = `${name} Online | Godafe`;
+  const desc = `${description} ${how}`.slice(0, 155);
+  const canonical = `${origin}/file-tools/${slug}/`;
+  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = setMeta(html, "name", "description", desc);
+  html = setMeta(html, "name", "robots", available ? "index,follow" : "noindex,follow");
+  html = setMeta(html, "property", "og:type", "website");
+  html = setMeta(html, "property", "og:site_name", "Godafe");
+  html = setMeta(html, "property", "og:url", canonical);
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", desc);
+  html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
+  const faqHtml = faq.map(({ question, answer }) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("");
+  const content = `<main class="shell py-12"><script type="application/ld+json">${faqSchema}</script><p><a href="/">Home</a> / <a href="/file-tools/">File tools</a></p><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p><p><strong>${available ? "Available in this browser version." : "Guide only: processing is not available in this version."}</strong></p><section><h2>How to use ${escapeHtml(name)}</h2><p>${escapeHtml(how)}</p><ol><li>Read the supported formats and limitations.</li><li>Choose a compatible file or enter the required values when the tool is available.</li><li>Review the result in an application that supports its format.</li></ol></section><section><h2>Frequently asked questions</h2>${faqHtml}</section><p><a href="/file-tools/">Browse the file tools directory</a> · <a href="/privacy/">Privacy policy</a> · <a href="/contact/">Contact</a></p></main>`;
+  html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${content}</div>`);
+  const output = path.join(root, "dist", "file-tools", slug, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, html);
+}
+const fileToolList = `<ul>${fileTools.map(([slug, name, description]) => `<li><a href="/file-tools/${slug}/">${escapeHtml(name)}</a> — ${escapeHtml(description)} <strong>${fileToolAvailable(slug) ? "Available in browser" : "Guide only; processing unavailable"}</strong></li>`).join("")}</ul>`;
+let hubHtml = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>Free File, Document and Image Tools | Godafe</title>");
+hubHtml = setMeta(hubHtml, "name", "description", `Browse ${fileTools.length} document, PDF, image, CSV and utility tools. See which tools process locally in your browser and which are guide-only.`);
+hubHtml = setMeta(hubHtml, "property", "og:type", "website");
+hubHtml = setMeta(hubHtml, "property", "og:site_name", "Godafe");
+hubHtml = setMeta(hubHtml, "property", "og:url", `${origin}/file-tools/`);
+hubHtml = setMeta(hubHtml, "property", "og:title", "Free File, Document and Image Tools | Godafe");
+hubHtml = setMeta(hubHtml, "property", "og:description", `Browse ${fileTools.length} file and utility tool guides from Godafe.`);
+hubHtml = hubHtml.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${origin}/file-tools/" />`);
+const hubContent = `<main class="shell py-12"><p><a href="/">Home</a> / File tools</p><h1>Free file, document and image tools</h1><p>Browse ${fileTools.length} individual tool guides. The list says which operations are available in the current browser version. A guide-only page does not process or upload files; it needs its dedicated engine before it can work.</p><h2>All file tool guides</h2>${fileToolList}<p>Available file operations run locally in your browser. Read the <a href="/privacy/">privacy policy</a> and <a href="/contact/">contact Godafe</a> for more information.</p></main>`;
+hubHtml = hubHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${hubContent}</div>`);
+await writeFile(path.join(root, "dist/file-tools/index.html"), hubHtml);
 const homepageFaq = [
   { question: "Why can speed test results differ?", answer: "Endpoint, route, server load, WiFi quality and competing traffic can all change the measurement. A browser test is one snapshot, not a guarantee for every app." },
   { question: "Does a browser ping test use ICMP?", answer: "No. Browser tools time web requests and cannot send ICMP echo packets. Their timing includes server and browser processing." },
 ];
 const homepageSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homepageFaq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }).replace(/</g, "\\u003c");
-const homepageIntro = `<main class="shell"><script type="application/ld+json">${homepageSchema}</script><h1>Free internet speed test and network tools</h1><p>Check download, upload, browser request timing and WiFi performance. Explore practical guides for the network tools below. Results are informational snapshots and can vary with device, server and route.</p><section><h2>How to get a useful speed test</h2><ol><li>Pause large downloads and backups on your network.</li><li>Use your normal connection, and try Ethernet if you want to compare with WiFi.</li><li>Run the test more than once and compare results taken under similar conditions.</li></ol></section><section><h2>Internet and network tool guides</h2>${coreGroups.map(([category, items]) => `<section><h3>${escapeHtml(category)}</h3><ul>${items.map(([slug, name, description]) => `<li><article><h4><a href="/${slug}/">${escapeHtml(name)}</a></h4><p>${escapeHtml(description)}</p><p><strong>How it works:</strong> ${escapeHtml(explain(slug, description))}</p><details><summary>How should I use this result?</summary><p>Read the measurement method and limitations on the tool page. Repeat network checks under similar conditions; calculations depend on the values and units entered.</p></details></article></li>`).join("")}</ul></section>`).join("")}</section><section><h2>More browser-based tools</h2><p>Explore PDF, CSV, image conversion and everyday utility guides in the <a href="/file-tools/">file tools directory</a>. Tool pages explain which operations are available locally in your browser and which remain guide-only.</p><h2>Common speed test questions</h2><h3>Why can speed test results differ?</h3><p>${escapeHtml(homepageFaq[0].answer)}</p><h3>Does a browser ping test use ICMP?</h3><p>${escapeHtml(homepageFaq[1].answer)}</p></section><p>Read our <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, and <a href="/contact/">contact details</a>.</p></main>`;
+const homepageFileDirectory = `<details><summary>Browse all ${fileTools.length} file, document, image and utility tools</summary>${fileToolList}</details>`;
+const homepageIntro = `<main class="shell"><script type="application/ld+json">${homepageSchema}</script><h1>Free internet speed test and network tools</h1><p>Check download, upload, browser request timing and WiFi performance. Explore practical guides for the network tools below. Results are informational snapshots and can vary with device, server and route.</p><section><h2>How to get a useful speed test</h2><ol><li>Pause large downloads and backups on your network.</li><li>Use your normal connection, and try Ethernet if you want to compare with WiFi.</li><li>Run the test more than once and compare results taken under similar conditions.</li></ol></section><section><h2>Internet and network tool guides</h2>${coreGroups.map(([category, items]) => `<section><h3>${escapeHtml(category)}</h3><ul>${items.map(([slug, name, description]) => `<li><article><h4><a href="/${slug}/">${escapeHtml(name)}</a></h4><p>${escapeHtml(description)}</p><p><strong>How it works:</strong> ${escapeHtml(explain(slug, description))}</p><details><summary>How should I use this result?</summary><p>Read the measurement method and limitations on the tool page. Repeat network checks under similar conditions; calculations depend on the values and units entered.</p></details></article></li>`).join("")}</ul></section>`).join("")}</section><section><h2>More browser-based tools</h2><p>Explore PDF, CSV, image conversion and everyday utility guides in the <a href="/file-tools/">file tools directory</a>. Tool pages explain which operations are available locally in your browser and which remain guide-only.</p>${homepageFileDirectory}<h2>Common speed test questions</h2><h3>Why can speed test results differ?</h3><p>${escapeHtml(homepageFaq[0].answer)}</p><h3>Does a browser ping test use ICMP?</h3><p>${escapeHtml(homepageFaq[1].answer)}</p></section><p>Read our <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, and <a href="/contact/">contact details</a>.</p></main>`;
 const rootStart = template.indexOf('<div id="root">');
 const rootEnd = template.indexOf("\n    </div>", rootStart) + "\n    </div>".length;
 if (rootStart < 0 || rootEnd < 0) throw new Error("Could not locate homepage root in built HTML");
@@ -185,6 +261,12 @@ for (const slug of [...coreTools.map(([toolSlug]) => toolSlug), ...Object.keys(l
   const url = `${origin}/${slug}/`;
   if (!sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
 }
+if (!sitemap.includes(`${origin}/file-tools/`)) sitemap = sitemap.replace("</urlset>", `<url><loc>${origin}/file-tools/</loc></url>\n</urlset>`);
+for (const [slug] of fileTools) {
+  const url = `${origin}/file-tools/${slug}/`;
+  if (fileToolAvailable(slug) && !sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
+  if (!fileToolAvailable(slug)) sitemap = sitemap.replace(new RegExp(`<url><loc>${escapeRegExp(url)}</loc></url>\\s*`, "g"), "");
+}
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
-console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides and ${Object.keys(legalPages).length} policy pages.`);
+console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
 

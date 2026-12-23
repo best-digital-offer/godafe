@@ -33,6 +33,7 @@ function saveFile(data: BlobPart, name: string, type: string) {
 const csvFormats = ["json", "xml", "sql", "html", "markdown", "tsv", "yaml", "txt", "vcard"];
 const pdfTools = ["pdf-merger", "pdf-splitter", "pdf-rotator", "remove-pdf-pages", "organize-pdf-pages", "pdf-watermark"];
 const rasterFormats = new Set(["png-to-jpg", "jpg-to-png", "jpg-to-webp", "webp-to-jpg", "webp-to-png", "png-to-webp", "avif-to-webp", "avif-to-jpg"]);
+export const isAsliToolAvailable = (slug: string) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug);
 function parsePdfPages(value: string, total: number): number[] {
   if (!value.trim()) return Array.from({ length: total }, (_, i) => i);
   const pages = new Set<number>();
@@ -72,7 +73,7 @@ export function AsliToolPage({ slug }: { slug: string }) {
   const [qrText, setQrText] = useState("");
   const [qrImage, setQrImage] = useState("");
   const tool = asliTools.find((item) => item[0] === slug);
-  const available = csvFormats.includes(slug.slice("csv-to-".length)) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter", ...rasterFormats].includes(slug);
+  const available = isAsliToolAvailable(slug);
   const groups = useMemo(() => [
     { title: "Documents and PDF", items: asliTools.filter((x) => /pdf|word|excel|csv|txt|epub|ppt|ofx|qbo|qfx|qif|iif|bank|markdown|ipynb/.test(x[0])) },
     { title: "Images and media", items: asliTools.filter((x) => /jpg|png|webp|avif|heic|jfif|bmp|gif|ico|tiff|psd|svg|video/.test(x[0])) },

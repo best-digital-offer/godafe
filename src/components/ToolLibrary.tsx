@@ -1,5 +1,6 @@
 import { categories, explanations } from "@/ToolPage";
 import { asliTools } from "@/asliTools";
+import { isAsliToolAvailable } from "@/AsliToolPage";
 
 /** Useful, tool-specific text and routes that help visitors choose the right check. */
 export function ToolLibrary() {
@@ -23,6 +24,17 @@ export function ToolLibrary() {
             <span className="mt-3 inline-block text-sm text-cyan">Explore {group.count} tools →</span>
           </a>)}
         </div>
+        <details className="glass mt-5 rounded-card p-5">
+          <summary className="cursor-pointer font-semibold">Browse all {asliTools.length} file, document, image and utility tools</summary>
+          <p className="mt-3 text-sm text-mute">Each link opens a guide that states whether processing currently works in the browser. Tools marked guide only need their conversion engine before they can process files.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {asliTools.map(([slug, name, description]) => <a key={slug} href={`/file-tools/${slug}/`} className="rounded-xl border border-line p-4 hover:border-cyan">
+              <span className="wide font-semibold underline decoration-cyan underline-offset-4">{name}</span>
+              <span className="mt-2 block text-sm text-mute">{description}</span>
+              <span className="mt-2 block text-xs text-cyan">{isAsliToolAvailable(slug) ? "Available in browser" : "Guide only · processing unavailable"}</span>
+            </a>)}
+          </div>
+        </details>
         <nav aria-label="Internet and network tool guides" className="mt-12 space-y-10">
           {categories.map(([category, items]) => <section key={category}>
             <h3 className="wide border-b border-line pb-3 text-2xl">{category}</h3>
