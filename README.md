@@ -15,7 +15,8 @@ STATIC_DIR=dist node server/index.mjs   # http://localhost:8080
 ## Production
 
 1. **Site**: deploy this Vite project to Vercel. `vercel.json` rewrites clean tool and guide URLs to the SPA entry point.
-2. **Test servers**: run `server/` on machines with a fast, unmetered uplink, one per region.
+2. **Current shared test server**: `https://godafe-speedtest.onrender.com` is connected in `public/servers.json`. It is on Render's free plan for initial live verification. Free services spin down after 15 minutes idle, so the first test after inactivity can be delayed; use an always-on paid or dedicated test server for a production launch.
+3. **Test servers**: run `server/` on machines with a fast, unmetered uplink, one per region.
    Do not put them behind a caching or compressing proxy, and do not use the static host for this.
    ```sh
    docker build -t godafe-server server
@@ -25,7 +26,7 @@ STATIC_DIR=dist node server/index.mjs   # http://localhost:8080
    Put TLS in front of each test server (Caddy, nginx or similar), because an HTTPS page cannot call an HTTP server.
    With nginx, set `proxy_buffering off`, `proxy_request_buffering off`, `gzip off` and
    `client_max_body_size 64m`.
-3. **Connect them** by editing `servers.json` on the static host. No rebuild is needed.
+4. **Connect them** by editing `servers.json` on the static host. No rebuild is needed.
    The app pings every entry and uses the one with the lowest latency.
    ```json
    [
