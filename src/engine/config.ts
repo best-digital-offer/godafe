@@ -5,8 +5,10 @@ export const TEST_CONFIG = {
   serverListUrl: "/servers.json",
   selection: { pings: 3, timeoutMs: 3000 },
   /** graceMs is discarded so TCP slow start does not drag the average down. */
-  download: { streams: 6, chunkMb: 100, durationMs: 10_000, graceMs: 1_500 },
-  upload: { streams: 4, blobMb: 20, durationMs: 10_000, graceMs: 2_000 },
+  // Vercel Functions accept request and response payloads up to 4.5 MB by default.
+  // Keep each upload and download chunk under that platform limit.
+  download: { streams: 6, chunkMb: 4, durationMs: 10_000, graceMs: 1_500 },
+  upload: { streams: 4, blobMb: 4, durationMs: 10_000, graceMs: 2_000 },
   latency: { samples: 20, timeoutMs: 4000, settleMs: 600 },
   /** No bytes for this long means the connection has dropped. */
   stallMs: 8_000,
@@ -21,8 +23,9 @@ export const TEST_CONFIG = {
 export const SAME_ORIGIN_SERVER: TestServer = {
   id: "same-origin",
   name: "",
-  downloadUrl: "/backend/garbage",
-  uploadUrl: "/backend/empty",
-  pingUrl: "/backend/empty",
-  ipUrl: "/backend/getIP",
+  downloadUrl: "/api/backend/garbage",
+  uploadUrl: "/api/backend/empty",
+  pingUrl: "/api/backend/empty",
+  ipUrl: "/api/backend/getIP",
 };
+
