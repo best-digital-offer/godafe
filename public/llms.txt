@@ -9,6 +9,7 @@
 - [Upload speed test](https://godafe.vercel.app/upload-speed-test/)
 - [Ping test](https://godafe.vercel.app/ping-test/): browser request timing, not ICMP ping.
 - [Network tools](https://godafe.vercel.app/tools/): network checks, calculators, and troubleshooting guides.
+- [Localized speed, WiFi, and ping pages](https://godafe.vercel.app/sitemap.xml): language-specific URLs are available for French, German, Spanish, Portuguese, Dutch, Italian, Hindi, Indonesian, Turkish, Arabic, Japanese, Chinese, Russian, and Korean.
 
 ## Guides
 - [All internet speed guides](https://godafe.vercel.app/guides/)

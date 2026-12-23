@@ -11,6 +11,7 @@ import { WifiTest } from "@/components/WifiTest";
 import { ToolPage } from "@/ToolPage";
 import { AsliToolPage } from "@/AsliToolPage";
 import { asliTools } from "@/asliTools";
+import { seoLocales } from "@/i18n/seo";
 
 export default function App() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
@@ -21,10 +22,18 @@ export default function App() {
     window.location.replace("/");
     return null;
   }
+  const localizedToolMatch = slug.match(/^([a-z]{2})\/(internet-speed-test|wifi-speed-test|ping-test)$/);
+  if (localizedToolMatch && localizedToolMatch[1] in seoLocales) {
+    if (localizedToolMatch[1] === "en") { window.location.replace(`/${localizedToolMatch[2]}/`); return null; }
+    return <ToolPage slug={localizedToolMatch[2]} seoLocale={localizedToolMatch[1] as keyof typeof seoLocales} />;
+  }
   const guideRoutes = new Set(["guide-good-internet-speed", "guide-check-internet-speed", "guide-why-wifi-slow", "guide-improve-internet-speed", "guide-download-speed-explained", "guide-upload-speed-explained", "guide-ping-explained", "guide-internet-speed-needed", "guide-gaming-internet-speed", "guide-wifi-vs-ethernet", "guide-internet-speed-fluctuates", "guide-how-speed-tests-work"]);
   const known = new Set(["tools", "guides", "about", "contact", "privacy", "terms", "cookies", "methodology", "internet-speed-test", "wifi-speed-test", "download-speed-test", "upload-speed-test", "broadband-speed-test", "network-speed-test", "internet-connection-test", "isp-speed-test", "adsl-speed-test", "mobile-internet-speed-test", "ping-test", "jitter-test", "latency-test", "packet-loss-test", "dns-lookup", "dns-propagation-checker", "ip-ping-test", "traceroute", "port-checker", "network-quality-test", "what-is-my-ip", "ip-address-lookup", "ipv4-checker", "ipv6-checker", "ip-location", "my-isp", "download-time-calculator", "upload-time-calculator", "bandwidth-calculator", "data-transfer-calculator", "mbps-to-mbs", "gb-download-time-calculator", "internet-speed-requirements", "streaming-speed-calculator", "gaming-speed-calculator", "wifi-signal-strength", "wifi-troubleshooter", "wifi-channel-guide", "wifi-speed-guide", "internet-speed-troubleshooter"]);
   if (known.has(slug) || guideRoutes.has(slug)) return <ToolPage slug={slug} />;
-  if (slug) { window.location.replace("/"); return null; }
+  if (slug && !known.has(slug) && !guideRoutes.has(slug) && !["about", "contact", "privacy", "terms", "cookies", "methodology"].includes(slug)) {
+    window.location.replace("/");
+    return null;
+  }
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
@@ -47,3 +56,4 @@ export default function App() {
     </LazyMotion>
   );
 }
+
