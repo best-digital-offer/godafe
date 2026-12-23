@@ -1,0 +1,27 @@
+# Godafe
+
+> Godafe provides a free browser-based internet speed test and practical network diagnostic tools.
+
+## Internet speed and connection tools
+- [Internet speed test](https://godafe.vercel.app/internet-speed-test/): measures download throughput, upload throughput, browser request latency, and jitter against Godafe's configured Vercel endpoint.
+- [WiFi speed test](https://godafe.vercel.app/wifi-speed-test/): measures internet performance while the device is on WiFi; it cannot isolate the wireless link from the router or provider path.
+- [Download speed test](https://godafe.vercel.app/download-speed-test/)
+- [Upload speed test](https://godafe.vercel.app/upload-speed-test/)
+- [Ping test](https://godafe.vercel.app/ping-test/): browser request timing, not ICMP ping.
+- [Network tools](https://godafe.vercel.app/tools/): network checks, calculators, and troubleshooting guides.
+
+## Guides
+- [All internet speed guides](https://godafe.vercel.app/guides/)
+- [How speed tests work](https://godafe.vercel.app/guide-how-speed-tests-work/)
+- [How to check internet speed](https://godafe.vercel.app/guide-check-internet-speed/)
+- [WiFi versus Ethernet](https://godafe.vercel.app/guide-wifi-vs-ethernet/)
+
+## File tools
+- [File tool directory](https://godafe.vercel.app/file-tools/): each page identifies whether processing is available. CSV converters, supported browser image conversions, QR generation, and selected small utilities run locally; other listed pages are guides until a processing engine is added.
+
+## Measurement notes
+Speed results depend on the device, local network, route, server, and background traffic. Browser timing is not an ICMP measurement. Repeat tests and compare wired and wireless results before drawing conclusions.
+
+## Site data
+- [Sitemap](https://godafe.vercel.app/sitemap.xml)
+- [Robots rules](https://godafe.vercel.app/robots.txt)
