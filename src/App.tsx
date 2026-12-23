@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Results } from "@/components/Results";
 import { Tools } from "@/components/Tools";
+import { ToolLibrary } from "@/components/ToolLibrary";
 import { WifiTest } from "@/components/WifiTest";
 import { ToolPage } from "@/ToolPage";
 import { AsliToolPage } from "@/AsliToolPage";
@@ -47,6 +48,7 @@ export default function App() {
             <Why />
             <WifiTest />
             <Tools />
+            <ToolLibrary />
             <Guide />
             <Faq />
             <Cta />

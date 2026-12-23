@@ -10,6 +10,32 @@ const compiled = ts.transpileModule(seoSource, {
 const { seoLocales } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
 const template = await readFile(path.join(root, "dist/index.html"), "utf8");
 const legalPages = JSON.parse(await readFile(path.join(root, "src/legalPages.json"), "utf8"));
+const toolSourceText = await readFile(path.join(root, "src/ToolPage.tsx"), "utf8");
+const toolSource = ts.createSourceFile("ToolPage.tsx", toolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+function findInitializer(variableName) {
+  let initializer;
+  const visit = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === variableName) initializer = node.initializer;
+    ts.forEachChild(node, visit);
+  };
+  visit(toolSource);
+  if (!initializer) throw new Error(`Missing tool catalogue value: ${variableName}`);
+  return initializer;
+}
+function readLiteral(node) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isArrayLiteralExpression(node)) return node.elements.map(readLiteral);
+  if (ts.isObjectLiteralExpression(node)) return Object.fromEntries(node.properties.map((property) => {
+    if (!ts.isPropertyAssignment(property)) throw new Error("Unsupported tool catalogue property");
+    const key = ts.isIdentifier(property.name) || ts.isStringLiteral(property.name) ? property.name.text : undefined;
+    if (!key) throw new Error("Unsupported tool catalogue key");
+    return [key, readLiteral(property.initializer)];
+  }));
+  if (ts.isAsExpression(node) || ts.isSatisfiesExpression(node)) return readLiteral(node.expression);
+  throw new Error(`Unsupported tool catalogue syntax: ${node.getText(toolSource).slice(0, 80)}`);
+}
+const coreTools = readLiteral(findInitializer("tools"));
+const toolExplanations = readLiteral(findInitializer("explanations"));
 const origin = "https://godafe.vercel.app";
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
 const localeIds = {
@@ -84,6 +110,42 @@ async function renderPage(locale, slug) {
 for (const locale of Object.keys(seoLocales)) {
   for (const slug of tools) await renderPage(locale, slug);
 }
+const coreGroups = [
+  ["Speed tests", coreTools.slice(0, 10)], ["Network diagnostics", coreTools.slice(10, 20)],
+  ["IP tools", coreTools.slice(20, 26)], ["Calculators", coreTools.slice(26, 35)], ["WiFi tools", coreTools.slice(35)],
+];
+const explain = (slug, description) => toolExplanations[slug] ?? description;
+const guidePage = (slug, name, description) => {
+  const method = explain(slug, description);
+  const isCalculation = slug.includes("calculator") || slug.includes("converter");
+  const faqQuestion = isCalculation ? `Is the ${name.toLowerCase()} result exact?` : `Does the ${name.toLowerCase()} guarantee my internet provider's speed?`;
+  const faqAnswer = isCalculation
+    ? "It calculates from your entered values and unit assumptions. Real transfers may take longer because of overhead, server limits or changing throughput."
+    : "No. A browser result is a snapshot of one device and route at one time. It does not certify an internet plan or predict every website, game or service.";
+  return `<main class="shell py-12"><p><a href="/">Home</a> / <a href="/tools/">Tools</a> / ${escapeHtml(name)}</p><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p><section><h2>How the ${escapeHtml(name.toLowerCase())} works</h2><p>${escapeHtml(method)}</p></section><section><h2>How to use this tool</h2><ol><li>Read the measurement method and its limits.</li><li>Enter the requested value or start the check.</li><li>Review the result with its units and repeat under similar conditions if needed.</li></ol></section><section><h2>Frequently asked questions</h2><h3>How does the ${escapeHtml(name.toLowerCase())} work?</h3><p>${escapeHtml(method)}</p><h3>${escapeHtml(faqQuestion)}</h3><p>${escapeHtml(faqAnswer)}</p></section><p>See the <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, or <a href="/contact/">contact Godafe</a>.</p></main>`;
+};
+for (const [slug, name, description] of coreTools) {
+  const title = `${name} | Godafe`;
+  const desc = `${description} ${explain(slug, description)}`.slice(0, 155);
+  const canonical = `${origin}/${slug}/`;
+  let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = setMeta(html, "name", "description", desc);
+  html = setMeta(html, "property", "og:type", "website");
+  html = setMeta(html, "property", "og:site_name", "Godafe");
+  html = setMeta(html, "property", "og:url", canonical);
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", desc);
+  html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
+  html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${guidePage(slug, name, description)}</div>`);
+  const output = path.join(root, "dist", slug, "index.html");
+  await mkdir(path.dirname(output), { recursive: true });
+  await writeFile(output, html);
+}
+const homepageIntro = `<main class="shell"><h1>Free internet speed test and network tools</h1><p>Check download, upload, browser request timing and WiFi performance. Explore practical guides for the network tools below. Results are informational snapshots and can vary with device, server and route.</p><section><h2>How to get a useful speed test</h2><ol><li>Pause large downloads and backups on your network.</li><li>Use your normal connection, and try Ethernet if you want to compare with WiFi.</li><li>Run the test more than once and compare results taken under similar conditions.</li></ol></section><section><h2>Internet and network tool guides</h2>${coreGroups.map(([category, items]) => `<section><h3>${escapeHtml(category)}</h3><ul>${items.map(([slug, name, description]) => `<li><article><h4><a href="/${slug}/">${escapeHtml(name)}</a></h4><p>${escapeHtml(description)}</p><p><strong>How it works:</strong> ${escapeHtml(explain(slug, description))}</p><details><summary>How should I use this result?</summary><p>Read the measurement method and limitations on the tool page. Repeat network checks under similar conditions; calculations depend on the values and units entered.</p></details></article></li>`).join("")}</ul></section>`).join("")}</section><section><h2>More browser-based tools</h2><p>Explore PDF, CSV, image conversion and everyday utility guides in the <a href="/file-tools/">file tools directory</a>. Tool pages explain which operations are available locally in your browser and which remain guide-only.</p><h2>Common speed test questions</h2><h3>Why can speed test results differ?</h3><p>Endpoint, route, server load, WiFi quality and competing traffic can all change the measurement. A browser test is one snapshot, not a guarantee for every app.</p><h3>Does a browser ping test use ICMP?</h3><p>No. Browser tools time web requests and cannot send ICMP echo packets. Their timing includes server and browser processing.</p></section><p>Read our <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, and <a href="/contact/">contact details</a>.</p></main>`;
+const rootStart = template.indexOf('<div id="root">');
+const rootEnd = template.indexOf("\n    </div>", rootStart) + "\n    </div>".length;
+if (rootStart < 0 || rootEnd < 0) throw new Error("Could not locate homepage root in built HTML");
+await writeFile(path.join(root, "dist/index.html"), template.slice(0, rootStart) + `<div id="root">${homepageIntro}</div>` + template.slice(rootEnd));
 for (const [slug, page] of Object.entries(legalPages)) {
   const canonical = `${origin}/${slug}/`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)} | Godafe</title>`);
@@ -108,5 +170,11 @@ const legacyPage = oldSpeedPage.replaceAll(`${origin}/internet-speed-test/`, `${
 const legacyOutput = path.join(root, "dist/products/test/index.html");
 await mkdir(path.dirname(legacyOutput), { recursive: true });
 await writeFile(legacyOutput, legacyPage);
-console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages and ${Object.keys(legalPages).length} policy pages.`);
+let sitemap = await readFile(path.join(root, "dist/sitemap.xml"), "utf8");
+for (const slug of [...coreTools.map(([toolSlug]) => toolSlug), ...Object.keys(legalPages)]) {
+  const url = `${origin}/${slug}/`;
+  if (!sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
+}
+await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
+console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides and ${Object.keys(legalPages).length} policy pages.`);
 
