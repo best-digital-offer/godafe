@@ -1,10 +1,11 @@
 [
   {
-    "id": "same-origin",
-    "name": "",
-    "downloadUrl": "/backend/garbage",
-    "uploadUrl": "/backend/empty",
-    "pingUrl": "/backend/empty",
-    "ipUrl": "/backend/getIP"
+    "id": "oregon",
+    "name": "Godafe Test Server",
+    "location": "Oregon, United States",
+    "downloadUrl": "https://godafe-speedtest.onrender.com/backend/garbage",
+    "uploadUrl": "https://godafe-speedtest.onrender.com/backend/empty",
+    "pingUrl": "https://godafe-speedtest.onrender.com/backend/empty",
+    "ipUrl": "https://godafe-speedtest.onrender.com/backend/getIP"
   }
 ]
