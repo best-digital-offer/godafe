@@ -49,7 +49,7 @@ export function AsliToolPage({ slug }: { slug: string }) {
   const [qrText, setQrText] = useState("");
   const [qrImage, setQrImage] = useState("");
   const tool = asliTools.find((item) => item[0] === slug);
-  const available = slug.startsWith("csv-to-") || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter", ...rasterFormats].includes(slug);
+  const available = csvFormats.includes(slug.slice("csv-to-".length)) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter", ...rasterFormats].includes(slug);
   const groups = useMemo(() => [
     { title: "Documents and PDF", items: asliTools.filter((x) => /pdf|word|excel|csv|txt|epub|ppt|ofx|qbo|qfx|qif|iif|bank|markdown|ipynb/.test(x[0])) },
     { title: "Images and media", items: asliTools.filter((x) => /jpg|png|webp|avif|heic|jfif|bmp|gif|ico|tiff|psd|svg|video/.test(x[0])) },
