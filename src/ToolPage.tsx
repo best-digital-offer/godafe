@@ -48,6 +48,24 @@ const localizedExplanations: Record<string, Record<string, string>> = {
  ru: {"internet-speed-test":"Тест передаёт данные доступному серверу и оценивает скорость загрузки и отдачи, а также время отклика. На результат влияют устройство, локальная сеть, провайдер и маршрут.","wifi-speed-test":"Тест измеряет интернет через текущую сеть WiFi. Он не позволяет отдельно определить ограничения WiFi, роутера и провайдера.","ping-test":"Страница измеряет время браузерных запросов с учётом обработки браузером и сервером. Это не ICMP ping, поэтому результат может отличаться от пинга в игре."},
  ko: {"internet-speed-test":"사용 가능한 서버와 데이터를 주고받아 다운로드, 업로드 및 응답 시간을 측정합니다. 기기, 로컬 네트워크, 통신사와 경로에 따라 결과가 달라집니다.","wifi-speed-test":"현재 WiFi 연결을 통해 인터넷 성능을 측정합니다. 무선 신호, 공유기, 통신사의 제한을 각각 구분할 수는 없습니다.","ping-test":"브라우저와 서버 처리 시간을 포함한 요청 응답 시간을 측정합니다. ICMP 핑이 아니므로 게임 서버의 핑과 다를 수 있습니다."},
 };
+function isValidIPv6(value:string) {
+ const address=value.trim();
+ if(!address||!/[a-fA-F0-9:]/.test(address)||/[^a-fA-F0-9:.]/.test(address)||address.includes(":::"))return false;
+ const halves=address.split("::");
+ if(halves.length>2)return false;
+ const groups=address.includes("::")?[...halves[0].split(":"),...halves[1].split(":")].filter(Boolean):address.split(":");
+ let ipv4Tail=false;
+ if(groups.some((group,index)=>group.includes(".")&&index!==groups.length-1))return false;
+ if(groups.at(-1)?.includes(".")){
+  const octets=groups.at(-1)!.split(".");
+  if(octets.length!==4||octets.some(part=>!/^\d{1,3}$/.test(part)||Number(part)>255))return false;
+  ipv4Tail=true;
+ }
+ const hexGroups=ipv4Tail?groups.slice(0,-1):groups;
+ if(hexGroups.some(group=>!/^\w{1,4}$/.test(group)||!/^[a-fA-F0-9]+$/.test(group)))return false;
+ const groupCount=hexGroups.length+(ipv4Tail?2:0);
+ return address.includes("::")?groupCount<8:groupCount===8;
+}
 function Tool({slug,seoLocale}:{slug:string;seoLocale?:keyof typeof seoLocales}) {
  const item=tools.find(t=>t[0]===slug)!; const [a,setA]=useState(""); const [b,setB]=useState("100"); const [result,setResult]=useState(""); const [copied,setCopied]=useState(false);
  const localizedSeo=seoLocale?(slug==="wifi-speed-test"?seoLocales[seoLocale].wifi:slug==="ping-test"?seoLocales[seoLocale].ping:seoLocales[seoLocale].speed):undefined;
@@ -64,7 +82,7 @@ function Tool({slug,seoLocale}:{slug:string;seoLocale?:keyof typeof seoLocales})
  const showFirstInput=addressInput||dnsInput||singleNumberTools.includes(slug)||twoNumberTools.includes(slug);
  const needsAddress=["ipv4-checker","ipv6-checker","ip-ping-test"].includes(slug);
  const canRun=calculator&&(!needsAddress&&!dnsInput||Boolean(a.trim()));
- const run=async()=>{setResult("Checking…"); try { if(slug.includes("ipv4")||slug.includes("ipv6")){ const v=a; const ok=slug.includes("ipv4")?/^(\d{1,3}\.){3}\d{1,3}$/.test(v)&&v.split(".").every(n=>+n<=255):v.includes(":");setResult(ok?"Valid address format":"Address format is not valid"); }
+ const run=async()=>{setResult("Checking…"); try { if(slug.includes("ipv4")||slug.includes("ipv6")){ const v=a; const ok=slug.includes("ipv4")?/^(\d{1,3}\.){3}\d{1,3}$/.test(v)&&v.split(".").every(n=>+n<=255):isValidIPv6(v);setResult(ok?"Valid address format":"Address format is not valid"); }
  else if(slug.includes("dns")){const domain=a.trim().replace(/^https?:\/\//,"").split("/")[0];const r=await fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}&type=A`);const d=await r.json();setResult((d.Answer||[]).map((x:any)=>x.data).join(", ")||"No A records found");}
  else if(["what-is-my-ip","ip-address-lookup","ip-location","my-isp"].includes(slug)){const address=/^[0-9a-fA-F:.]+$/.test(a)&&a.includes(".")||a.includes(":")?`/${encodeURIComponent(a)}/`:"/";const r=await fetch(`https://ipapi.co${address}json/`);const d=await r.json();setResult([d.ip,d.city,d.region,d.country_name,d.org].filter(Boolean).join(" · ")||d.reason||"No public IP details returned");}
  else if(slug==="ip-ping-test"){setResult("Browsers cannot send ICMP ping to an IP address. Use your device’s ping command for a true IP ping; this page does not claim to measure it.")}
