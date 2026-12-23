@@ -14,14 +14,15 @@ STATIC_DIR=dist node server/index.mjs   # http://localhost:8080
 
 ## Production
 
-1. **Site**: deploy `dist/` to any static host, for example Cloudflare Pages.
+1. **Site**: deploy this Vite project to Vercel. `vercel.json` rewrites clean tool and guide URLs to the SPA entry point.
 2. **Test servers**: run `server/` on machines with a fast, unmetered uplink, one per region.
    Do not put them behind a caching or compressing proxy, and do not use the static host for this.
    ```sh
    docker build -t godafe-server server
    docker run -d -p 8080:8080 -e ALLOWED_ORIGINS=https://godafe.com godafe-server
    ```
-   Put TLS in front of it (Caddy, nginx or similar), because an HTTPS page cannot call an HTTP server.
+   The speed-test service is separate from the Vercel static deployment. Configure `public/servers.json` with one or more real HTTPS server URLs before claiming full upload/download testing in production. Until a reachable server is configured, the UI reports a limited test and skips upload.
+   Put TLS in front of each test server (Caddy, nginx or similar), because an HTTPS page cannot call an HTTP server.
    With nginx, set `proxy_buffering off`, `proxy_request_buffering off`, `gzip off` and
    `client_max_body_size 64m`.
 3. **Connect them** by editing `servers.json` on the static host. No rebuild is needed.
@@ -63,3 +64,4 @@ Figures are payload throughput, with no added factor for protocol overhead.
 Dictionaries live in `src/i18n`. The selector switches language on the same URL, so there are no
 `hreflang` tags yet. Add them, with sitemap entries, once each language has its own prerendered URL
 (such as `/es/`).
+
