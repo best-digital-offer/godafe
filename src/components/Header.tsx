@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { LOCALES, setLocale, useLocale, useT, type Locale } from "@/i18n";
+import { seoLocales } from "@/i18n/seo";
 import { Logo } from "./Logo";
 
 export function useNavLinks() {
@@ -19,20 +20,36 @@ export function useNavLinks() {
 function LanguageSelect() {
   const t = useT();
   const locale = useLocale();
+  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test)\/?$/);
+  const toolSlug = localizedPath?.[2];
+  const localizedLocale = localizedPath?.[1] ?? (toolSlug ? "en" : undefined);
+  const changeLocale = (value: string) => {
+    if (toolSlug && value in seoLocales) {
+      window.location.assign(value === "en" ? `/${toolSlug}/` : `/${value}/${toolSlug}/`);
+      return;
+    }
+    setLocale(value as Locale);
+  };
   return (
     <label className="relative flex items-center text-sm text-mute transition-colors hover:text-text">
       <span className="sr-only">{t.nav.language}</span>
       <Globe className="pointer-events-none absolute left-3 size-4 max-[359px]:hidden" aria-hidden="true" />
       <select
-        value={locale}
-        onChange={(e) => setLocale(e.target.value as Locale)}
+        value={localizedLocale ?? locale}
+        onChange={(e) => changeLocale(e.target.value)}
         className="h-11 appearance-none rounded-lg bg-transparent pr-7 pl-1 min-[360px]:pr-8 min-[360px]:pl-9 text-inherit [&>option]:bg-panel [&>option]:text-text"
       >
-        {Object.entries(LOCALES).map(([code, l]) => (
+        {localizedLocale
+          ? Object.entries(seoLocales).map(([code, l]) => (
           <option key={code} value={code} lang={code}>
             {l.name}
           </option>
-        ))}
+          ))
+          : Object.entries(LOCALES).map(([code, l]) => (
+          <option key={code} value={code} lang={code}>
+            {l.name}
+          </option>
+          ))}
       </select>
       <ChevronDown className="pointer-events-none absolute right-2.5 size-4" aria-hidden="true" />
     </label>
@@ -135,3 +152,4 @@ export function Header() {
     </header>
   );
 }
+
