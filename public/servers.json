@@ -1,11 +1,12 @@
 [
   {
-    "id": "oregon",
-    "name": "Godafe Test Server",
-    "location": "Oregon, United States",
-    "downloadUrl": "https://godafe-speedtest.onrender.com/backend/garbage",
-    "uploadUrl": "https://godafe-speedtest.onrender.com/backend/empty",
-    "pingUrl": "https://godafe-speedtest.onrender.com/backend/empty",
-    "ipUrl": "https://godafe-speedtest.onrender.com/backend/getIP"
+    "id": "vercel",
+    "name": "Vercel Test Endpoint",
+    "location": "Vercel",
+    "downloadUrl": "/api/backend/garbage",
+    "uploadUrl": "/api/backend/empty",
+    "pingUrl": "/api/backend/empty",
+    "ipUrl": "/api/backend/getIP"
   }
 ]
+
