@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://godafe.vercel.app/</loc></url>
-<url><loc>https://godafe.vercel.app/internet-speed-test/</loc></url>
+<url><loc>https://godafe.vercel.app/products/test/</loc></url>
 <url><loc>https://godafe.vercel.app/fr/internet-speed-test/</loc></url>
 <url><loc>https://godafe.vercel.app/fr/wifi-speed-test/</loc></url>
 <url><loc>https://godafe.vercel.app/fr/ping-test/</loc></url>
@@ -266,6 +266,7 @@
 
 <url><loc>https://godafe.vercel.app/file-tools/csv-converter-hub/</loc></url>
 </urlset>
+
 
 
 

@@ -82,5 +82,10 @@ async function renderPage(locale, slug) {
 for (const locale of Object.keys(seoLocales)) {
   for (const slug of tools) await renderPage(locale, slug);
 }
+const oldSpeedPage = await readFile(path.join(root, "dist/internet-speed-test/index.html"), "utf8");
+const legacyPage = oldSpeedPage.replaceAll(`${origin}/internet-speed-test/`, `${origin}/products/test/`);
+const legacyOutput = path.join(root, "dist/products/test/index.html");
+await mkdir(path.dirname(legacyOutput), { recursive: true });
+await writeFile(legacyOutput, legacyPage);
 console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages.`);
 

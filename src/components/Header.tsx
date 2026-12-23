@@ -20,8 +20,8 @@ export function useNavLinks() {
 function LanguageSelect() {
   const t = useT();
   const locale = useLocale();
-  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test)\/?$/);
-  const toolSlug = localizedPath?.[2];
+  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|products\/test)\/?$/);
+  const toolSlug = localizedPath?.[2] === "products/test" ? "internet-speed-test" : localizedPath?.[2];
   const localizedLocale = localizedPath?.[1] ?? (toolSlug ? "en" : undefined);
   const changeLocale = (value: string) => {
     if (toolSlug && value in seoLocales) {

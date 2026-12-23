@@ -15,6 +15,7 @@ import { seoLocales } from "@/i18n/seo";
 
 export default function App() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
+  if (slug === "products/test") return <ToolPage slug="internet-speed-test" canonicalPath="/products/test/" />;
   if (slug === "file-tools") return <AsliToolPage slug="" />;
   if (slug.startsWith("file-tools/")) {
     const fileToolSlug = slug.replace(/^file-tools\/?/, "");

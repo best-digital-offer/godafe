@@ -3,7 +3,7 @@
 > Godafe provides a free browser-based internet speed test and practical network diagnostic tools.
 
 ## Internet speed and connection tools
-- [Internet speed test](https://godafe.vercel.app/internet-speed-test/): measures download throughput, upload throughput, browser request latency, and jitter against Godafe's configured Vercel endpoint.
+- [Internet speed test](https://godafe.vercel.app/products/test/): measures download throughput, upload throughput, browser request latency, and jitter against Godafe's configured Vercel endpoint.
 - [WiFi speed test](https://godafe.vercel.app/wifi-speed-test/): measures the internet connection while the device is on WiFi; it cannot isolate the wireless link from the router or provider path.
 - [Download speed test](https://godafe.vercel.app/download-speed-test/)
 - [Upload speed test](https://godafe.vercel.app/upload-speed-test/)
@@ -26,4 +26,5 @@ Speed results depend on the device, local network, route, server, and background
 ## Site data
 - [Sitemap](https://godafe.vercel.app/sitemap.xml)
 - [Robots rules](https://godafe.vercel.app/robots.txt)
+
 
