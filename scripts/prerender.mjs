@@ -64,7 +64,7 @@ async function renderPage(locale, slug) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
-    `<script type="application/ld+json">${JSON.stringify(schema)}</script>`);
+    `<script id="godafe-tool-schema" type="application/ld+json">${JSON.stringify(schema)}</script>`);
 
   const related = tools.filter((item) => item !== slug).map((item) => {
     const pair = item === "internet-speed-test" ? localeData.speed : item === "wifi-speed-test" ? localeData.wifi : localeData.ping;
