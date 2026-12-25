@@ -55,7 +55,9 @@ const fileToolSource = ts.createSourceFile("fileToolAvailability.ts", fileToolSo
 const csvFormats = readLiteral(findInitializer("csvFormats", fileToolSource));
 const pdfTools = readLiteral(findInitializer("pdfTools", fileToolSource));
 const rasterFormats = readLiteral(findInitializer("rasterFormats", fileToolSource));
-const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug);
+const {extendedToolGuide}=await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(fileToolSourceText,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString("base64")}`);
+const extendedTools=readLiteral(findInitializer("extendedTools",fileToolSource));
+const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug) || extendedTools.includes(slug);
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
 const toolPath = (slug, locale = "en") => locale === "en" ? (slug === "internet-speed-test" ? "/products/test" : `/${slug}/`) : `/${locale}/${slug}/`;
 const kind = slug => slug === "wifi-speed-test" ? "wifi" : slug === "ping-test" ? "ping" : "speed";
@@ -229,6 +231,8 @@ const fileGuide = (slug, name, description) => {
       "pdf-watermark": "Enter watermark text, then choose pages or leave the page field empty for all pages. The tool draws a light diagonal text mark.",
     };
     how = `${notes[slug]} Processing uses pdf-lib in your browser. Encrypted PDFs and very large files may fail or exceed available browser memory.`;
+  } else if (extendedTools.includes(slug)) {
+    how=extendedToolGuide(slug,description);
   } else if (slug.startsWith("csv-to-") || slug === "csv-converter-hub") {
     const target = slug === "csv-converter-hub" ? "the selected format" : slug.slice("csv-to-".length).toUpperCase();
     how = `Select a CSV file with a header row. The browser parses quoted fields and rows, then writes the data as ${target}. The contents stay in the browser. Review the output before importing it; special characters and target-format rules can affect how another app reads it.`;
