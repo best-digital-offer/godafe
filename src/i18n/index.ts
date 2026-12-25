@@ -30,6 +30,7 @@ let locale = initialLocale();
 const listeners = new Set<() => void>();
 
 function applyToDocument() {
+  if (location.pathname.replace(/\/+$/, "") !== "") return;
   const { meta } = LOCALES[locale].dict;
   document.documentElement.lang = locale;
   document.title = meta.title;
@@ -64,3 +65,4 @@ export function formatNumber(value: number, loc: Locale) {
     maximumFractionDigits: digits,
   }).format(value);
 }
+
