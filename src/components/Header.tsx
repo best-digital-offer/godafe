@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { setLocale, useLocale } from "@/i18n";
-import { getNavigation, pathLanguage } from "@/i18n/navigation";
+import { getNavigation, pathLanguage, hasLocalGuides } from "@/i18n/navigation";
 import { seoLocales } from "@/i18n/seo";
 import { toolPath } from "@/seo";
 import { Logo } from "./Logo";
@@ -19,7 +19,7 @@ export function useNavLinks() {
     { href: toolPath("wifi-speed-test", localized), label: nav.wifi },
     { href: toolPath("ping-test", localized), label: nav.ping },
     { href: "/tools/", label: nav.tools },
-    { href: "/guides/", label: nav.guide },
+    { href: hasLocalGuides(localized) ? `/${localized}/guides/` : "/guides/", label: nav.guide },
   ];
   return [
     { href: "/", label: nav.home },
@@ -43,6 +43,7 @@ function LanguageSelect() {
       setLocale("en");
       return;
     }
+    if(/\/guides(?:\/|$)/.test(window.location.pathname) && (value==="en" || hasLocalGuides(value))) {window.location.assign(value==="en"?"/guides/":`/${value}/guides/`);return;}
     window.location.assign(toolPath(toolSlug ?? "internet-speed-test", value));
   };
   return (
@@ -170,6 +171,7 @@ export function Header() {
     </header>
   );
 }
+
 
 
 
