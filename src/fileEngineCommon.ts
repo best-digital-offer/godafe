@@ -28,7 +28,7 @@ export async function loadImage(blob:Blob):Promise<HTMLCanvasElement>{
 }
 export function flatten(c:HTMLCanvasElement,color="#fff"){const v=canvas(c.width,c.height),g=ctx(v);g.fillStyle=color;g.fillRect(0,0,v.width,v.height);g.drawImage(c,0,0);return v;}
 export async function zipped(items:Output[], name:string):Promise<Output>{const {default:JSZip}=await import("jszip");const z=new JSZip();const used=new Set<string>();for(let i=0;i<items.length;i++){const item=items[i];let n=item.name.replace(/[\\/]/g,"_");if(used.has(n))n=(i+1)+"-"+n;used.add(n);z.file(n,await item.blob.arrayBuffer());}return out(await z.generateAsync({type:"blob",compression:"DEFLATE"}),name,"application/zip");}
-export async function archive(file:File){const {default:JSZip}=await import("jszip");return await JSZip.loadAsync(await file.arrayBuffer());}
+export async function archive(file:File){const {default:JSZip}=await import("jszip");const z=await JSZip.loadAsync(await file.arrayBuffer());let size=0,count=0;for(const entry of Object.values(z.files)){if(entry.dir)continue;count++;size+=Number((entry as any)._data?.uncompressedSize??0);if(count>10000||size>200*1024*1024)throw new Error("Archive exceeds the safe local expansion limit.");}return z;}
 export function xml(s:string){const d=new DOMParser().parseFromString(s,"application/xml");if(d.getElementsByTagName("parsererror").length)throw new Error("Invalid XML document.");return d;}
 export function nodes(root:Document|Element,name:string):Element[]{return Array.from(root.getElementsByTagNameNS("*",name));}
 export const bounded = (v:number|undefined,min:number,max:number,defaultValue:number)=>Number.isFinite(v)?Math.max(min,Math.min(max,Number(v))):defaultValue;
