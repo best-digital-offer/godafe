@@ -3,13 +3,14 @@ import { AnimatePresence, m } from "motion/react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { LOCALES, setLocale, useLocale, useT, type Locale } from "@/i18n";
 import { seoLocales } from "@/i18n/seo";
+import { toolPath } from "@/seo";
 import { Logo } from "./Logo";
 
 export function useNavLinks() {
   const { nav } = useT();
   return [
     { href: "/", label: nav.home },
-    { href: "/internet-speed-test/", label: nav.test },
+    { href: "/products/test", label: nav.test },
     { href: "/tools/", label: nav.tools },
     { href: "/file-tools/", label: "File Tools" },
     { href: "/wifi-speed-test/", label: nav.wifi },
@@ -25,7 +26,7 @@ function LanguageSelect() {
   const localizedLocale = localizedPath?.[1] ?? (toolSlug ? "en" : undefined);
   const changeLocale = (value: string) => {
     if (toolSlug && value in seoLocales) {
-      window.location.assign(value === "en" ? `/${toolSlug}/` : `/${value}/${toolSlug}/`);
+      window.location.assign(toolPath(toolSlug, value));
       return;
     }
     setLocale(value as Locale);
@@ -152,4 +153,5 @@ export function Header() {
     </header>
   );
 }
+
 
