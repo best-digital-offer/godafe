@@ -58,6 +58,7 @@ const localizedControls: Record<string,{start:string;again:string;run:string;dow
  zh:{start:"开始测速",again:"重新测试",run:"运行检测",download:"下载",upload:"上传",ping:"Ping",jitter:"抖动",how:"工作原理"},
  ru:{start:"Начать тест",again:"Повторить тест",run:"Проверить",download:"Загрузка",upload:"Отдача",ping:"Ping",jitter:"Джиттер",how:"Как это работает"},
  ko:{start:"속도 측정 시작",again:"다시 테스트",run:"검사 실행",download:"다운로드",upload:"업로드",ping:"핑",jitter:"지터",how:"작동 방식"},
+ fi:{start:"Aloita nopeustesti",again:"Testaa uudelleen",run:"Käynnistä testi",download:"Lataus",upload:"Lähetys",ping:"Ping",jitter:"Viiveen vaihtelu",how:"Näin testi toimii"},
 };
 const localizedExplanations: Record<string, Record<string, string>> = {
  en: {"internet-speed-test":"The test transfers data to an available endpoint and estimates download, upload and response time. Results reflect your device, local network, provider and route.","wifi-speed-test":"This measures internet performance over your current WiFi connection. It cannot separate wireless limits from router or provider performance.","ping-test":"This page measures browser request timing, including browser and server processing. It is not ICMP ping and may differ from latency to a game or other service."},
@@ -75,6 +76,7 @@ const localizedExplanations: Record<string, Record<string, string>> = {
  zh: {"internet-speed-test":"测试会与可用服务器传输数据，以估算下载、上传速度和响应时间。设备、本地网络、运营商及网络路径都会影响结果。","wifi-speed-test":"此测试通过当前 WiFi 连接测量互联网表现，无法单独区分无线信号、路由器或运营商造成的限制。","ping-test":"此页面测量浏览器请求时间，其中包含浏览器和服务器处理时间。这不是 ICMP Ping，结果可能与游戏延迟不同。"},
  ru: {"internet-speed-test":"Тест передаёт данные доступному серверу и оценивает скорость загрузки и отдачи, а также время отклика. На результат влияют устройство, локальная сеть, провайдер и маршрут.","wifi-speed-test":"Тест измеряет интернет через текущую сеть WiFi. Он не позволяет отдельно определить ограничения WiFi, роутера и провайдера.","ping-test":"Страница измеряет время браузерных запросов с учётом обработки браузером и сервером. Это не ICMP ping, поэтому результат может отличаться от пинга в игре."},
  ko: {"internet-speed-test":"사용 가능한 서버와 데이터를 주고받아 다운로드, 업로드 및 응답 시간을 측정합니다. 기기, 로컬 네트워크, 통신사와 경로에 따라 결과가 달라집니다.","wifi-speed-test":"현재 WiFi 연결을 통해 인터넷 성능을 측정합니다. 무선 신호, 공유기, 통신사의 제한을 각각 구분할 수는 없습니다.","ping-test":"브라우저와 서버 처리 시간을 포함한 요청 응답 시간을 측정합니다. ICMP 핑이 아니므로 게임 서버의 핑과 다를 수 있습니다."},
+ fi:{"internet-speed-test":"Testi siirtää dataa käytettävissä olevaan mittauspalvelimeen ja arvioi lataus- ja lähetysnopeutta sekä vasteaikaa. Tulokseen vaikuttavat laite, paikallinen verkko ja internetreitti.","wifi-speed-test":"Mittaus arvioi internetin toimintaa nykyisen WiFi-yhteyden kautta. Se ei yksin erota WLAN-verkon, reitittimen ja operaattorin vaikutuksia.","ping-test":"Sivu mittaa selainpyyntöjen keston, mukaan lukien palvelimen käsittelyaika. Se ei ole ICMP-ping, ja tulos voi erota pelipalvelimen viiveestä."},
 };
 function isValidIPv6(value:string) {
  const address=value.trim();
