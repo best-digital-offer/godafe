@@ -29,7 +29,17 @@ Figures are payload throughput, with no added factor for protocol overhead.
 
 ## Languages
 
-Dictionaries live in `src/i18n`. The selector switches language on the same URL, so there are no
-`hreflang` tags yet. Add them, with sitemap entries, once each language has its own prerendered URL
-(such as `/es/`).
+The homepage has three UI dictionaries. Speed, WiFi and ping pages have 15 separately prerendered localized URLs with translated primary content and language navigation.
 
+
+
+## SEO launch
+
+While the registrar transfer is pending, builds use the Vercel preview origin and noindex. The historical speed-test route is `/products/test`. The alternate English alias permanently redirects there; each translated speed, WiFi and ping page has a self-canonical and reciprocal language links.
+
+Once the domain is actually under your control:
+1. Attach godafe.com and configure DNS in Vercel.
+2. Set the production environment variable `VITE_SITE_URL=https://godafe.com` and redeploy. The build generates custom-domain canonical URLs, hreflang, robots.txt and sitemap. Keep previews without this variable.
+3. Confirm the exact historical URL is HTTP 200 and indexable; check localized pages and the sitemap. Unknown URLs should respond with a real 404, not redirect to the homepage. Redirect only historical URLs with equivalent replacements.
+4. Verify the domain in Google Search Console, inspect the legacy URL, submit the custom-domain sitemap and check coverage, security issues, and manual actions.
+5. Keep the speed-test methodology and source-linked editorial guides accurate. They contain illustrative calculations, not claims of independent lab testing.
