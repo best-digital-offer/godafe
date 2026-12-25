@@ -12,6 +12,7 @@ const origin = process.env.VITE_SITE_URL === "https://godafe.com" ? "https://god
 const staging = origin !== "https://godafe.com";
 const localized = JSON.parse(await readFile(path.join(root, "src/content/localized.json"), "utf8"));
 const editorial = JSON.parse(await readFile(path.join(root, "src/content/editorial.json"), "utf8"));
+const internationalGuides = JSON.parse(await readFile(path.join(root, "src/content/international-guides.json"), "utf8"));
 const template = (await readFile(path.join(root, "dist/index.html"), "utf8")).replaceAll("https://godafe.vercel.app", origin).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="' + (staging ? "noindex,follow" : "index,follow,max-image-preview:large") + '" />');
 const legalPages = JSON.parse(await readFile(path.join(root, "src/legalPages.json"), "utf8"));
 const toolSourceText = await readFile(path.join(root, "src/ToolPage.tsx"), "utf8");
@@ -120,7 +121,9 @@ async function renderPage(locale, slug) {
   const copy = localized[locale];
   const landingGuide = copy[kind(slug)].map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join("");
   const extra = locale === "en" ? '<li><a href="/download-speed-test/">Download speed test</a></li><li><a href="/upload-speed-test/">Upload speed test</a></li><li><a href="/network-speed-test/">Network speed test</a></li><li><a href="/methodology/">Testing methodology</a></li>' : "";
-  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(copy.limits)}</p>${landingGuide}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
+  const localGuideGroup=internationalGuides[locale];
+  const localGuideLinks=localGuideGroup?`<section><h2>${escapeHtml(localGuideGroup.title)}</h2><ul>${localGuideGroup.articles.map(a=>`<li><a href="/${locale}/guides/${a.slug}/">${escapeHtml(a.title)}</a></li>`).join("")}</ul><a href="/${locale}/guides/">${escapeHtml(localGuideGroup.allLabel)}</a></section>`:"";
+  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(copy.limits)}</p>${landingGuide}${localGuideLinks}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
   html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, staticContent);
 
   const output = path.join(root, "dist", ...toolPath(slug, locale).split("/").filter(Boolean), "index.html");
@@ -204,11 +207,12 @@ toolsHtml = toolsHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="
 await mkdir(path.join(root, "dist/tools"), { recursive: true });
 await writeFile(path.join(root, "dist/tools/index.html"), toolsHtml);
 const guideDirectory = `<main class="shell py-12"><p><a href="/">Home</a> / Guides</p><h1>Internet speed and network guides</h1><p>Plain-language explanations of speed, latency, WiFi and how to interpret browser measurements. Use a guide to choose a relevant check, then compare repeated results under similar conditions.</p><ul>${guideTitles.map((title, index) => `<li><article><h2><a href="/guide-${guideSlugs[index]}/">${escapeHtml(title)}</a></h2><p>${escapeHtml(guideBodies[index])}</p></article></li>`).join("")}</ul><p>Explore <a href="/tools/">all network tools</a> or read the <a href="/methodology/">testing methodology</a>.</p></main>`;
+const languageGuideNav = `<nav aria-label="Guides in other languages"><ul>${Object.keys(internationalGuides).map(locale=>`<li><a lang="${locale}" href="/${locale}/guides/">${escapeHtml(seoLocales[locale].name)}</a></li>`).join("")}</ul></nav>`;
 let guidesHtml = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>Internet Speed and Network Guides | Godafe</title>");
 guidesHtml = setMeta(guidesHtml, "name", "description", "Practical guides to internet speed, download and upload, ping, WiFi, Ethernet and speed test results.");
 guidesHtml = setMeta(guidesHtml, "property", "og:url", `${origin}/guides/`);
 guidesHtml = guidesHtml.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${origin}/guides/" />`);
-guidesHtml = guidesHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${guideDirectory}</div>`);
+guidesHtml = guidesHtml.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${guideDirectory}${languageGuideNav}</div>`);
 await mkdir(path.join(root, "dist/guides"), { recursive: true });
 await writeFile(path.join(root, "dist/guides/index.html"), guidesHtml);
 const fileGuide = (slug, name, description) => {
@@ -306,16 +310,51 @@ for (const [slug, page] of Object.entries(legalPages)) {
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
+// Independently authored, localized informational guides; no hreflang mappings
+// between articles with different topics. Every page has its own canonical.
+const internationalPath=(locale,slug="")=>`/${locale}/guides/${slug?slug+"/":""}`;
+for(const [locale,group] of Object.entries(internationalGuides)){
+  for(const article of [null,...group.articles]){
+    const pagePath=internationalPath(locale,article?.slug);
+    const canonical=origin+pagePath;
+    const headline=article?.title??group.title;
+    const title=headline+" | Godafe";
+    const description=article?.description??group.description;
+    let html=template.replace('<html lang="en">',`<html lang="${locale}"${locale==="ar"?' dir="rtl"':""}>`);
+    html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${escapeHtml(title)}</title>`);
+    for(const [attr,name,value] of [
+      ["name","description",description],["property","og:type",article?"article":"website"],["property","og:url",canonical],["property","og:title",title],["property","og:description",description],["property","og:locale",localeIds[locale]],["name","twitter:title",title],["name","twitter:description",description]
+    ]) html=setMeta(html,attr,name,value);
+    html=html.replace(/<link\s+rel="canonical"[^>]*>/i,`<link rel="canonical" href="${canonical}" />`);
+    html=html.replace(/<link\s+rel="alternate"[^>]*hreflang=[^>]*>/gi,"");
+    const schema=article?{"@context":"https://schema.org","@type":"Article",headline,description,datePublished:"2026-12-25",dateModified:"2026-12-25",mainEntityOfPage:canonical,inLanguage:locale,author:{"@type":"Organization",name:"Godafe",url:origin+"/about/"},publisher:{"@type":"Organization",name:"Godafe"},citation:article.sources.map(([,url])=>url)}:
+      {"@context":"https://schema.org","@type":"CollectionPage",name:headline,description,inLanguage:locale,url:canonical};
+    html=html.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,"");
+    html=html.replace("</head>",`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script></head>`);
+    const toolLabel=slug=>seoLocales[locale][kind(slug)][0].replace(/\s*\|\s*Godafe\s*$/i,"");
+    const breadcrumb=`<nav><a href="${toolPath("internet-speed-test",locale)}">${escapeHtml(toolLabel("internet-speed-test"))}</a> / <a href="${internationalPath(locale)}">${escapeHtml(group.allLabel)}</a></nav>`;
+    const sections=article?.sections.map(([h,b])=>`<section><h2>${escapeHtml(h)}</h2><p>${escapeHtml(b)}</p></section>`).join("")??"";
+    const sources=article?.sources.map(([label,url])=>`<li><a href="${escapeHtml(url)}">${escapeHtml(label)}</a></li>`).join("")??"";
+    const cards=group.articles.filter(a=>a.slug!==article?.slug).map(a=>`<article><h2><a href="${internationalPath(locale,a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.description)}</p></article>`).join("");
+    const content=article?`<article><h1>${escapeHtml(headline)}</h1><p>${escapeHtml(group.byline)} · ${escapeHtml(group.published)}</p><p>${escapeHtml(article.intro)}</p>${sections}<h2>${escapeHtml(group.relatedLabel)}</h2><p><a href="${toolPath(article.tool,locale)}">${escapeHtml(toolLabel(article.tool))}</a></p><h2>${escapeHtml(group.sourcesLabel)}</h2><ul>${sources}</ul><p>${escapeHtml(group.method)} <a href="/methodology/">${escapeHtml(group.methodLabel)}</a></p><section><h2>${escapeHtml(group.moreLabel)}</h2>${cards}</section></article>`:`<h1>${escapeHtml(headline)}</h1><p>${escapeHtml(description)}</p>${cards}`;
+    html=html.replace(/<div id="root">[\s\S]*?\n    <\/div>/,`<div id="root"><main class="shell">${breadcrumb}${content}</main></div>`);
+    const output=path.join(root,"dist",...pagePath.split("/").filter(Boolean),"index.html");
+    await mkdir(path.dirname(output),{recursive:true});await writeFile(output,html);
+  }
+}
+
 const sitemapPaths = new Set(["/", "/tools/", "/guides/", "/file-tools/"]);
 for (const locale of Object.keys(seoLocales)) for (const slug of tools) sitemapPaths.add(toolPath(slug, locale));
 for (const [slug] of coreTools) if (!tools.includes(slug)) sitemapPaths.add(`/${slug}/`);
 for (const slug of guideSlugs) sitemapPaths.add(`/guide-${slug}/`);
+for (const [locale,group] of Object.entries(internationalGuides)) { sitemapPaths.add(internationalPath(locale)); for(const article of group.articles)sitemapPaths.add(internationalPath(locale,article.slug)); }
 for (const slug of Object.keys(legalPages)) sitemapPaths.add(`/${slug}/`);
 for (const [slug] of fileTools) if (fileToolAvailable(slug)) sitemapPaths.add(`/file-tools/${slug}/`);
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...sitemapPaths].map(item=>`  <url><loc>${origin}${item}</loc></url>`).join("\n") + "\n</urlset>\n";
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
 await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n${staging ? "" : `\nSitemap: ${origin}/sitemap.xml\n`}`);
-console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} editorial guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} English editorial guides, ${Object.values(internationalGuides).reduce((count,g)=>count+g.articles.length,0)} localized articles and ${Object.keys(internationalGuides).length} localized guide hubs, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+
 
 
 

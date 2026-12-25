@@ -13,6 +13,7 @@ import { ToolPage } from "@/ToolPage";
 import { AsliToolPage } from "@/AsliToolPage";
 import { asliTools } from "@/asliTools";
 import { seoLocales } from "@/i18n/seo";
+import { InternationalGuide, guideGroups } from "@/InternationalGuide";
 
 function NotFound() { return <><Header/><main id="main" className="shell py-20"><h1 className="wide text-4xl">Page not found</h1><p className="mt-4 text-mute">This page is no longer available. Try the internet speed test, or browse our network tools.</p><div className="mt-7 flex flex-wrap gap-4"><a className="text-cyan underline" href="/products/test">Internet speed test</a><a className="text-cyan underline" href="/tools/">All network tools</a><a className="text-cyan underline" href="/">Home</a></div></main><Footer/></>; }
 
@@ -24,6 +25,12 @@ export default function App() {
     const fileToolSlug = slug.replace(/^file-tools\/?/, "");
     if (asliTools.some(([toolSlug]) => toolSlug === fileToolSlug)) return <AsliToolPage slug={fileToolSlug} />;
     return <NotFound />;
+  }
+  const internationalGuideMatch = slug.match(/^([a-z]{2})\/guides(?:\/([a-z0-9-]+))?$/);
+  if(internationalGuideMatch){
+    const [,lang,articleSlug=""]=internationalGuideMatch;
+    if(lang in guideGroups && (!articleSlug || guideGroups[lang].articles.some(a=>a.slug===articleSlug))) return <InternationalGuide locale={lang as keyof typeof seoLocales} slug={articleSlug}/>;
+    return <NotFound/>;
   }
   const localizedToolMatch = slug.match(/^([a-z]{2})\/(internet-speed-test|wifi-speed-test|ping-test)$/);
   if (localizedToolMatch && localizedToolMatch[1] in seoLocales) {
@@ -60,6 +67,7 @@ export default function App() {
     </LazyMotion>
   );
 }
+
 
 
 
