@@ -329,5 +329,173 @@
     ]
    }
   ]
+ },
+ "id": {
+  "title": "Panduan kecepatan internet dan WiFi",
+  "description": "Cara cek kecepatan internet, membaca hasil Mbps, dan mencari penyebab koneksi WiFi yang tidak stabil.",
+  "sourcesLabel": "Sumber dan bacaan lanjutan",
+  "byline": "Panduan editorial Godafe",
+  "published": "Terbit 25 Desember 2026",
+  "relatedLabel": "Coba pengujian koneksi",
+  "allLabel": "Semua panduan",
+  "moreLabel": "Baca juga",
+  "method": "Angka contoh merupakan ilustrasi, bukan hasil pengukuran langsung. Godafe bukan layanan pengukuran resmi pemerintah atau penyedia internet.",
+  "methodLabel": "Metode pengukuran (bahasa Inggris)",
+  "articles": [
+   {
+    "slug": "cara-cek-kecepatan-internet-mbps",
+    "title": "Cara cek kecepatan internet di HP dan laptop: pahami Mbps, upload, dan ping",
+    "description": "Tes kecepatan internet dengan kondisi yang bisa dibandingkan. Pelajari arti Mbps, perbedaan jaringan seluler dan WiFi, serta penggunaan kuota saat tes.",
+    "intro": "Paket internet tertulis 100 Mbps, tetapi angka unduhan di laptop terlihat jauh lebih kecil. Belum tentu ada masalah pada jaringan: bisa jadi kedua angka itu memakai satuan berbeda. Sebelum mengganti paket atau menghubungi layanan pelanggan, coba ukur koneksi yang sedang dipakai dan catat hasilnya dengan cara yang benar.",
+    "tool": "internet-speed-test",
+    "sections": [
+     [
+      "Pastikan jaringan yang diuji",
+      "Di HP, periksa apakah perangkat terhubung lewat WiFi atau data seluler. Jika tujuannya menguji WiFi rumah, pastikan perangkat tidak berpindah otomatis ke data seluler. Untuk membandingkan kinerja internet seluler, matikan WiFi sementara. Di laptop, gunakan kabel Ethernet apabila tersedia untuk mendapatkan pembanding yang tidak bergantung pada sinyal nirkabel. Pilih waktu ketika unduhan besar dan sinkronisasi cloud dapat dihentikan sejenak."
+     ],
+     [
+      "Baca angka Mbps dan MB/s tanpa tertukar",
+      "Download mengukur laju data yang diterima, sedangkan upload memperkirakan laju data yang dikirim. Satu byte terdiri dari delapan bit. Sebagai contoh hitungan, 100 Mbps setara secara teori dengan 12,5 MB/s. Dalam unduhan nyata, angka bisa lebih rendah karena overhead protokol, kondisi server, atau penggunaan jaringan oleh perangkat lain. Ping atau waktu respons, yang dinyatakan dalam milidetik, bukan ukuran banyaknya data yang diterima per detik."
+     ],
+     [
+      "Perhatikan kuota sebelum menekan tombol tes",
+      "Speed test memindahkan data sungguhan. Jumlahnya bergantung pada metode, lama pengujian, dan kecepatan koneksi; pengguna dengan paket data terbatas sebaiknya tidak melakukan pengujian berulang tanpa mempertimbangkan kuota. Jika salah satu pengukuran tidak tersedia, jangan mengartikannya sebagai nol Mbps. Periksa kembali mode tes dan apakah sambungan ke server pengujian berhasil."
+     ],
+     [
+      "Bandingkan hasil yang benar-benar sebanding",
+      "Catat jam, jenis jaringan, perangkat, hasil download dan upload, serta waktu respons. Lakukan dua atau tiga pengujian pada kondisi yang serupa dan lihat kisarannya. Jika hasil kabel dan WiFi berbeda jauh, periksa jaringan rumah terlebih dahulu. SIGMON dari Kementerian Komunikasi dan Digital menyediakan pilihan metode pengukuran dengan pemilihan server yang berbeda; hasil antarplatform tidak harus sama. Godafe mengukur kinerja jalur ke titik pengujiannya dan tidak menetapkan kepatuhan terhadap kontrak paket internet."
+     ]
+    ],
+    "sources": [
+     [
+      "Komdigi: SIGMON Signal Monitor",
+      "https://sigmon.komdigi.go.id/"
+     ],
+     [
+      "Telkomsel: panduan cek kecepatan internet",
+      "https://www.telkomsel.com/jelajah/jelajah-lifestyle/Internet-Speed-Test-Cara-Cek-Kecepatan-Internet-Mudah-ih"
+     ]
+    ]
+   },
+   {
+    "slug": "wifi-lemot-saat-video-call",
+    "title": "WiFi lemot saat video call? Cek upload, ping, dan kondisi router",
+    "description": "Kenali penyebab suara putus-putus dan video membeku melalui perbandingan WiFi di beberapa lokasi dan hasil pengukuran koneksi.",
+    "intro": "Saat menonton video, internet terasa lancar. Namun begitu rapat daring dimulai, orang lain mengeluh suara Anda putus-putus. Masalah seperti ini tidak selalu selesai dengan membeli paket download yang lebih cepat. Untuk panggilan video, arah pengiriman data dan kestabilan waktu respons juga berperan.",
+    "tool": "wifi-speed-test",
+    "sections": [
+     [
+      "Mulai dari gejala, bukan asumsi",
+      "Tanyakan apakah suara orang lain juga terputus di perangkat Anda, atau hanya mereka yang kesulitan mendengar suara Anda. Masalah satu arah bisa menjadi petunjuk untuk memeriksa upload. Bila hanya terjadi di satu aplikasi, cobalah layanan lain pada jaringan yang sama. Cek juga apakah perangkat lain yang menggunakan WiFi mengalami keluhan serupa."
+     ],
+     [
+      "Bandingkan tiga situasi di rumah",
+      "Gunakan perangkat yang sama untuk tes dekat router, kemudian pada tempat Anda biasanya melakukan panggilan. Bila memungkinkan, lakukan satu pengukuran lagi dengan kabel. Misalnya, angka ilustrasi 85 Mbps dekat router dan 14 Mbps di kamar memberi alasan untuk memeriksa jarak, penghalang, serta penggunaan WiFi di ruangan tersebut. Hasil tes internet tidak dapat digunakan sebagai pengukuran kekuatan sinyal radio dalam dBm."
+     ],
+     [
+      "Hentikan satu aktivitas, lalu ulangi pengukuran",
+      "Coba jeda pengunggahan foto ke cloud atau pengiriman file yang besar, lalu ulangi pengujian. Jika suara menjadi lebih stabil, penggunaan kapasitas unggah oleh aktivitas lain layak diperiksa. Jika Anda mengubah posisi router, lakukan satu perubahan dahulu dan uji lagi dari tempat yang sama. Hindari mengganti banyak pengaturan sekaligus sehingga Anda dapat mengetahui perubahan mana yang berguna."
+     ],
+     [
+      "Catat hasil untuk bantuan teknis",
+      "Simpan waktu kejadian, hasil download, upload dan waktu respons, jenis sambungan, serta nama aplikasi yang bermasalah. Jika koneksi kabel juga terus terganggu, hubungi penyedia layanan internet dengan catatan tersebut. Tes Godafe merupakan pemeriksaan awal; waktu respons HTTP di browser bukan ping ICMP langsung ke server aplikasi, dan tidak menunjukkan semua penyebab gangguan panggilan."
+     ]
+    ],
+    "sources": [
+     [
+      "Telkomsel: cara melakukan speed test WiFi",
+      "https://www.telkomsel.com/jelajah/jelajah-lifestyle/Speed-Test-WiFi-Cara-Cek-Kecepatan-Internet-dengan-Mudah"
+     ],
+     [
+      "Telkomsel: pengukuran kapasitas dan kualitas koneksi",
+      "https://www.telkomsel.com/jelajah/jelajah-lifestyle/Bandwidth-Test-Cara-Cek-Kapasitas-dan-Kualitas-Koneksi-Internet-ih"
+     ]
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "title": "インターネットとWi-Fiの速度ガイド",
+  "description": "回線速度の測り方、上り・下り・応答時間の見方、Wi-Fiの不調を切り分ける方法を解説します。",
+  "sourcesLabel": "参考資料",
+  "byline": "Godafe 編集ガイド",
+  "published": "公開：2026年12月25日",
+  "relatedLabel": "接続を測定する",
+  "allLabel": "ガイド一覧",
+  "moreLabel": "関連記事",
+  "method": "本文の数値例は説明用の仮定であり、実測結果ではありません。Godafe は通信事業者の公式測定サービスではありません。",
+  "methodLabel": "測定方法（英語）",
+  "articles": [
+   {
+    "slug": "internet-kaisen-sokudo-hakaru",
+    "title": "インターネット回線速度の測り方：下り・上り・Pingの違い",
+    "description": "回線速度測定で確認したい数値と単位を解説。光回線やWi-Fiで測定結果が異なる理由、結果を比較する手順を紹介します。",
+    "intro": "光回線を契約しているのに、ファイルのダウンロードに時間がかかる。スピードテストの数字を見ると、思っていたより低い。こうしたときは、まず回線そのものを調べたいのか、普段使っている場所での使い心地を確認したいのかを分けて考えると、次に何を試せばよいかが見えてきます。",
+    "tool": "internet-speed-test",
+    "sections": [
+     [
+      "測定する接続を決める",
+      "契約している回線の性能を確認するなら、可能であればパソコンをルーターにLANケーブルでつなぎ、Wi-Fiを切って測ります。普段の利用環境が問題なら、いつも使う部屋でWi-Fiの速度を測り、ケーブル接続の結果と比較します。大きなファイル転送やクラウドの同期をいったん止めておくと、別の通信の影響を減らせます。"
+     ],
+     [
+      "下りと上りの数字は用途によって重要度が変わる",
+      "下りは端末が受け取るデータの速さで、動画視聴やダウンロードに影響します。上りは端末から送るデータの速さで、ビデオ会議で自分の映像を送る場合やオンラインストレージへの保存に関係します。MbpsとMB/sは異なる単位です。例えば80 Mbpsは、単位換算上は10 MB/sです。実際の転送速度は通信のオーバーヘッドなどによって低くなることがあります。"
+     ],
+     [
+      "応答時間も合わせて確認する",
+      "Pingなどの応答時間はミリ秒で表されます。下りが速くても、応答時間が大きく変動すると会話やゲームで遅れが気になることがあります。Godafeのブラウザー測定はテスト先へのHTTPリクエストに基づく応答時間の推定です。ゲーム内に表示されるサーバーへのPing値とは、測定先も方法も異なります。"
+     ],
+     [
+      "契約速度と比べる前に記録する",
+      "測定日時、接続方法、端末、測定値を残し、同じ条件で何回か測ってみてください。朝と夜で差がある場合、別の日にも同じ傾向があるか確認します。インターネット回線の理論値と実測値は必ずしも一致しません。低い値が続くなら、契約内容を確認して通信事業者に相談しましょう。ブラウザーの単発測定だけで契約上の品質を証明することはできません。"
+     ]
+    ],
+    "sources": [
+     [
+      "NTT東日本：インターネットの回線速度の測定と改善",
+      "https://business.ntt-east.co.jp/column/service/flets-hikari/internet_speed.html"
+     ],
+     [
+      "NTT東日本：ネットワークの速度と確認ポイント",
+      "https://business.ntt-east.co.jp/column/bizdrive/network-speed-checkpoints.html"
+     ]
+    ]
+   },
+   {
+    "slug": "wifi-yoru-osoi-genin",
+    "title": "夜だけWi-Fiが遅いのはなぜ？家庭でできる切り分け方",
+    "description": "夜間の混雑、端末のバックグラウンド通信、Wi-Fiの設置環境を比較し、原因を調べる具体的な手順。",
+    "intro": "昼間は問題がないのに、夜になると動画が止まったり、オンライン会議が途切れたりする。そんな場合、いきなりルーターを買い替えても解決しないことがあります。混雑が起きている場所を少しずつ絞り込むために、測定する時間と場所をそろえてみましょう。",
+    "tool": "wifi-speed-test",
+    "sections": [
+     [
+      "朝と夜の比較には同じ端末を使う",
+      "まず日中に測定し、次に遅くなることが多い時間に同じ場所で測ります。家族が動画視聴をしていたか、端末の更新が動いていたかも記録します。例えば日中は120 Mbps、夜は35 Mbpsだったと仮定します。この差だけで回線事業者の混雑だとは断定できません。何が同時に起きていたかを調べる材料になります。"
+     ],
+     [
+      "Wi-Fiと有線LANを比べてみる",
+      "ルーターの近くでWi-Fiを測り、普段の部屋でもう一度測ります。可能なら夜間に有線LANでも測定してください。有線では安定しているのに別の部屋のWi-Fiだけ遅い場合、壁や距離、無線の混雑などが候補になります。有線でも同じ時間帯に低下する場合、家庭内の通信量や外部の回線を確認する必要があります。"
+     ],
+     [
+      "ひとつずつ改善する",
+      "ルーターを棚の奥から見通しのよい場所へ移す、対応端末で別の周波数帯を試すなど、一度に一つだけ変更して結果を比べます。大容量ファイルの同期を別の時間にずらす方法もあります。機器の仕様や設定が分からない場合は、メーカーや事業者が案内する手順を優先し、むやみに初期化しないようにしてください。"
+     ],
+     [
+      "改善しない場合に何を伝えるか",
+      "繰り返し起きる速度低下は、発生時刻、測定値、有線とWi-Fiの違い、影響を受ける端末やサービスをまとめて相談すると説明しやすくなります。事業者の障害情報やメンテナンス情報も確認してみてください。Godafeでは現在の接続の性能を測定できますが、無線の電波強度や各家庭の回線混雑を直接特定することはできません。"
+     ]
+    ],
+    "sources": [
+     [
+      "NTT東日本：Wi-Fiが遅い原因と改善方法",
+      "https://business.ntt-east.co.jp/column/service/gigarakuwifi/wi-fi_5cause_4improvement.html"
+     ],
+     [
+      "NTT東日本：Wi-Fi速度の測定と改善",
+      "https://business.ntt-east.co.jp/column/service/gigarakuwifi/business_wifi_speed4.html"
+     ]
+    ]
+   }
+  ]
  }
 }
