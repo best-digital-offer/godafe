@@ -1,3 +1,4 @@
+import { siteOrigin, isStaging } from "@/seo";
 import { useEffect, useMemo, useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
@@ -87,10 +88,10 @@ export function AsliToolPage({ slug }: { slug: string }) {
     if (meta) meta.content = tool ? guideText(tool[0], tool[2]).slice(0, 155) : "Browse 155 online document, PDF, image, CSV and utility tools in the Godafe tools directory.";
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
-    canonical.href = `https://godafe.vercel.app/file-tools${tool ? `/${tool[0]}` : ""}/`;
+    canonical.href = `${siteOrigin}/file-tools${tool ? `/${tool[0]}` : ""}/`;
     let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
     if (!robots) { robots = document.createElement("meta"); robots.name = "robots"; document.head.append(robots); }
-    robots.content = tool && !available ? "noindex,follow" : "index,follow";
+    robots.content = isStaging || (tool && !available) ? "noindex,follow" : "index,follow";
   }, [tool, available]);
 
   const convert = async () => {
@@ -188,4 +189,5 @@ export function AsliToolPage({ slug }: { slug: string }) {
     </>}
   </main><Footer/></>;
 }
+
 

@@ -1,16 +1,45 @@
 {
   "functions": {
-    "api/**/*.mjs": { "maxDuration": 10 }
+    "api/**/*.mjs": {
+      "maxDuration": 10
+    }
   },
   "redirects": [
-    { "source": "/internet-speed-test", "destination": "/products/test", "permanent": true },
-    { "source": "/internet-speed-test/", "destination": "/products/test/", "permanent": true },
-    { "source": "/404", "destination": "/", "permanent": true },
-    { "source": "/agents.md", "destination": "/", "permanent": true },
-    { "source": "/blogs/news", "destination": "/", "permanent": true }
+    {
+      "source": "/internet-speed-test",
+      "destination": "/products/test",
+      "permanent": true
+    },
+    {
+      "source": "/internet-speed-test/",
+      "destination": "/products/test",
+      "permanent": true
+    },
+    {
+      "source": "/products/test/",
+      "destination": "/products/test",
+      "permanent": true
+    },
+    {
+      "source": "/en/internet-speed-test",
+      "destination": "/products/test",
+      "permanent": true
+    },
+    {
+      "source": "/en/wifi-speed-test",
+      "destination": "/wifi-speed-test/",
+      "permanent": true
+    },
+    {
+      "source": "/en/ping-test",
+      "destination": "/ping-test/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/products/test",
+      "destination": "/products/test/index.html"
+    }
   ]
 }
-

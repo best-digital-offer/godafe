@@ -1,0 +1,798 @@
+{
+  "en": {
+    "label": "Understanding your results",
+    "links": "Other connection tests",
+    "limits": "Results are estimates for this device and test endpoint, not a guarantee of your provider’s speed. A full test transfers data; consider your data allowance on mobile or metered connections.",
+    "check": "Checking…",
+    "failed": "The check could not be completed. Try again.",
+    "response": "Average browser request time",
+    "copy": "Copy results",
+    "copied": "Results copied",
+    "speed": [
+      [
+        "How to test my internet connection",
+        "Pause large downloads and backups, connect to your usual WiFi or Ethernet, and start the free connection speed test. Take several readings and record the time and connection type."
+      ],
+      [
+        "What do the numbers mean?",
+        "Download and upload are measured in megabits per second (Mbps). Divide Mbps by eight to estimate megabytes per second before overhead: 80 Mbps equals an ideal 10 MB/s. Ping is request response time in milliseconds; jitter describes variation in that timing."
+      ],
+      [
+        "Why is my internet speed lower than expected?",
+        "Compare with a wired connection and repeat at a different time. Traffic from other devices, WiFi conditions, server capacity and the network route can influence the result. A browser bandwidth test does not certify a broadband plan."
+      ],
+      [
+        "Free bandwidth and broadband speed checker",
+        "Use the online connection speed test to check your current download and upload bandwidth, whether you use fibre, cable, ADSL, or mobile data. The network speed test measures the actual internet route to Godafe, not your private LAN speed. For a separate upload speed check or download speed tester, use the dedicated tools below."
+      ]
+    ],
+    "wifi": [
+      [
+        "Check WiFi speed where you use it",
+        "Run a test next to the router, then repeat with the same device in your usual room. If readings fall sharply farther away, investigate coverage or interference."
+      ],
+      [
+        "Is the wireless link the problem?",
+        "Compare Ethernet with WiFi under similar conditions. This internet test includes your provider and the remote endpoint, so it cannot measure the raw speed of your private wireless network."
+      ],
+      [
+        "What to try next",
+        "Move the router into the open, pause other large transfers, or compare a different available WiFi band. Check again before buying equipment."
+      ],
+      [
+        "Can I test internet signal strength?",
+        "A WiFi speed check estimates internet throughput while using WiFi. Signal strength (such as RSSI) is a different measurement that ordinary web browsers cannot access. Use your device’s wireless network settings to inspect its signal, then compare a wired and wireless speed test."
+      ]
+    ],
+    "ping": [
+      [
+        "What does a ping test measure?",
+        "This checker measures HTTP request round-trip response time, including browser and server processing. It is not ICMP ping, and results can differ from those of a real game server."
+      ],
+      [
+        "How do I interpret milliseconds?",
+        "Lower response times usually help interactive applications, but a stable result matters too. Repeat the check while the connection is quiet and while you normally use it."
+      ],
+      [
+        "Why can latency change?",
+        "Distance, congestion, background activity and the server route all contribute. A fast download rate does not guarantee low latency. Compare readings to the same destination."
+      ]
+    ]
+  },
+  "fr": {
+    "label": "Comprendre vos résultats",
+    "links": "Autres tests de connexion",
+    "limits": "Les mesures sont des estimations pour cet appareil et ce serveur. Un test complet transfère des données ; attention à votre forfait mobile.",
+    "check": "Mesure en cours…",
+    "failed": "La mesure a échoué. Réessayez.",
+    "response": "Temps moyen des requêtes du navigateur",
+    "copy": "Copier les résultats",
+    "copied": "Résultats copiés",
+    "speed": [
+      [
+        "Test de vitesse de connexion Internet : comment faire ?",
+        "Mettez en pause les téléchargements et les sauvegardes. Lancez le test de débit Internet gratuit sur votre connexion habituelle, puis faites plusieurs mesures."
+      ],
+      [
+        "Débit descendant, montant et latence",
+        "Les débits sont exprimés en mégabits par seconde (Mbit/s). Divisez par huit pour obtenir un débit théorique en Mo/s : 80 Mbit/s correspondent à 10 Mo/s avant les surcharges. Le ping représente le temps de réponse en millisecondes."
+      ],
+      [
+        "Un débit inférieur à mes attentes",
+        "Comparez un test en WiFi et un test par câble Ethernet. Le serveur, les autres appareils et l'heure peuvent influer sur les résultats ; une seule mesure ne suffit pas pour juger votre abonnement."
+      ]
+    ],
+    "wifi": [
+      [
+        "Tester le débit WiFi dans une pièce",
+        "Mesurez près de la box, puis dans la pièce où vous utilisez Internet, avec le même appareil."
+      ],
+      [
+        "WiFi ou accès Internet ?",
+        "Un test par câble aide à repérer une limitation sans fil. Le test WiFi inclut la connexion au serveur distant, pas seulement la liaison radio."
+      ],
+      [
+        "Que faire si le WiFi est lent ?",
+        "Placez la box dans un endroit dégagé, interrompez les gros transferts et comparez une autre bande WiFi si elle est disponible."
+      ]
+    ],
+    "ping": [
+      [
+        "À quoi correspond le ping ?",
+        "Ce test de latence mesure des requêtes HTTP aller-retour, pas des paquets ICMP. Le traitement du navigateur et du serveur est inclus."
+      ],
+      [
+        "Comment lire les millisecondes ?",
+        "Un délai faible et régulier est utile pour les appels et les jeux. Répétez la mesure au repos et pendant votre usage normal."
+      ],
+      [
+        "Pourquoi la latence varie-t-elle ?",
+        "La distance, la congestion et le trajet jusqu’au serveur influent sur le délai. Le ping d’un jeu peut être différent."
+      ]
+    ]
+  },
+  "de": {
+    "label": "Messergebnisse verstehen",
+    "links": "Weitere Verbindungstests",
+    "limits": "Die Messung gilt für dieses Gerät und den Testserver. Ein vollständiger Test überträgt Daten; beachte dein mobiles Datenvolumen.",
+    "check": "Messung läuft…",
+    "failed": "Messung fehlgeschlagen. Bitte erneut versuchen.",
+    "response": "Durchschnittliche Browser-Antwortzeit",
+    "copy": "Ergebnisse kopieren",
+    "copied": "Ergebnisse kopiert",
+    "speed": [
+      [
+        "Wie kann ich meine Internetgeschwindigkeit testen?",
+        "Pausiere größere Downloads und Backups. Starte den kostenlosen Internet-Speedtest über dein übliches WLAN oder per Ethernet und wiederhole ihn."
+      ],
+      [
+        "Download, Upload und Latenz verstehen",
+        "Die Datenrate wird in Mbit/s angegeben. 80 Mbit/s entsprechen theoretisch 10 MB/s vor Protokollaufwand. Ping ist die Antwortzeit in Millisekunden."
+      ],
+      [
+        "Warum ist mein Internet langsamer als erwartet?",
+        "Vergleiche eine Kabelverbindung mit WLAN und teste zu verschiedenen Tageszeiten. Andere Geräte, der Server und die Netzwerkroute beeinflussen die Messung."
+      ]
+    ],
+    "wifi": [
+      [
+        "WLAN-Geschwindigkeit im Alltag messen",
+        "Teste zuerst direkt am Router und anschließend im gewohnten Zimmer mit demselben Gerät."
+      ],
+      [
+        "WLAN oder Internetanschluss?",
+        "Ein Ethernet-Vergleich hilft, Funkprobleme einzugrenzen. Der Test misst auch den Weg zum Internetserver, nicht nur die WLAN-Verbindung."
+      ],
+      [
+        "Langsames WLAN verbessern",
+        "Stelle den Router frei auf, pausiere große Übertragungen und probiere bei Bedarf ein anderes verfügbares Frequenzband."
+      ]
+    ],
+    "ping": [
+      [
+        "Was misst ein Ping-Test?",
+        "Hier wird die Dauer von HTTP-Anfragen gemessen, einschließlich Browser- und Serververarbeitung. Es handelt sich nicht um ICMP-Ping."
+      ],
+      [
+        "Millisekunden richtig einordnen",
+        "Für interaktive Anwendungen zählt neben kurzer Antwortzeit auch deren Konstanz. Wiederhole die Messung bei ruhiger und normal ausgelasteter Verbindung."
+      ],
+      [
+        "Warum schwankt die Latenz?",
+        "Entfernung, Auslastung und Netzwerkroute können die Antwortzeit verändern. Der Ping eines Spiels kann anders ausfallen."
+      ]
+    ]
+  },
+  "es": {
+    "label": "Cómo interpretar tus resultados",
+    "links": "Otras pruebas de conexión",
+    "limits": "La medición es una estimación para este dispositivo y servidor. Una prueba completa transfiere datos; ten en cuenta tu tarifa móvil.",
+    "check": "Midiendo…",
+    "failed": "No se pudo completar la medición. Inténtalo de nuevo.",
+    "response": "Tiempo medio de respuesta del navegador",
+    "copy": "Copiar resultados",
+    "copied": "Resultados copiados",
+    "speed": [
+      [
+        "Cómo medir mi velocidad de Internet",
+        "Pausa las descargas y las copias de seguridad. Inicia el test de velocidad de Internet gratuito con tu conexión habitual y repite la medición."
+      ],
+      [
+        "Qué significan descarga, subida y ping",
+        "La velocidad se expresa en megabits por segundo (Mbps). 80 Mbps equivalen teóricamente a 10 MB/s antes de los gastos de transmisión. El ping representa el tiempo de respuesta en milisegundos."
+      ],
+      [
+        "Por qué mi conexión es más lenta de lo esperado",
+        "Compara WiFi con Ethernet y mide a distintas horas. Otros dispositivos, el servidor y la ruta de red pueden afectar el resultado."
+      ]
+    ],
+    "wifi": [
+      [
+        "Cómo comprobar la velocidad del WiFi",
+        "Haz una prueba junto al router y otra en la habitación que utilizas normalmente, con el mismo dispositivo."
+      ],
+      [
+        "¿Es el WiFi o el acceso a Internet?",
+        "Una conexión por cable ayuda a detectar problemas inalámbricos. La prueba mide también la ruta hasta el servidor, no solo la red local."
+      ],
+      [
+        "Qué hacer si el WiFi va lento",
+        "Coloca el router en un lugar despejado, pausa las transferencias y compara otra banda WiFi disponible."
+      ]
+    ],
+    "ping": [
+      [
+        "Qué mide una prueba de ping",
+        "Aquí se mide el tiempo de ida y vuelta de solicitudes HTTP, incluido el procesamiento del navegador y servidor. No es ping ICMP."
+      ],
+      [
+        "Cómo interpretar la latencia",
+        "Un tiempo bajo y estable ayuda en juegos y llamadas. Repite la prueba con la red en reposo y durante el uso habitual."
+      ],
+      [
+        "Por qué cambia el ping",
+        "La distancia, la congestión y la ruta influyen en el tiempo de respuesta. El ping de un juego puede ser distinto."
+      ]
+    ]
+  },
+  "pt": {
+    "label": "Entenda seus resultados",
+    "links": "Outros testes de conexão",
+    "limits": "Os valores são estimativas para este aparelho e servidor. O teste completo transfere dados; observe seu pacote móvel.",
+    "check": "Medindo…",
+    "failed": "Não foi possível concluir o teste. Tente novamente.",
+    "response": "Tempo médio de resposta do navegador",
+    "copy": "Copiar resultados",
+    "copied": "Resultados copiados",
+    "speed": [
+      [
+        "Como fazer um teste de velocidade da internet",
+        "Pause downloads e backups. Inicie o teste de velocidade gratuito usando sua conexão habitual e repita a medição."
+      ],
+      [
+        "Entenda download, upload e ping",
+        "As velocidades são expressas em megabits por segundo (Mbps). 80 Mbps equivalem teoricamente a 10 MB/s antes das perdas de transmissão. O ping é o tempo de resposta em milissegundos."
+      ],
+      [
+        "Por que minha internet está mais lenta?",
+        "Compare WiFi com cabo Ethernet e teste em horários diferentes. Outros aparelhos, o servidor e a rota influenciam o resultado."
+      ],
+      [
+        "Teste minha conexão: como testar o sinal da internet?",
+        "Use o teste de conexão de internet para entender download, upload e ping. Para testar o sinal da internet sem confundir cobertura com velocidade, compare a conexão perto do roteador e no local de uso. O navegador não mede diretamente a potência do sinal de rádio."
+      ]
+    ],
+    "wifi": [
+      [
+        "Como medir a velocidade do WiFi",
+        "Faça um teste perto do roteador e outro no cômodo onde usa a internet, com o mesmo aparelho."
+      ],
+      [
+        "WiFi ou provedor?",
+        "Compare com Ethernet para investigar limitações sem fio. O teste mede também a rota até o servidor, não apenas a rede local."
+      ],
+      [
+        "O que fazer se o WiFi estiver lento",
+        "Posicione o roteador em local aberto, pause transferências grandes e experimente outra banda WiFi disponível."
+      ],
+      [
+        "Teste de rede WiFi e sinal",
+        "O teste de WiFi mede a velocidade de internet pela rede sem fio, não a intensidade do sinal em dBm. Veja o indicador WiFi nas configurações do aparelho e compare o teste do WiFi com uma conexão por cabo."
+      ]
+    ],
+    "ping": [
+      [
+        "O que mede um teste de ping?",
+        "Este teste mede o tempo de ida e volta das solicitações HTTP, incluindo o processamento do navegador e do servidor. Não é ping ICMP."
+      ],
+      [
+        "Como interpretar a latência",
+        "Tempos baixos e estáveis favorecem chamadas e jogos. Repita a medição com a rede ociosa e durante o uso normal."
+      ],
+      [
+        "Por que o ping varia?",
+        "Distância, congestionamento e rota influenciam a resposta. O ping para um jogo pode ser diferente."
+      ]
+    ]
+  },
+  "nl": {
+    "label": "Je resultaten begrijpen",
+    "links": "Andere verbindingstests",
+    "limits": "De meting is een schatting voor dit apparaat en deze server. Een volledige test gebruikt data; houd rekening met je mobiele bundel.",
+    "check": "Bezig met meten…",
+    "failed": "De meting is mislukt. Probeer opnieuw.",
+    "response": "Gemiddelde reactietijd van de browser",
+    "copy": "Resultaten kopiëren",
+    "copied": "Resultaten gekopieerd",
+    "speed": [
+      [
+        "Hoe kan ik mijn internetverbinding testen?",
+        "Pauzeer grote downloads en back-ups. Start de gratis internetverbindingtest via je gewone verbinding en herhaal de meting."
+      ],
+      [
+        "Download, upload en ping",
+        "De snelheid staat in megabits per seconde (Mbps). 80 Mbps is theoretisch 10 MB/s vóór protocoloverhead. Ping is de reactietijd in milliseconden."
+      ],
+      [
+        "Waarom is mijn internet trager?",
+        "Vergelijk wifi en ethernet en test op verschillende tijdstippen. Andere apparaten, de server en de netwerkroute beïnvloeden de uitkomst."
+      ]
+    ],
+    "wifi": [
+      [
+        "Wifi-snelheid testen in huis",
+        "Meet bij de router en daarna in je gebruikelijke kamer met hetzelfde apparaat."
+      ],
+      [
+        "Is het wifi of de internetverbinding?",
+        "Vergelijk met een kabel. Deze test meet ook de route naar een externe server, niet alleen het lokale wifisignaal."
+      ],
+      [
+        "Wat kun je proberen?",
+        "Zet de router vrij, pauzeer grote overdrachten en probeer zo nodig een andere beschikbare wifiband."
+      ]
+    ],
+    "ping": [
+      [
+        "Wat meet een pingtest?",
+        "Deze test meet HTTP-verzoeken inclusief verwerking door browser en server. Het is geen ICMP-ping."
+      ],
+      [
+        "Milliseconden interpreteren",
+        "Een korte, stabiele reactietijd helpt bij spellen en gesprekken. Herhaal de meting bij rustig en normaal gebruik."
+      ],
+      [
+        "Waarom varieert de latentie?",
+        "Afstand, drukte en de netwerkroute beïnvloeden de tijd. Een game kan een andere ping hebben."
+      ]
+    ]
+  },
+  "it": {
+    "label": "Interpretare i risultati",
+    "links": "Altri test della connessione",
+    "limits": "Le misurazioni sono stime per questo dispositivo e server. Un test completo trasferisce dati: considera il tuo piano mobile.",
+    "check": "Misurazione in corso…",
+    "failed": "Test non completato. Riprova.",
+    "response": "Tempo medio di risposta del browser",
+    "copy": "Copia risultati",
+    "copied": "Risultati copiati",
+    "speed": [
+      [
+        "Come misurare la velocità della connessione Internet",
+        "Metti in pausa download e backup. Avvia lo speed test gratuito sulla connessione abituale e ripeti la misura."
+      ],
+      [
+        "Download, upload e ping",
+        "La velocità è espressa in megabit al secondo (Mbps). 80 Mbps corrispondono teoricamente a 10 MB/s prima delle perdite di protocollo. Il ping è il tempo di risposta in millisecondi."
+      ],
+      [
+        "Perché Internet è più lento del previsto?",
+        "Confronta WiFi ed Ethernet e prova in orari diversi. Altri dispositivi, server e percorso di rete influiscono sul risultato."
+      ]
+    ],
+    "wifi": [
+      [
+        "Misurare la velocità del WiFi",
+        "Esegui un test accanto al router e uno nella stanza abituale, usando lo stesso dispositivo."
+      ],
+      [
+        "WiFi o connessione Internet?",
+        "Confronta con un cavo Ethernet. La prova include il percorso fino al server, non solo la rete wireless locale."
+      ],
+      [
+        "Cosa provare se il WiFi è lento",
+        "Posiziona il router in un punto libero da ostacoli, sospendi i grandi trasferimenti e prova un'altra banda WiFi disponibile."
+      ]
+    ],
+    "ping": [
+      [
+        "Cosa misura il test del ping?",
+        "Misura il tempo delle richieste HTTP, inclusa l'elaborazione del browser e del server. Non è ping ICMP."
+      ],
+      [
+        "Come leggere la latenza",
+        "Una risposta breve e stabile è utile per i giochi e le chiamate. Ripeti il test a rete libera e in uso normale."
+      ],
+      [
+        "Perché il ping varia?",
+        "Distanza, congestione e percorso influenzano la risposta. Il ping di un gioco può essere diverso."
+      ]
+    ]
+  },
+  "hi": {
+    "label": "नतीजों को समझें",
+    "links": "अन्य कनेक्शन टेस्ट",
+    "limits": "नतीजे इस डिवाइस और टेस्ट सर्वर के लिए अनुमान हैं। पूरा टेस्ट डेटा इस्तेमाल करता है; मोबाइल डेटा सीमा ध्यान में रखें।",
+    "check": "जांच जारी है…",
+    "failed": "जांच पूरी नहीं हुई। दोबारा कोशिश करें।",
+    "response": "ब्राउज़र अनुरोध का औसत प्रतिक्रिया समय",
+    "copy": "नतीजे कॉपी करें",
+    "copied": "नतीजे कॉपी हो गए",
+    "speed": [
+      [
+        "इंटरनेट स्पीड कैसे चेक करें?",
+        "बड़े डाउनलोड और बैकअप रोक दें। अपने सामान्य कनेक्शन पर मुफ्त इंटरनेट स्पीड टेस्ट शुरू करें और कुछ बार दोहराएं।"
+      ],
+      [
+        "डाउनलोड, अपलोड और पिंग का मतलब",
+        "स्पीड Mbps यानी मेगाबिट प्रति सेकंड में दिखाई जाती है। 80 Mbps का सैद्धांतिक मतलब 10 MB/s है, ट्रांसफर ओवरहेड से पहले। पिंग प्रतिक्रिया समय है, जो मिलीसेकंड में मापा जाता है।"
+      ],
+      [
+        "इंटरनेट स्पीड कम क्यों है?",
+        "WiFi और ईथरनेट की तुलना करें और अलग-अलग समय पर जांचें। दूसरे डिवाइस, सर्वर और नेटवर्क का रास्ता नतीजों को प्रभावित करते हैं।"
+      ]
+    ],
+    "wifi": [
+      [
+        "घर में WiFi स्पीड टेस्ट करें",
+        "एक ही डिवाइस से राउटर के पास और अपने सामान्य कमरे में जांच करें।"
+      ],
+      [
+        "WiFi की समस्या है या इंटरनेट की?",
+        "ईथरनेट से तुलना करें। टेस्ट दूर के सर्वर तक का रास्ता भी मापता है, केवल स्थानीय वायरलेस लिंक नहीं।"
+      ],
+      [
+        "धीमे WiFi के लिए क्या करें?",
+        "राउटर को खुली जगह रखें, बड़े ट्रांसफर रोकें और उपलब्ध दूसरी WiFi बैंड आज़माएं।"
+      ]
+    ],
+    "ping": [
+      [
+        "पिंग टेस्ट क्या मापता है?",
+        "यह ब्राउज़र और सर्वर की प्रक्रिया सहित HTTP अनुरोधों का समय मापता है। यह ICMP पिंग नहीं है।"
+      ],
+      [
+        "मिलीसेकंड कैसे समझें?",
+        "कम और स्थिर प्रतिक्रिया समय कॉल और गेम के लिए उपयोगी है। खाली नेटवर्क और सामान्य इस्तेमाल दोनों में जांचें।"
+      ],
+      [
+        "लेटेंसी क्यों बदलती है?",
+        "दूरी, नेटवर्क की भीड़ और रास्ते से समय बदलता है। किसी गेम का पिंग अलग हो सकता है।"
+      ]
+    ]
+  },
+  "id": {
+    "label": "Memahami hasil pengukuran",
+    "links": "Tes koneksi lainnya",
+    "limits": "Hasil adalah perkiraan untuk perangkat dan server ini. Tes penuh menggunakan data; perhatikan kuota seluler.",
+    "check": "Sedang mengukur…",
+    "failed": "Pengukuran gagal. Coba lagi.",
+    "response": "Waktu respons rata-rata browser",
+    "copy": "Salin hasil",
+    "copied": "Hasil disalin",
+    "speed": [
+      [
+        "Cara cek kecepatan internet",
+        "Jeda unduhan besar dan pencadangan. Jalankan tes kecepatan internet gratis pada koneksi biasa, lalu ulangi pengukuran."
+      ],
+      [
+        "Arti download, upload dan ping",
+        "Kecepatan dinyatakan dalam megabit per detik (Mbps). 80 Mbps setara secara teori dengan 10 MB/s sebelum overhead. Ping adalah waktu respons dalam milidetik."
+      ],
+      [
+        "Mengapa internet lebih lambat?",
+        "Bandingkan WiFi dan kabel Ethernet, lalu tes pada jam berbeda. Perangkat lain, server dan rute jaringan memengaruhi hasil."
+      ]
+    ],
+    "wifi": [
+      [
+        "Cara cek kecepatan WiFi",
+        "Uji di dekat router, kemudian di ruangan biasa dengan perangkat yang sama."
+      ],
+      [
+        "WiFi atau layanan internet?",
+        "Bandingkan dengan kabel Ethernet. Tes juga mencakup rute menuju server jarak jauh, bukan hanya jaringan nirkabel lokal."
+      ],
+      [
+        "Jika WiFi lambat",
+        "Letakkan router di tempat terbuka, hentikan transfer besar dan coba pita WiFi lain yang tersedia."
+      ]
+    ],
+    "ping": [
+      [
+        "Apa yang diukur tes ping?",
+        "Tes mengukur waktu permintaan HTTP termasuk pemrosesan browser dan server. Ini bukan ping ICMP."
+      ],
+      [
+        "Cara membaca latensi",
+        "Waktu respons rendah dan stabil berguna untuk game dan panggilan. Ulangi saat jaringan kosong dan saat digunakan seperti biasa."
+      ],
+      [
+        "Mengapa ping berubah?",
+        "Jarak, kepadatan jaringan dan rute memengaruhi respons. Ping dalam game bisa berbeda."
+      ]
+    ]
+  },
+  "tr": {
+    "label": "Sonuçları anlayın",
+    "links": "Diğer bağlantı testleri",
+    "limits": "Sonuçlar bu cihaz ve test sunucusu için tahmindir. Tam test veri aktarır; mobil kotanızı göz önünde bulundurun.",
+    "check": "Ölçülüyor…",
+    "failed": "Ölçüm tamamlanamadı. Tekrar deneyin.",
+    "response": "Ortalama tarayıcı yanıt süresi",
+    "copy": "Sonuçları kopyala",
+    "copied": "Sonuçlar kopyalandı",
+    "speed": [
+      [
+        "İnternet hız testi nasıl yapılır?",
+        "Büyük indirmeleri ve yedeklemeleri duraklatın. Her zamanki bağlantınızla ücretsiz internet hız testini başlatıp birkaç kez tekrarlayın."
+      ],
+      [
+        "İndirme, yükleme ve ping ne demek?",
+        "Hız saniyede megabit (Mbps) olarak ölçülür. 80 Mbps, protokol yükü öncesinde teorik olarak 10 MB/sn eder. Ping milisaniye cinsinden yanıt süresidir."
+      ],
+      [
+        "İnternet hızım neden düşük?",
+        "WiFi ile Ethernet'i karşılaştırın ve farklı saatlerde ölçün. Diğer cihazlar, sunucu ve ağ rotası sonucu etkiler."
+      ]
+    ],
+    "wifi": [
+      [
+        "WiFi hız testi nerede yapılmalı?",
+        "Aynı cihazla modeme yakın bir yerde ve normalde kullandığınız odada ölçün."
+      ],
+      [
+        "Sorun WiFi mı, internet mi?",
+        "Ethernet ile karşılaştırın. Test yalnızca kablosuz ağı değil, uzak sunucuya giden bağlantıyı da ölçer."
+      ],
+      [
+        "Yavaş WiFi için öneriler",
+        "Modemi açık bir konuma yerleştirin, büyük veri aktarımlarını durdurun ve mevcut başka bir WiFi bandını deneyin."
+      ]
+    ],
+    "ping": [
+      [
+        "Ping testi neyi ölçer?",
+        "Tarayıcı ve sunucu işlemleri dahil HTTP isteklerinin gidiş dönüş süresini ölçer; ICMP ping değildir."
+      ],
+      [
+        "Gecikme nasıl yorumlanır?",
+        "Düşük ve istikrarlı yanıt süresi oyunlar ve aramalar için önemlidir. Ağ boşken ve normal kullanımda tekrar ölçün."
+      ],
+      [
+        "Ping neden değişir?",
+        "Mesafe, yoğunluk ve ağ rotası yanıt süresini etkiler. Oyun sunucusundaki ping farklı olabilir."
+      ]
+    ]
+  },
+  "ar": {
+    "label": "فهم نتائج القياس",
+    "links": "اختبارات اتصال أخرى",
+    "limits": "النتائج تقديرية لهذا الجهاز وخادم الاختبار. ينقل الاختبار الكامل بيانات، فانتبه إلى باقة الهاتف المحدودة.",
+    "check": "جارٍ القياس…",
+    "failed": "لم يكتمل القياس. حاول مرة أخرى.",
+    "response": "متوسط زمن استجابة طلبات المتصفح",
+    "copy": "نسخ النتائج",
+    "copied": "تم نسخ النتائج",
+    "speed": [
+      [
+        "كيف أقيس سرعة الإنترنت؟",
+        "أوقف التنزيلات الكبيرة والنسخ الاحتياطي مؤقتاً. شغّل اختبار سرعة الإنترنت المجاني على اتصالك المعتاد وكرر القياس."
+      ],
+      [
+        "ماذا تعني سرعة التنزيل والرفع وPing؟",
+        "تقاس السرعة بالميغابت في الثانية (Mbps). تعادل 80 Mbps نظرياً 10 ميغابايت في الثانية قبل تكاليف النقل. يقاس زمن الاستجابة بالمللي ثانية."
+      ],
+      [
+        "لماذا سرعة الإنترنت أقل من المتوقع؟",
+        "قارن اتصال WiFi باتصال Ethernet وكرر الاختبار في أوقات مختلفة. تتأثر النتيجة بالأجهزة الأخرى والخادم ومسار الشبكة."
+      ]
+    ],
+    "wifi": [
+      [
+        "اختبار سرعة الواي فاي في المنزل",
+        "استخدم الجهاز نفسه للقياس بالقرب من الموجّه ثم في الغرفة التي تستخدمها عادةً."
+      ],
+      [
+        "هل المشكلة في الواي فاي أم الاتصال بالإنترنت؟",
+        "قارن النتيجة باتصال سلكي. يقيس الاختبار الطريق إلى خادم بعيد أيضاً، وليس الشبكة اللاسلكية المحلية وحدها."
+      ],
+      [
+        "ماذا أفعل إذا كان الواي فاي بطيئاً؟",
+        "ضع الموجّه في مكان مفتوح، وأوقف عمليات النقل الكبيرة، وجرب نطاق WiFi آخر إن توفر."
+      ]
+    ],
+    "ping": [
+      [
+        "ماذا يقيس اختبار البينغ؟",
+        "يقيس زمن طلبات HTTP ذهاباً وإياباً مع معالجة المتصفح والخادم. هذا ليس اختبار ICMP."
+      ],
+      [
+        "كيف أفهم زمن الاستجابة؟",
+        "الاستجابة القصيرة والمستقرة مفيدة للألعاب والمكالمات. كرر القياس عند هدوء الشبكة وأثناء الاستخدام المعتاد."
+      ],
+      [
+        "لماذا يتغير البينغ؟",
+        "تؤثر المسافة والازدحام ومسار الشبكة في زمن الاستجابة. قد تختلف النتيجة عن خادم اللعبة."
+      ]
+    ]
+  },
+  "ja": {
+    "label": "測定結果の見方",
+    "links": "ほかの接続テスト",
+    "limits": "測定値はこの端末と測定サーバー間の推定値です。通信量が発生するため、モバイル回線の容量にご注意ください。",
+    "check": "測定中…",
+    "failed": "測定できませんでした。もう一度お試しください。",
+    "response": "ブラウザーの平均応答時間",
+    "copy": "結果をコピー",
+    "copied": "コピーしました",
+    "speed": [
+      [
+        "インターネット回線速度を測定する方法",
+        "大容量のダウンロードやバックアップを一時停止します。普段の接続で無料の速度テストを実行し、数回測定します。"
+      ],
+      [
+        "ダウンロード・アップロード・Pingとは",
+        "通信速度は Mbps で表示されます。80 Mbps は通信のオーバーヘッドを除いた理論上の 10 MB/s に相当します。Ping は応答にかかる時間をミリ秒で表します。"
+      ],
+      [
+        "回線が遅いと感じたら",
+        "WiFi と有線接続を比較し、時間帯を変えて測定してください。他の端末の通信、サーバー、ネットワーク経路によって結果が変わります。"
+      ]
+    ],
+    "wifi": [
+      [
+        "WiFiの速度を測る",
+        "同じ端末でルーターの近くと普段使う部屋を測り比べます。"
+      ],
+      [
+        "無線とインターネット回線の違い",
+        "有線 Ethernet の結果と比較しましょう。この測定には遠隔サーバーまでの通信も含まれ、宅内の無線速度だけを測るものではありません。"
+      ],
+      [
+        "WiFiが遅いときの確認",
+        "ルーターの周囲を開け、大きな通信を止め、利用できる別の周波数帯を試します。"
+      ]
+    ],
+    "ping": [
+      [
+        "Pingテストで測るもの",
+        "ブラウザーとサーバーの処理を含む HTTP リクエストの往復時間を測ります。ICMP の Ping ではありません。"
+      ],
+      [
+        "ミリ秒で見る応答時間",
+        "ゲームや通話では短く安定した応答が役立ちます。回線が空いている時と普段の利用時に測り比べます。"
+      ],
+      [
+        "遅延が変動する理由",
+        "距離、混雑、通信経路が影響します。ゲームサーバーへの応答時間とは異なる場合があります。"
+      ]
+    ]
+  },
+  "zh": {
+    "label": "了解测速结果",
+    "links": "其他网络检测",
+    "limits": "结果是本设备与测试服务器之间的估算值。完整测速会消耗流量，请留意移动数据套餐。",
+    "check": "正在测量…",
+    "failed": "测量未完成，请重试。",
+    "response": "浏览器请求平均响应时间",
+    "copy": "复制结果",
+    "copied": "已复制结果",
+    "speed": [
+      [
+        "如何进行在线网络测速？",
+        "暂停大文件下载和备份。在平时使用的网络上开始免费网速测试，并重复测量几次。"
+      ],
+      [
+        "下载速度、上传速度和延迟",
+        "网速以 Mbps（兆比特每秒）表示。80 Mbps 理论上等于 10 MB/s，尚未扣除传输开销。Ping 表示响应所需的毫秒数。"
+      ],
+      [
+        "网速比预期慢怎么办？",
+        "比较 WiFi 和有线网络，并在不同时段测速。其他设备的流量、服务器和网络路径都会影响结果。"
+      ]
+    ],
+    "wifi": [
+      [
+        "怎样测试无线网速？",
+        "使用同一设备在路由器附近和日常使用的房间分别测速。"
+      ],
+      [
+        "是 WiFi 慢还是宽带慢？",
+        "通过网线进行对比。测试也包含到远程服务器的网络路径，并非只测本地无线连接。"
+      ],
+      [
+        "WiFi 慢时可以尝试什么？",
+        "把路由器放在开阔位置，暂停大量传输，尝试可用的其他无线频段。"
+      ]
+    ],
+    "ping": [
+      [
+        "Ping 延迟测试测量什么？",
+        "本工具计时 HTTP 请求的往返响应，包含浏览器和服务器处理时间，不是 ICMP Ping。"
+      ],
+      [
+        "如何理解毫秒数？",
+        "对于游戏和通话，响应时间较低且稳定通常更有帮助。在空闲网络和日常使用时分别重复测量。"
+      ],
+      [
+        "为什么延迟会变化？",
+        "距离、拥塞和网络路径都会影响响应时间。游戏服务器的延迟可能不同。"
+      ]
+    ]
+  },
+  "ru": {
+    "label": "Как понимать результаты",
+    "links": "Другие тесты соединения",
+    "limits": "Результаты — оценка для этого устройства и сервера. Полный тест расходует трафик; учитывайте лимит мобильного интернета.",
+    "check": "Идёт измерение…",
+    "failed": "Измерение не завершено. Попробуйте снова.",
+    "response": "Среднее время ответа браузерных запросов",
+    "copy": "Копировать результаты",
+    "copied": "Результаты скопированы",
+    "speed": [
+      [
+        "Как проверить скорость интернета?",
+        "Приостановите большие загрузки и резервное копирование. Запустите бесплатный тест скорости интернета на обычном соединении и повторите измерения."
+      ],
+      [
+        "Скорость загрузки, отдачи и пинг",
+        "Скорость выражается в мегабитах в секунду (Мбит/с). 80 Мбит/с теоретически равны 10 МБ/с до учёта накладных расходов. Пинг — время отклика в миллисекундах."
+      ],
+      [
+        "Почему скорость ниже ожидаемой?",
+        "Сравните WiFi и Ethernet, проведите тест в разное время. Другие устройства, сервер и маршрут влияют на результат."
+      ]
+    ],
+    "wifi": [
+      [
+        "Как проверить скорость WiFi",
+        "На одном устройстве проведите тест рядом с роутером и в комнате, где обычно пользуетесь интернетом."
+      ],
+      [
+        "WiFi или подключение к интернету?",
+        "Сравните с проводным подключением. Тест включает маршрут до удалённого сервера, а не только локальную беспроводную сеть."
+      ],
+      [
+        "Что делать при медленном WiFi",
+        "Поставьте роутер на открытом месте, приостановите большие передачи и попробуйте другой доступный диапазон."
+      ]
+    ],
+    "ping": [
+      [
+        "Что измеряет тест пинга?",
+        "Он измеряет время HTTP-запросов с учётом обработки браузером и сервером. Это не ICMP ping."
+      ],
+      [
+        "Как понимать задержку",
+        "Низкое и стабильное время отклика полезно в играх и звонках. Повторите тест в спокойной сети и при обычной нагрузке."
+      ],
+      [
+        "Почему меняется пинг?",
+        "Расстояние, загруженность и маршрут влияют на отклик. Пинг до игрового сервера может отличаться."
+      ]
+    ]
+  },
+  "ko": {
+    "label": "측정 결과 이해하기",
+    "links": "다른 연결 테스트",
+    "limits": "결과는 이 기기와 측정 서버 사이의 추정값입니다. 전체 테스트는 데이터를 사용하므로 모바일 사용량에 유의하세요.",
+    "check": "측정 중…",
+    "failed": "측정을 완료하지 못했습니다. 다시 시도하세요.",
+    "response": "브라우저 요청 평균 응답 시간",
+    "copy": "결과 복사",
+    "copied": "결과 복사 완료",
+    "speed": [
+      [
+        "인터넷 속도 측정 방법",
+        "대용량 다운로드와 백업을 일시 중지하세요. 평소 인터넷 연결에서 무료 속도 측정을 실행하고 반복해서 확인하세요."
+      ],
+      [
+        "다운로드, 업로드 및 핑",
+        "속도 단위는 초당 메가비트(Mbps)입니다. 80 Mbps는 전송 오버헤드를 제외하면 이론상 10 MB/s입니다. 핑은 밀리초 단위의 응답 시간입니다."
+      ],
+      [
+        "인터넷 속도가 예상보다 느린 이유",
+        "WiFi와 유선 Ethernet을 비교하고 다른 시간에도 측정하세요. 다른 기기, 서버 및 네트워크 경로가 결과에 영향을 줍니다."
+      ]
+    ],
+    "wifi": [
+      [
+        "와이파이 속도 확인 방법",
+        "같은 기기로 공유기 근처와 평소 사용하는 방에서 측정하세요."
+      ],
+      [
+        "와이파이 문제인가요, 인터넷 문제인가요?",
+        "유선 연결과 비교하세요. 이 테스트는 원격 서버까지의 연결도 포함하므로 로컬 무선 속도만 측정하지 않습니다."
+      ],
+      [
+        "와이파이가 느릴 때",
+        "공유기를 개방된 곳에 배치하고 대용량 전송을 중지한 뒤 사용 가능한 다른 무선 대역을 확인하세요."
+      ]
+    ],
+    "ping": [
+      [
+        "핑 테스트가 측정하는 값",
+        "브라우저 및 서버 처리를 포함한 HTTP 요청의 왕복 시간을 측정합니다. ICMP 핑이 아닙니다."
+      ],
+      [
+        "밀리초 단위의 지연 시간 이해하기",
+        "게임과 통화에는 낮고 안정적인 응답 시간이 유용합니다. 네트워크가 한가할 때와 평소 사용 중일 때 반복 측정하세요."
+      ],
+      [
+        "핑이 달라지는 이유",
+        "거리, 혼잡 및 네트워크 경로가 응답 시간에 영향을 줍니다. 게임 서버의 핑은 다를 수 있습니다."
+      ]
+    ]
+  }
+}

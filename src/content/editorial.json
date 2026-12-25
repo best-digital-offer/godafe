@@ -1,0 +1,123 @@
+{
+  "good-internet-speed": {
+    "summary":"A connection is fast enough when it handles the activities your household actually does, without persistent delays. Here's how to work that out using your own results.",
+    "sections":[
+      ["Start with your busiest hour","Think about a normal evening, not the number on your broadband bill. Two people watching video while someone uploads a work file create a different demand from one person reading email. The number of devices that are actively transferring data matters more than the number connected to the router."],
+      ["A worked example","YouTube lists approximate sustained speeds of 5 Mbps for 1080p and 20 Mbps for 4K playback. Two 1080p streams and one 4K stream therefore suggest about 30 Mbps of sustained download capacity before allowing for other activity. This is an illustrative estimate, not a minimum plan recommendation. Actual video rates vary by service, device and quality setting."],
+      ["Look beyond download speed","Upload capacity matters when you send files or join video calls. A stable response time matters for gaming and calls. Run Godafe's test on your usual connection, repeat when the household is busy, then compare it with a wired test. If your results are already adequate but a single app struggles, investigate that app or its route before paying for a faster plan."]
+    ],
+    "sources":[["YouTube Help: playback requirements","https://support.google.com/youtube/answer/78358"],["Cloudflare: latency versus bandwidth","https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"]],
+    "related":["products/test","internet-speed-requirements","streaming-speed-calculator"]
+  },
+  "check-internet-speed": {
+    "summary":"A useful internet connection test is repeatable. Measure under controlled conditions first, then repeat where and when the problem normally occurs.",
+    "sections":[
+      ["Prepare your device","Pause cloud backups, operating-system downloads and streaming on other devices if you want a quiet-network baseline. Keep the test tab open. If you normally use a VPN, note whether it is connected; compare with and without it only when doing so is appropriate for your privacy and workplace rules."],
+      ["Run the test, then run it again","Open the Godafe speed test and start the measurement. Record download and upload in Mbps, and request response time and jitter in milliseconds. Take two or three readings a few minutes apart on the same device and connection. If one reading is very different, don't simply discard it: note whether another transfer started or the test reported an error."],
+      ["Find where the slowdown starts","Use Ethernet where possible, then repeat over WiFi in your usual room. If wired tests are consistent but WiFi drops sharply, look at wireless coverage or interference. If both are low, test again at another time and compare with your provider's own test before contacting support. A browser test measures the path to its endpoint, not all possible internet destinations."]
+    ],
+    "sources":[["Godafe measurement methodology","/methodology/"],["Cloudflare: factors affecting web performance","https://www.cloudflare.com/learning/performance/more/speed-up-the-web/"]],
+    "related":["products/test","wifi-speed-test","network-speed-test"]
+  },
+  "why-wifi-slow": {
+    "summary":"Slow WiFi doesn't automatically mean a slow internet plan. Compare performance in a few locations to locate the bottleneck before changing equipment.",
+    "sections":[
+      ["Compare two rooms","Run a speed test near your router, then in the place where you normally work. Keep the same device and other conditions as similar as possible. A large difference between the results suggests a wireless coverage or interference issue, though it is not proof of a specific cause."],
+      ["Check for competing traffic","Ask whether another device is streaming, downloading or backing up files. Compare a quiet network with the usual busy period. A weaker connection may perform better if you move the router into an open position, use a less crowded band, or connect a stationary computer by Ethernet."],
+      ["Check the wired connection","If possible, connect the same computer to the router with Ethernet and repeat. A normal wired reading tells you where to concentrate your troubleshooting. When both results are repeatedly poor, inspect the equipment and contact the provider with times and test results. Don't buy a new router solely because one wireless test is slow."]
+    ],
+    "sources":[["Godafe measurement methodology","/methodology/"],["Cloudflare: common causes of slow internet","https://www.cloudflare.com/learning/performance/more/speed-up-the-web/"]],
+    "related":["wifi-speed-test","wifi-troubleshooter","guide-wifi-vs-ethernet"]
+  },
+  "improve-internet-speed": {
+    "summary":"Make one change at a time so you can tell whether it helped. Start by identifying whether the problem is download capacity, uploads, delay or WiFi coverage.",
+    "sections":[
+      ["Take a baseline","Record a few speed tests while using your usual connection. If video calls break up despite a fast download result, record upload and response time as well. Compare the same device near the router or on Ethernet. This gives you a starting point rather than a list of random settings to change."],
+      ["Try the low-cost improvements first","Pause heavy transfers during calls, reposition an obstructed router, and connect a desktop or console by cable where practical. Restart your own modem or router using its normal controls and wait until it reconnects. Avoid resetting it to factory settings unless you know how to restore the configuration."],
+      ["Decide what to do next","Measure again after each adjustment. If only a distant room has poor performance, coverage is the issue to investigate. If multiple wired devices struggle during busy periods, record examples and ask your provider to investigate. A faster package can help when capacity is genuinely the limit; it will not automatically fix a weak wireless signal or a long route to a remote service."]
+    ],
+    "sources":[["Cloudflare: network congestion and performance","https://www.cloudflare.com/learning/performance/more/speed-up-the-web/"],["Godafe measurement methodology","/methodology/"]],
+    "related":["products/test","internet-speed-troubleshooter","wifi-troubleshooter"]
+  },
+  "download-speed-explained": {
+    "summary":"Download speed measures the rate of incoming data. It is usually expressed in megabits per second (Mbps), while downloaded files often use megabytes (MB).",
+    "sections":[
+      ["Mbps is not MB/s","There are eight bits in one byte, so 80 Mbps corresponds to an ideal 10 MB/s before overhead. If your browser displays a download rate in MB/s, compare it with your broadband result only after converting the units."],
+      ["How long should a file take?","A decimal 500 MB file contains 4,000 megabits. At a constant 100 Mbps, its theoretical transfer time is 40 seconds. Real downloads may take longer because the source server, protocol overhead, wireless quality and competing transfers can limit the rate. Use our download time calculator to try different file sizes and speeds."],
+      ["When a download test looks wrong","A Godafe measurement uses data sent from its test endpoint over your current connection. A file from another website can take a different route and be served more slowly. If one website is slow but several repeated tests are normal, the website or route may be the limiting factor. Compare more than one destination before assuming your provider is at fault."]
+    ],
+    "sources":[["Godafe measurement methodology","/methodology/"],["Cloudflare: bandwidth and throughput","https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"]],
+    "related":["download-speed-test","mbps-to-mbs","download-time-calculator"]
+  },
+  "upload-speed-explained": {
+    "summary":"Upload speed measures outgoing data. It becomes important when you share files, broadcast video, back up photos or send your camera and microphone data during a call.",
+    "sections":[
+      ["Why uploads can be slower","Some access technologies and broadband packages offer more downstream than upstream capacity. Check the specific plan rather than assuming upload must match download. Your device, WiFi and the destination server matter too."],
+      ["Calculate a realistic file transfer","A decimal 250 MB file contains 2,000 megabits. At a constant 10 Mbps upload rate, the ideal transfer takes 200 seconds, or 3 minutes 20 seconds. Allow additional time for overhead, changing speed and any other traffic. Try another size in the upload time calculator."],
+      ["Watch what happens under load","An automatic cloud backup can fill upstream capacity and make interactive traffic wait. If calls become unstable while backups run, pause the backup when possible and compare the call quality. Godafe reports upload throughput to its own endpoint when the upload service is available; if that measurement fails, retry rather than assuming the upload rate is zero."]
+    ],
+    "sources":[["Godafe measurement methodology","/methodology/"],["Cloudflare: network congestion","https://www.cloudflare.com/learning/performance/more/speed-up-the-web/"]],
+    "related":["upload-speed-test","upload-time-calculator","bandwidth-calculator"]
+  },
+  "ping-explained": {
+    "summary":"Ping commonly means how long a request takes to go out and receive a response. The smaller the round-trip time, the sooner interactive actions can get a reply.",
+    "sections":[
+      ["Understand the units","Latency is usually expressed in milliseconds: 50 ms is one twentieth of a second. A higher speed in Mbps doesn't necessarily mean a lower response time. Throughput describes how much data can move; latency describes how long communication takes."],
+      ["What Godafe measures","Browser requests include processing in the browser and at the responding service. Godafe's dedicated ping checker times HTTP requests; it does not send ICMP echo packets and cannot measure a game server's true latency. Jitter is variation in repeated request times, and a failed web request is not proof of packet loss."],
+      ["Compare like with like","Use the same endpoint and device when comparing results. Test while no large transfers are active and again during normal use. If a game offers an in-game connection display, compare that too: the game server may be in a different location. Look at stability alongside the average rather than pursuing a single perfect number."]
+    ],
+    "sources":[["Cloudflare: what is latency?","https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"],["Godafe measurement methodology","/methodology/"]],
+    "related":["ping-test","jitter-test","latency-test"]
+  },
+  "internet-speed-needed": {
+    "summary":"Estimate internet speed requirements from concurrent activities, not from a generic ranking of broadband plans. Leave capacity for work and downloads that happen at the same time.",
+    "sections":[
+      ["List your simultaneous activities","Write down the streams, video calls, backups and gaming sessions likely to overlap. Use the service's own published recommendations for the resolution or call mode you use. Add the approximate download demand separately from upload demand."],
+      ["A simple way to estimate","For example, four 1080p YouTube streams at its approximate 5 Mbps sustained recommendation suggest 20 Mbps of downstream traffic. That excludes calls, downloads and every other service. Use a margin rather than choosing a plan exactly equal to the estimate. Requirements differ across services."],
+      ["Measure and adjust","Record the speed result while the connection is quiet, then consider how performance changes during your busiest hour. If your devices are already comfortable, more theoretical capacity might not improve your experience. If uploads fill up, a plan with greater upstream capacity can matter more than an increase in download speed."]
+    ],
+    "sources":[["YouTube Help: playback requirements","https://support.google.com/youtube/answer/78358"],["Godafe measurement methodology","/methodology/"]],
+    "related":["internet-speed-requirements","streaming-speed-calculator","products/test"]
+  },
+  "gaming-internet-speed": {
+    "summary":"A high download number helps you install games, but smooth online play depends heavily on delay, consistency and whether other devices are congesting the connection.",
+    "sections":[
+      ["Distinguish downloads from playing","A large game update is a capacity problem: the more data you can receive each second, the sooner it may finish. Playing an online game is interactive, and delays between inputs and replies can matter more. There is no single speed that guarantees a lag-free experience."],
+      ["Try a controlled comparison","Pause downloads on your console or computer and use Ethernet if possible. Check the game's own latency information or network diagnostics before and after. If response time improves when background transfers stop, investigate congestion; if only one game has high delay, its server region or route may be involved."],
+      ["Use the right measurement","Godafe shows throughput and browser request response times to its endpoint. It cannot predict the network path to every gaming server or detect all in-game packet loss. Record the game, server region, time and connection type when troubleshooting. A wired result is useful as a baseline, not a guarantee."]
+    ],
+    "sources":[["Cloudflare: latency and throughput","https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"],["Godafe measurement methodology","/methodology/"]],
+    "related":["gaming-speed-calculator","ping-test","guide-wifi-vs-ethernet"]
+  },
+  "wifi-vs-ethernet": {
+    "summary":"WiFi is convenient; Ethernet is a useful wired reference. Neither can overcome a slow external link, so a fair comparison should keep everything else the same.",
+    "sections":[
+      ["Build a fair test","Use one computer, the same speed test and roughly the same time of day. Connect it over WiFi and take several readings. Connect by Ethernet, make sure the device is actually using the wired connection, then repeat. Write down the results instead of comparing screenshots from different days."],
+      ["Interpret the difference","If Ethernet is consistently faster or less variable, wireless conditions are worth investigating. If both are similar and already meet your needs, there may be little to gain for everyday browsing. If neither meets expectations, look at the router, internet subscription and endpoint rather than assuming a cable will fix it."],
+      ["Know what is being tested","A browser internet speed test is not a direct measurement of the private WiFi link or local Ethernet port. Local file copies may achieve different speeds. A dedicated LAN measurement between authorized devices is more appropriate when diagnosing local transfer performance."]
+    ],
+    "sources":[["YouTube Help: wired connection guidance","https://support.google.com/youtube/answer/78358"],["Godafe measurement methodology","/methodology/"]],
+    "related":["wifi-speed-test","network-speed-test","guide-why-wifi-slow"]
+  },
+  "internet-speed-fluctuates": {
+    "summary":"Speed varies because networks are shared, routes change and devices have other work to do. Repeated measurements are more useful than one impressive or disappointing result.",
+    "sections":[
+      ["Measure a pattern","Pick one device and record several readings in the morning and during your usual busy evening. Note WiFi or Ethernet, background activity, VPN state and test endpoint. The aim is to discover a repeatable pattern rather than to create a personal record."],
+      ["Distinguish a local issue from a route issue","A decline only in a particular room points toward wireless conditions. A decline whenever a backup starts suggests competition for capacity. If several wired devices see a similar evening slowdown even without large local transfers, the provider or wider path may be involved."],
+      ["When to ask for help","Repeated slow readings are useful evidence. Send your provider timestamps and a wired comparison if available; ask whether they can identify an equipment or network issue. One large variation may reflect the test server itself, so compare another trusted measurement before drawing conclusions."]
+    ],
+    "sources":[["Cloudflare: causes of internet performance variation","https://www.cloudflare.com/learning/performance/more/speed-up-the-web/"],["Godafe measurement methodology","/methodology/"]],
+    "related":["products/test","network-quality-test","guide-check-internet-speed"]
+  },
+  "how-speed-tests-work": {
+    "summary":"A speed test moves data and measures elapsed time. It estimates the capacity and responsiveness of one network route, rather than certifying every aspect of your internet service.",
+    "sections":[
+      ["Throughput from real transfers","Godafe's configured test uses parallel download and upload requests with 4 MiB chunks. The download phase targets ten seconds across six streams, and the upload phase targets ten seconds across four. Early samples are excluded to reduce startup effects. Payload bits divided by elapsed time produce Mbps, not an advertised line rate."],
+      ["Timing a connection","The full speed test samples HTTP round-trip times, using a median for the response time and consecutive differences for jitter. The separate ping checker times a series of ordinary browser requests. Neither method sends ICMP; server processing and browser scheduling contribute to results."],
+      ["Why another tool may disagree","Different services may use different endpoint locations, sample sizes, connection counts or averaging methods. Godafe currently uses hosted test endpoints, so platform limits may especially influence very fast connections. If the main test cannot reach its server, a limited mode may report fewer measurements. Read the result's labels and errors before comparing."],
+      ["A useful comparison","Repeat at the same endpoint under similar conditions. For a broader view, compare a second reputable measurement and an app-specific test. These observations can help diagnose a bottleneck, but they do not constitute an independent certification of a provider's plan."]
+    ],
+    "sources":[["Godafe measurement methodology","/methodology/"],["Cloudflare: latency, bandwidth and throughput","https://www.cloudflare.com/learning/performance/glossary/what-is-latency/"]],
+    "related":["products/test","ping-test","network-speed-test"]
+  }
+}

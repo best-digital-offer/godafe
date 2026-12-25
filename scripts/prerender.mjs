@@ -8,7 +8,11 @@ const compiled = ts.transpileModule(seoSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const { seoLocales } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
-const template = await readFile(path.join(root, "dist/index.html"), "utf8");
+const origin = process.env.VITE_SITE_URL === "https://godafe.com" ? "https://godafe.com" : "https://godafe.vercel.app";
+const staging = origin !== "https://godafe.com";
+const localized = JSON.parse(await readFile(path.join(root, "src/content/localized.json"), "utf8"));
+const editorial = JSON.parse(await readFile(path.join(root, "src/content/editorial.json"), "utf8"));
+const template = (await readFile(path.join(root, "dist/index.html"), "utf8")).replaceAll("https://godafe.vercel.app", origin).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="' + (staging ? "noindex,follow" : "index,follow,max-image-preview:large") + '" />');
 const legalPages = JSON.parse(await readFile(path.join(root, "src/legalPages.json"), "utf8"));
 const toolSourceText = await readFile(path.join(root, "src/ToolPage.tsx"), "utf8");
 const toolSource = ts.createSourceFile("ToolPage.tsx", toolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -39,7 +43,7 @@ const coreTools = readLiteral(findInitializer("tools"));
 const toolExplanations = readLiteral(findInitializer("explanations"));
 const guideTitles = readLiteral(findInitializer("guides"));
 const guideSlugs = readLiteral(findInitializer("guideSlugs"));
-const guideBodies = readLiteral(findInitializer("guideBody"));
+const guideBodies = guideSlugs.map(slug => editorial[slug].summary);
 const asliSourceText = await readFile(path.join(root, "src/asliTools.ts"), "utf8");
 const asliSource = ts.createSourceFile("asliTools.ts", asliSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const fileTools = readLiteral(findInitializer("allAsliTools", asliSource));
@@ -49,8 +53,10 @@ const csvFormats = readLiteral(findInitializer("csvFormats", fileToolSource));
 const pdfTools = readLiteral(findInitializer("pdfTools", fileToolSource));
 const rasterFormats = readLiteral(findInitializer("rasterFormats", fileToolSource));
 const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug);
-const origin = "https://godafe.vercel.app";
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
+const toolPath = (slug, locale = "en") => locale === "en" ? (slug === "internet-speed-test" ? "/products/test" : `/${slug}/`) : `/${locale}/${slug}/`;
+const kind = slug => slug === "wifi-speed-test" ? "wifi" : slug === "ping-test" ? "ping" : "speed";
+const langLinks = slug => Object.entries(seoLocales).map(([code, value]) => `<li><a lang="${code}" hreflang="${code}" href="${toolPath(slug, code)}">${escapeHtml(value.name)}</a></li>`).join("");
 const localeIds = {
   en: "en_US", fr: "fr_FR", de: "de_DE", es: "es_ES", pt: "pt_BR", nl: "nl_NL", it: "it_IT",
   hi: "hi_IN", id: "id_ID", tr: "tr_TR", ar: "ar_SA", ja: "ja_JP", zh: "zh_CN", ru: "ru_RU", ko: "ko_KR",
@@ -68,9 +74,9 @@ function setMeta(html, attribute, name, content) {
 async function renderPage(locale, slug) {
   const localeData = seoLocales[locale];
   const [title, description] = localeData[slug === "internet-speed-test" ? "speed" : slug === "wifi-speed-test" ? "wifi" : "ping"];
-  const canonical = `${origin}/${locale === "en" ? "" : `${locale}/`}${slug}/`;
+  const canonical = origin + toolPath(slug, locale);
   const displayTitle = title.replace(/\s*\|\s*Godafe\s*$/i, "");
-  let html = template.replace('<html lang="en">', `<html lang="${locale}">`);
+  let html = template.replace('<html lang="en">', `<html lang="${locale}"${locale === "ar" ? ' dir="rtl"' : ""}>`);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = setMeta(html, "name", "description", description);
   html = setMeta(html, "property", "og:type", "website");
@@ -85,10 +91,10 @@ async function renderPage(locale, slug) {
   html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
 
   const alternates = Object.keys(seoLocales).map((code) => {
-    const href = `${origin}/${code === "en" ? "" : `${code}/`}${slug}/`;
+    const href = origin + toolPath(slug, code);
     return `<link rel="alternate" hreflang="${code}" href="${href}" />`;
   });
-  alternates.push(`<link rel="alternate" hreflang="x-default" href="${origin}/${slug}/" />`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${origin + toolPath(slug)}" />`);
   html = html.replace("</head>", `  ${alternates.join("\n  ")}\n  </head>`);
 
   const schema = {
@@ -108,14 +114,16 @@ async function renderPage(locale, slug) {
 
   const related = tools.filter((item) => item !== slug).map((item) => {
     const pair = item === "internet-speed-test" ? localeData.speed : item === "wifi-speed-test" ? localeData.wifi : localeData.ping;
-    const href = `${origin}/${locale === "en" ? "" : `${locale}/`}${item}/`;
+    const href = toolPath(item, locale);
     return `<li><a href="${href}">${escapeHtml(pair[0].replace(/\s*\|\s*Godafe\s*$/i, ""))}</a></li>`;
   }).join("");
-  const landingGuide = locale === "en" && slug === "internet-speed-test" ? `<section><h2>How to check your internet speed</h2><p>Pause downloads and cloud backups, connect to your usual WiFi or Ethernet, and run the test. Repeat at another time if your connection is busy.</p><h2>What do download, upload, ping and jitter mean?</h2><p>Download speed is how quickly data reaches your device. Upload speed is how quickly your device sends data. Ping is response time in milliseconds, and jitter describes how that response time varies. Mbps measures megabits per second.</p><h2>Why can speed test results change?</h2><p>Results are a snapshot of the route between your device and the test endpoint. WiFi signal, other devices, provider congestion, server load and time of day can affect the measurement. Compare repeated tests and use Ethernet when you want to check whether WiFi is the limiting factor.</p><h2>Internet speed test questions</h2><h3>How do I test my internet speed?</h3><p>Keep this page open, pause other network activity if possible, and select Start speed test. The page measures download, upload, ping and jitter without requiring registration.</p><h3>Is a WiFi speed test the same as an internet speed test?</h3><p>A test over WiFi includes both the wireless connection and the route to the test endpoint. It cannot isolate WiFi from the router or internet provider.</p><h3>Does one result represent every app?</h3><p>No. Games, video calls and websites may use different servers and routes. Use the result as a connection snapshot and compare it with the experience you are troubleshooting.</p></section>` : "";
-  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(description)}</p>${landingGuide}<nav aria-label="Related connection tests"><ul>${related}</ul></nav></main></div>`;
+  const copy = localized[locale];
+  const landingGuide = copy[kind(slug)].map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join("");
+  const extra = locale === "en" ? '<li><a href="/download-speed-test/">Download speed test</a></li><li><a href="/upload-speed-test/">Upload speed test</a></li><li><a href="/network-speed-test/">Network speed test</a></li><li><a href="/methodology/">Testing methodology</a></li>' : "";
+  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(copy.limits)}</p>${landingGuide}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
   html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, staticContent);
 
-  const output = path.join(root, "dist", ...(locale === "en" ? [] : [locale]), slug, "index.html");
+  const output = path.join(root, "dist", ...toolPath(slug, locale).split("/").filter(Boolean), "index.html");
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
@@ -143,6 +151,7 @@ const guidePage = (slug, name, description) => {
   return `<main class="shell py-12"><script type="application/ld+json">${schema}</script><p><a href="/">Home</a> / <a href="/tools/">Tools</a> / ${escapeHtml(name)}</p><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p><section><h2>How the ${escapeHtml(name.toLowerCase())} works</h2><p>${escapeHtml(method)}</p></section><section><h2>How to use this tool</h2><ol><li>Read the measurement method and its limits.</li><li>Enter the requested value or start the check.</li><li>Review the result with its units and repeat under similar conditions if needed.</li></ol></section><section><h2>Frequently asked questions</h2><h3>How does the ${escapeHtml(name.toLowerCase())} work?</h3><p>${escapeHtml(method)}</p><h3>${escapeHtml(faqQuestion)}</h3><p>${escapeHtml(faqAnswer)}</p></section><p>See the <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, or <a href="/contact/">contact Godafe</a>.</p></main>`;
 };
 for (const [slug, name, description] of coreTools) {
+  if (tools.includes(slug)) continue;
   const title = `${name} | Godafe`;
   const desc = `${description} ${explain(slug, description)}`.slice(0, 155);
   const canonical = `${origin}/${slug}/`;
@@ -174,14 +183,19 @@ for (let index = 0; index < guideSlugs.length; index++) {
   html = setMeta(html, "property", "og:title", title);
   html = setMeta(html, "property", "og:description", description);
   html = html.replace(/<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
-  const related = ["internet-speed-test", "wifi-speed-test", "ping-test"].map((toolSlug) => `<li><a href="/${toolSlug}/">${escapeHtml(coreTools.find(([candidate]) => candidate === toolSlug)?.[1] ?? "Network tool")}</a></li>`).join("");
-  const article = `<main class="shell py-12"><p><a href="/">Home</a> / <a href="/guides/">Guides</a></p><article><h1>${escapeHtml(titleText)}</h1><p>${escapeHtml(body)}</p><h2>Put this guidance into practice</h2><p>Run more than one test under similar conditions and note the device, connection type and time. A result is one route snapshot; compare patterns instead of treating one number as a guarantee.</p><p>For troubleshooting, compare the same device over WiFi and Ethernet where possible. Pause large transfers before measuring, and avoid drawing conclusions from tests taken under very different network conditions.</p><p><a href="/internet-speed-test/">Run a free internet speed test</a> or explore these related tools:</p><ul>${related}</ul><p>Read our <a href="/methodology/">testing methodology</a> and <a href="/privacy/">privacy policy</a>.</p></article></main>`;
+  const entry = editorial[guideSlugs[index]];
+  const related = entry.related.map(path => `<li><a href="${path === "products/test" ? "/products/test" : `/${path}/`}">${escapeHtml(path === "products/test" ? "Free internet speed test" : coreTools.find(([candidate]) => candidate === path)?.[1] ?? guideTitles[guideSlugs.indexOf(path.replace(/^guide-/,""))] ?? path)}</a></li>`).join("");
+  const sections = entry.sections.map(([heading,body])=>`<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join("");
+  const sources = entry.sources.map(([name,href])=>`<li><a href="${escapeHtml(href)}">${escapeHtml(name)}</a></li>`).join("");
+  const structured = JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:titleText,description:entry.summary,mainEntityOfPage:canonical,dateModified:"2026-12-25",inLanguage:"en",author:{"@type":"Organization",name:"Godafe",url:origin+"/about/"},publisher:{"@type":"Organization",name:"Godafe",url:origin+"/about/"}}).replace(/</g,"\u003c");
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,`<script type="application/ld+json">${structured}</script>`);
+  const article = `<main class="shell py-12"><p><a href="/">Home</a> / <a href="/guides/">Guides</a></p><article><h1>${escapeHtml(titleText)}</h1><p>Godafe editorial guide · Updated December 25, 2026</p><p>${escapeHtml(entry.summary)}</p>${sections}<h2>Sources and further reading</h2><ul>${sources}</ul><p>Examples are illustrative calculations, not results from an independent lab. Read how Godafe measures connections in our <a href="/methodology/">methodology</a>.</p><h2>Try this with your own connection</h2><ul>${related}</ul><p><a href="/guides/">Back to all guides</a></p></article></main>`;
   html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, `<div id="root">${article}</div>`);
   const output = path.join(root, "dist", slug, "index.html");
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
-const toolsDirectory = `<main class="shell py-12"><p><a href="/">Home</a> / Tools</p><h1>All Internet and Network Tools</h1><p>Choose a speed test, network check, IP lookup or calculator. Each tool page explains its method and limits, including what a browser can and cannot measure.</p>${coreGroups.map(([category, items]) => `<section><h2>${escapeHtml(category)}</h2><ul>${items.map(([slug, name, description]) => `<li><a href="/${slug}/">${escapeHtml(name)}</a> — ${escapeHtml(description)}</li>`).join("")}</ul></section>`).join("")}<p>Need file and document utilities? <a href="/file-tools/">Browse file tools</a>.</p></main>`;
+const toolsDirectory = `<main class="shell py-12"><p><a href="/">Home</a> / Tools</p><h1>All Internet and Network Tools</h1><p>Choose a speed test, network check, IP lookup or calculator. Each tool page explains its method and limits, including what a browser can and cannot measure.</p>${coreGroups.map(([category, items]) => `<section><h2>${escapeHtml(category)}</h2><ul>${items.map(([slug, name, description]) => `<li><a href="${slug === "internet-speed-test" ? "/products/test" : `/${slug}/`}">${escapeHtml(name)}</a> — ${escapeHtml(description)}</li>`).join("")}</ul></section>`).join("")}<p>Need file and document utilities? <a href="/file-tools/">Browse file tools</a>.</p></main>`;
 let toolsHtml = template.replace(/<title>[\s\S]*?<\/title>/i, "<title>All Internet and Network Tools | Godafe</title>");
 toolsHtml = setMeta(toolsHtml, "name", "description", "Browse Godafe internet speed tests, network diagnostics, IP lookups and bandwidth calculators with clear notes about measurement limits.");
 toolsHtml = setMeta(toolsHtml, "property", "og:url", `${origin}/tools/`);
@@ -236,7 +250,7 @@ for (const [slug, name, description] of fileTools) {
   const canonical = `${origin}/file-tools/${slug}/`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = setMeta(html, "name", "description", desc);
-  html = setMeta(html, "name", "robots", available ? "index,follow" : "noindex,follow");
+  html = setMeta(html, "name", "robots", staging || !available ? "noindex,follow" : "index,follow");
   html = setMeta(html, "property", "og:type", "website");
   html = setMeta(html, "property", "og:site_name", "Godafe");
   html = setMeta(html, "property", "og:url", canonical);
@@ -268,7 +282,7 @@ const homepageFaq = [
 ];
 const homepageSchema = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: homepageFaq.map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })) }).replace(/</g, "\\u003c");
 const homepageFileDirectory = `<details><summary>Browse all ${fileTools.length} file, document, image and utility tools</summary>${fileToolList}</details>`;
-const homepageIntro = `<main class="shell"><script type="application/ld+json">${homepageSchema}</script><h1>Free internet speed test and network tools</h1><p>Check download, upload, browser request timing and WiFi performance. Explore practical guides for the network tools below. Results are informational snapshots and can vary with device, server and route.</p><section><h2>How to get a useful speed test</h2><ol><li>Pause large downloads and backups on your network.</li><li>Use your normal connection, and try Ethernet if you want to compare with WiFi.</li><li>Run the test more than once and compare results taken under similar conditions.</li></ol></section><section><h2>Internet and network tool guides</h2>${coreGroups.map(([category, items]) => `<section><h3>${escapeHtml(category)}</h3><ul>${items.map(([slug, name, description]) => `<li><article><h4><a href="/${slug}/">${escapeHtml(name)}</a></h4><p>${escapeHtml(description)}</p><p><strong>How it works:</strong> ${escapeHtml(explain(slug, description))}</p><details><summary>How should I use this result?</summary><p>Read the measurement method and limitations on the tool page. Repeat network checks under similar conditions; calculations depend on the values and units entered.</p></details></article></li>`).join("")}</ul></section>`).join("")}</section><section><h2>More browser-based tools</h2><p>Explore PDF, CSV, image conversion and everyday utility guides in the <a href="/file-tools/">file tools directory</a>. Tool pages explain which operations are available locally in your browser and which remain guide-only.</p>${homepageFileDirectory}<h2>Common speed test questions</h2><h3>Why can speed test results differ?</h3><p>${escapeHtml(homepageFaq[0].answer)}</p><h3>Does a browser ping test use ICMP?</h3><p>${escapeHtml(homepageFaq[1].answer)}</p></section><p>Read our <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, and <a href="/contact/">contact details</a>.</p></main>`;
+const homepageIntro = `<main class="shell"><script type="application/ld+json">${homepageSchema}</script><h1>Free internet speed test and network tools</h1><p>Check download, upload, browser request timing and WiFi performance. Explore practical guides for the network tools below. Results are informational snapshots and can vary with device, server and route.</p><section><h2>How to get a useful speed test</h2><ol><li>Pause large downloads and backups on your network.</li><li>Use your normal connection, and try Ethernet if you want to compare with WiFi.</li><li>Run the test more than once and compare results taken under similar conditions.</li></ol></section><section><h2>Internet and network tool guides</h2>${coreGroups.map(([category, items]) => `<section><h3>${escapeHtml(category)}</h3><ul>${items.map(([slug, name, description]) => `<li><article><h4><a href="${slug === "internet-speed-test" ? "/products/test" : `/${slug}/`}">${escapeHtml(name)}</a></h4><p>${escapeHtml(description)}</p><p><strong>How it works:</strong> ${escapeHtml(explain(slug, description))}</p><details><summary>How should I use this result?</summary><p>Read the measurement method and limitations on the tool page. Repeat network checks under similar conditions; calculations depend on the values and units entered.</p></details></article></li>`).join("")}</ul></section>`).join("")}</section><section><h2>More browser-based tools</h2><p>Explore PDF, CSV, image conversion and everyday utility guides in the <a href="/file-tools/">file tools directory</a>. Tool pages explain which operations are available locally in your browser and which remain guide-only.</p>${homepageFileDirectory}<h2>Common speed test questions</h2><h3>Why can speed test results differ?</h3><p>${escapeHtml(homepageFaq[0].answer)}</p><h3>Does a browser ping test use ICMP?</h3><p>${escapeHtml(homepageFaq[1].answer)}</p></section><p>Read our <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, and <a href="/contact/">contact details</a>.</p></main>`;
 const rootStart = template.indexOf('<div id="root">');
 const rootEnd = template.indexOf("\n    </div>", rootStart) + "\n    </div>".length;
 if (rootStart < 0 || rootEnd < 0) throw new Error("Could not locate homepage root in built HTML");
@@ -292,22 +306,15 @@ for (const [slug, page] of Object.entries(legalPages)) {
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, html);
 }
-const oldSpeedPage = await readFile(path.join(root, "dist/internet-speed-test/index.html"), "utf8");
-const legacyPage = oldSpeedPage.replaceAll(`${origin}/internet-speed-test/`, `${origin}/products/test/`);
-const legacyOutput = path.join(root, "dist/products/test/index.html");
-await mkdir(path.dirname(legacyOutput), { recursive: true });
-await writeFile(legacyOutput, legacyPage);
-let sitemap = await readFile(path.join(root, "dist/sitemap.xml"), "utf8");
-for (const slug of ["tools", "guides", ...coreTools.map(([toolSlug]) => toolSlug), ...guideSlugs.map((guideSlug) => `guide-${guideSlug}`), ...Object.keys(legalPages)]) {
-  const url = `${origin}/${slug}/`;
-  if (!sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
-}
-if (!sitemap.includes(`${origin}/file-tools/`)) sitemap = sitemap.replace("</urlset>", `<url><loc>${origin}/file-tools/</loc></url>\n</urlset>`);
-for (const [slug] of fileTools) {
-  const url = `${origin}/file-tools/${slug}/`;
-  if (fileToolAvailable(slug) && !sitemap.includes(url)) sitemap = sitemap.replace("</urlset>", `<url><loc>${url}</loc></url>\n</urlset>`);
-  if (!fileToolAvailable(slug)) sitemap = sitemap.replace(new RegExp(`<url><loc>${escapeRegExp(url)}</loc></url>\\s*`, "g"), "");
-}
+const sitemapPaths = new Set(["/", "/tools/", "/guides/", "/file-tools/"]);
+for (const locale of Object.keys(seoLocales)) for (const slug of tools) sitemapPaths.add(toolPath(slug, locale));
+for (const [slug] of coreTools) if (!tools.includes(slug)) sitemapPaths.add(`/${slug}/`);
+for (const slug of guideSlugs) sitemapPaths.add(`/guide-${slug}/`);
+for (const slug of Object.keys(legalPages)) sitemapPaths.add(`/${slug}/`);
+for (const [slug] of fileTools) if (fileToolAvailable(slug)) sitemapPaths.add(`/file-tools/${slug}/`);
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...sitemapPaths].map(item=>`  <url><loc>${origin}${item}</loc></url>`).join("\n") + "\n</urlset>\n";
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
+await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n${staging ? "" : `\nSitemap: ${origin}/sitemap.xml\n`}`);
 console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} editorial guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+
 
