@@ -21,6 +21,7 @@ const labels: Record<SiteLanguage, Labels> = {
  zh:["语言","导航","跳至内容","首页","网速测试","WiFi 测试","Ping 测试","网络工具","文件工具","指南","打开菜单","关闭菜单","免费的在线网速测试和网络诊断。","关于我们","联系","隐私","条款","Cookie","广告","英文","选择语言"],
  ru:["Язык","Навигация","Перейти к содержанию","Главная","Тест скорости","Тест WiFi","Тест ping","Сетевые инструменты","Инструменты для файлов","Руководства","Открыть меню","Закрыть меню","Бесплатные онлайн-тесты скорости и диагностика сети.","О нас","Контакты","Конфиденциальность","Условия","Файлы cookie","Реклама","на английском","Выберите язык"],
  ko:["언어","탐색","본문으로 이동","홈","속도 테스트","WiFi 테스트","핑 테스트","네트워크 도구","파일 도구","가이드","메뉴 열기","메뉴 닫기","무료 온라인 인터넷 속도 테스트 및 네트워크 진단.","소개","문의","개인정보 보호","이용약관","쿠키","광고","영어","언어 선택"],
+ fi:["Kieli","Navigointi","Siirry sisältöön","Etusivu","Nopeustesti","WiFi-testi","Ping-testi","Verkkotyökalut","Tiedostotyökalut","Oppaat","Avaa valikko","Sulje valikko","Maksuttomat nopeustestit ja verkkodiagnostiikka verkossa.","Tietoa","Yhteystiedot","Tietosuoja","Käyttöehdot","Evästeet","Mainonta","englanniksi","Valitse kieli"],
 };
 
 export function pathLanguage(): SiteLanguage | null {

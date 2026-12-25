@@ -83,5 +83,97 @@
     ["افصل بين إشارة الواي فاي وسرعة الإنترنت","شرائط الإشارة في الجوال ليست قياساً مباشراً لسرعة نقل الملفات. لا يستطيع المتصفح قراءة قوة الإشارة اللاسلكية بدقة؛ يقيس الاختبار أداء اتصالك الحالي فقط. إذا كان الكمبيوتر متصلاً بكابل وتظهر عليه المشكلة أيضاً، احتفظ بنتائج عدة قياسات وتواصل مع مزود الخدمة لوصف وقت ظهور البطء وتأثيره على الاستخدام."]
    ],"sources":[["Cloudflare: أسباب بطء الاتصال وازدحام الشبكة","https://www.cloudflare.com/en-in/learning/performance/more/speed-up-the-web/"],["Cloudflare: فهم مؤشرات سرعة الاتصال","https://speed.cloudflare.com/about"]]}
   ]
+ },
+ "fi":{
+   "title": "Netin nopeus ja WiFi – oppaat",
+   "description": "Mittaa netti oikein, tulkitse Mbit/s-lukemia ja selvitä, hidastuuko yhteys WiFi-verkon vai muun internetreitin vuoksi.",
+   "sourcesLabel": "Lähteet ja lisätietoa",
+   "byline": "Godafen toimituksellinen opas",
+   "published": "Julkaistu 25.12.2026",
+   "relatedLabel": "Kokeile yhteystestiä",
+   "allLabel": "Kaikki oppaat",
+   "moreLabel": "Lue myös",
+   "method": "Esimerkkiluvut ovat havainnollistavia, eivät todellisia mittaustuloksia. Godafe ei ole operaattorin tai viranomaisen mittauspalvelu.",
+   "methodLabel": "Mittausmenetelmä (englanniksi)",
+   "articles": [
+     {
+       "slug": "miten-testata-netin-nopeus",
+       "title": "Testaa netin nopeus oikein: mitä tuloksista kannattaa katsoa?",
+       "description": "Selvitä, miten mittaat nettiyhteyden lataus- ja lähetysnopeuden sekä viiveen ja vertaat eri mittauksia.",
+       "intro": "Videopuhelu pätkii tai tiedosto latautuu tavallista hitaammin. Ensimmäinen ajatus on usein, että netti on liian hidas. Nopeustestillä pääset alkuun, mutta hyödyllinen tulos syntyy siitä, miten mittaat ja mitä lukuja vertaat.",
+       "tool": "internet-speed-test",
+       "sections": [
+         [
+           "Valitse ensin mittaustilanne",
+           "Haluatko selvittää liittymän suorituskykyä mahdollisimman rauhallisissa oloissa vai sitä, miksi netti hidastuu juuri iltaisin? Ensimmäisessä tapauksessa keskeytä suuret tiedostosiirrot ja käytä mahdollisuuksien mukaan Ethernet-kaapelia. Toisessa tapauksessa mittaa myös tavallisen käytön aikana. Kirjaa yhteystapa, kellonaika ja se, mitä muut laitteet tekivät."
+         ],
+         [
+           "Latausnopeus, lähetysnopeus ja viive palvelevat eri tarpeita",
+           "Latausnopeus vaikuttaa esimerkiksi videoiden katseluun ja suurten tiedostojen vastaanottamiseen. Lähetysnopeutta tarvitaan varmuuskopioinnissa, videopuheluissa ja tiedostojen lähettämisessä. Viive taas kuvaa odotusaikaa ennen vastausta. Esimerkiksi suuri latausnopeus ei yksin selitä, miksi etäkokous takeltelee: myös lähetysnopeus ja vasteajan vaihtelu kannattaa tarkistaa."
+         ],
+         [
+           "Vertaa megabittejä megatavuihin oikein",
+           "Liittymän nopeudessa Mbit/s ja Mbps tarkoittavat megabittejä sekunnissa. Tiedoston latausohjelma voi ilmoittaa megatavuja sekunnissa (MB/s). Jos nopeustestin tulos on 100 Mbit/s, teoreettinen vastaavuus on 12,5 MB/s. Todellinen tiedostosiirto voi olla hitaampi protokollien yleiskulujen, palvelimen ja muun liikenteen vuoksi. Esimerkki ei ole mitattu tulos."
+         ],
+         [
+           "Toista mittaus ja tarkista vertailukelpoisuus",
+           "Tee kaksi tai kolme mittausta samoissa oloissa. Jos tulos vaihtelee voimakkaasti, älä valitse vain parasta lukemaa: kirjaa poikkeama ja mahdollinen syy. Eri testipalvelut voivat käyttää eri palvelimia ja laskentatapoja. Traficomin Bittimittari kertoo myös yhteyden laadusta, ja kiinteälle yhteydelle on tarjolla pidempikestoinen laatututkimus."
+         ],
+         [
+           "Jos ongelma jatkuu",
+           "Vertaa kaapelin ja WLAN-verkon tuloksia sekä eri vuorokaudenaikoja. Jos myös langallinen yhteys on toistuvasti hidas, tarkista liittymäsi sopimustiedot ja ota yhteyttä operaattoriin mittaustulosten kanssa. Godafen selaintesti mittaa vain reittiä käytössä olevaan päätepisteeseen eikä ole virallinen osoitus liittymän laadusta."
+         ]
+       ],
+       "sources": [
+         [
+           "Traficom: Bittimittari",
+           "https://traficom.fi/fi/puhelimen-ja-laajakaistan-kayttajalle/mittaa-nettiyhteytesi-nopeutta-ja-laatua-bittimittarilla"
+         ],
+         [
+           "Bittimittari: usein kysyttyä",
+           "https://www.bittimittari.fi/fi/usein-kysyttya"
+         ]
+       ]
+     },
+     {
+       "slug": "wifi-hidas-vai-nettiyhteys-hidas",
+       "title": "WiFi hidas? Selvitä, onko ongelma WLAN-verkossa vai nettiyhteydessä",
+       "description": "Vertaa WiFiä eri huoneissa ja Ethernet-yhteyttä, ennen kuin vaihdat liittymää tai ostat uuden reitittimen.",
+       "intro": "Netti toimii olohuoneessa, mutta makuuhuoneessa video pysähtyy vähän väliä. Se ei vielä tarkoita, että tarvitset nopeamman liittymän. Kokeile seuraavaa kolmen mittauksen vertailua.",
+       "tool": "wifi-speed-test",
+       "sections": [
+         [
+           "1. Mittaa reitittimen lähellä",
+           "Valitse sama puhelin tai tietokone kaikkiin mittauksiin. Tee ensimmäinen nopeustesti lähellä reititintä, mielellään ilman seinää välissä. Pidä muut olosuhteet mahdollisimman rauhallisina ja kirjaa lataus, lähetys sekä vasteaika."
+         ],
+         [
+           "2. Toista testi ongelmakohdassa",
+           "Siirry paikkaan, jossa käytät nettiä tavallisesti, ja mittaa uudelleen. Kuvitteellisessa esimerkissä reitittimen vieressä tulos on 160 Mbit/s ja toisessa huoneessa 40 Mbit/s. Tällainen ero kannustaa tutkimaan langattoman verkon kuuluvuutta ja häiriöitä, mutta ei yksin todista niiden syytä. Älä käytä testitulosta radiosignaalin dBm-arvon korvikkeena."
+         ],
+         [
+           "3. Tee kaapelivertailu, jos mahdollista",
+           "Liitä tietokone reitittimeen Ethernet-kaapelilla ja varmista, ettei se edelleen käytä WiFiä. Jos langallinen tulos on hyvä mutta kauempana tehty langaton mittaus huono, tutki ensisijaisesti kotiverkon kuuluvuutta. Jos sekä kaapeli että WiFi ovat hitaita, tarkista muu liikenne ja toista mittaus toisena ajankohtana."
+         ],
+         [
+           "Yksi muutos kerrallaan",
+           "Siirrä reititin avoimempaan paikkaan. Jos laite tukee useita WiFi-taajuuksia, kokeile tilanteeseesi sopivaa vaihtoehtoa. Älä tee kaikkia muutoksia kerralla, sillä muuten et tiedä, mikä todella paransi yhteyttä. Mittaa jokaisen muutoksen jälkeen samassa huoneessa."
+         ],
+         [
+           "Milloin ottaa yhteyttä operaattoriin?",
+           "Jos hitaus tai katkokset toistuvat myös langallisessa yhteydessä, kerää mittaustulokset ja niiden ajankohdat. Voit käyttää vertailussa myös Traficomin Bittimittaria. Älä osta uutta reititintä tai kalliimpaa liittymää pelkän yksittäisen nopeustestin perusteella."
+         ]
+       ],
+       "sources": [
+         [
+           "Bittimittari: usein kysyttyä",
+           "https://www.bittimittari.fi/fi/usein-kysyttya"
+         ],
+         [
+           "Traficom: nettiyhteyden mittaaminen",
+           "https://traficom.fi/fi/puhelimen-ja-laajakaistan-kayttajalle/mittaa-nettiyhteytesi-nopeutta-ja-laatua-bittimittarilla"
+         ]
+       ]
+     }
+   ]
  }
 }

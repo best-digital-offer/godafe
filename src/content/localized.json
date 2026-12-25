@@ -794,5 +794,61 @@
         "거리, 혼잡 및 네트워크 경로가 응답 시간에 영향을 줍니다. 게임 서버의 핑은 다를 수 있습니다."
       ]
     ]
+  },
+  "fi": {
+    "label": "Näin tulkitset tuloksia",
+    "links": "Muut yhteystestit",
+    "limits": "Tulokset ovat arvioita tämän laitteen ja mittauspalvelimen välisestä yhteydestä, eivät operaattorin nopeustakuu. Nopeustesti siirtää dataa, joten huomioi mahdollinen datarajoitus.",
+    "check": "Mitataan…",
+    "failed": "Mittaus ei onnistunut. Yritä uudelleen.",
+    "response": "Selaimen pyyntöjen keskimääräinen vasteaika",
+    "copy": "Kopioi tulokset",
+    "copied": "Tulokset kopioitu",
+    "speed": [
+      [
+        "Miten testaan netin nopeuden?",
+        "Sulje suuret lataukset ja varmuuskopiointi. Käynnistä testi tavallisella WiFi- tai kaapeliyhteydelläsi. Toista mittaus muutaman kerran ja kirjaa ylös kellonaika ja yhteystapa."
+      ],
+      [
+        "Mitä Mbps ja ping tarkoittavat?",
+        "Latausnopeus kertoo, kuinka nopeasti vastaanotat dataa, lähetysnopeus sen, kuinka nopeasti lähetät sitä. Molemmat ilmoitetaan megabitteinä sekunnissa (Mbit/s eli Mbps). Esimerkiksi 80 Mbit/s vastaa teoriassa 10 megatavua sekunnissa ennen siirron yleiskuluja. Ping kuvaa vasteaikaa millisekunteina ja jitter vasteajan vaihtelua."
+      ],
+      [
+        "Miksi tulos on liittymän nopeutta pienempi?",
+        "Laitteen suorituskyky, reitittimen sijainti, muu verkkoliikenne ja mittauspalvelimen reitti vaikuttavat tulokseen. Vertaa langallista yhteyttä WiFiin ja tee mittauksia eri aikoina. Yksittäinen selaintesti ei todista liittymän sopimuksenmukaista nopeutta."
+      ],
+      [
+        "Mittaus Suomessa",
+        "Jos tarvitset vertailutuloksia suomalaiselle liittymälle tai selvität pitkäaikaista nopeusongelmaa, katso myös Traficomin Bittimittari-palvelu. Godafe auttaa tavallisen käyttötilanteen alustavassa vianhaussa."
+      ]
+    ],
+    "wifi": [
+      [
+        "Testaa WiFi-nopeus siellä, missä käytät nettiä",
+        "Mittaa ensin reitittimen lähellä ja sitten samassa huoneessa, jossa yhteys yleensä hidastuu. Käytä samaa laitetta ja mahdollisimman samanlaisia olosuhteita."
+      ],
+      [
+        "Onko vika WLAN-verkossa vai nettiyhteydessä?",
+        "Jos käytössäsi on Ethernet-kaapeli, tee vertailumittaus sen kautta. Langaton nopeustesti mittaa koko internetreittiä, eikä yksin kerro radiosignaalin voimakkuutta tai lähiverkon nopeutta."
+      ],
+      [
+        "Mitä kannattaa kokeilla?",
+        "Siirrä reititin avoimempaan paikkaan, keskeytä muut suuret siirrot ja kokeile toista käytettävissä olevaa taajuutta. Mittaa uudelleen yhden muutoksen jälkeen."
+      ]
+    ],
+    "ping": [
+      [
+        "Mitä ping-testi mittaa?",
+        "Testi mittaa selaimen HTTP-pyyntöjen edestakaista aikaa. Mukana on myös selaimen ja palvelimen käsittelyaika. Kyseessä ei ole ICMP-ping eikä suora mittaus pelipalvelimeen."
+      ],
+      [
+        "Miten tulkitsen viivettä?",
+        "Mitä lyhyempi ja tasaisempi vasteaika on, sitä sujuvammin vuorovaikutteiset sovellukset yleensä toimivat. Vertaa tuloksia hiljaisessa verkossa ja tavallisessa käyttötilanteessa."
+      ],
+      [
+        "Miksi viive vaihtelee?",
+        "Palvelimen etäisyys, ruuhka, muu verkkoliikenne ja reititys voivat muuttaa viivettä. Suuri latausnopeus ei automaattisesti tarkoita pientä viivettä."
+      ]
+    ]
   }
 }

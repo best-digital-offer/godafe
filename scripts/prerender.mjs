@@ -60,7 +60,7 @@ const kind = slug => slug === "wifi-speed-test" ? "wifi" : slug === "ping-test" 
 const langLinks = slug => Object.entries(seoLocales).map(([code, value]) => `<li><a lang="${code}" hreflang="${code}" href="${toolPath(slug, code)}">${escapeHtml(value.name)}</a></li>`).join("");
 const localeIds = {
   en: "en_US", fr: "fr_FR", de: "de_DE", es: "es_ES", pt: "pt_BR", nl: "nl_NL", it: "it_IT",
-  hi: "hi_IN", id: "id_ID", tr: "tr_TR", ar: "ar_SA", ja: "ja_JP", zh: "zh_CN", ru: "ru_RU", ko: "ko_KR",
+  hi: "hi_IN", id: "id_ID", tr: "tr_TR", ar: "ar_SA", ja: "ja_JP", zh: "zh_CN", ru: "ru_RU", ko: "ko_KR", fi: "fi_FI",
 };
 const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
