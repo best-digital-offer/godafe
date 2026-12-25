@@ -13,7 +13,42 @@
     ["Observe o horário e o uso da rede","Faça uma medição com o uso normal da casa e outra depois de pausar grandes downloads. Um backup que ocupa bastante upload pode prejudicar uma chamada, mesmo quando o download parece rápido. Compare também um horário de pico com outro mais tranquilo. Guarde os horários: eles são mais úteis que uma captura de tela sem contexto."],
     ["Compare a internet cabeada com a rede WiFi","Conecte um computador por cabo ao roteador, se tiver essa possibilidade. Se a velocidade cabeada estiver perto do esperado, mas o WiFi continuar lento no quarto, concentre-se na cobertura e na interferência. Se a conexão cabeada também apresentar quedas frequentes, confira cabos, reinicie o equipamento pelo procedimento recomendado e repita a medição. Evite restaurar as configurações de fábrica sem necessidade."],
     ["O que levar para o atendimento da operadora","Anote data, horário, plano contratado, aparelho utilizado, resultados de download e upload e se a medição foi por cabo ou WiFi. Inclua uma descrição do problema real, como chamadas que caem ou lentidão frequente. Para uma avaliação formal, consulte o método aplicável da Anatel/ESAQ. Não use uma única medição do navegador como prova definitiva de descumprimento contratual."]
-   ],"sources":[["Cloudflare: causas de congestionamento e lentidão","https://www.cloudflare.com/en-in/learning/performance/more/speed-up-the-web/"],["Anatel: medição de qualidade","https://sistemas.anatel.gov.br/anexar-api/publico/anexos/download/2e57ae3d304d842da1c2cc54e5d2826e"]]}
+   ],"sources":[["Cloudflare: causas de congestionamento e lentidão","https://www.cloudflare.com/en-in/learning/performance/more/speed-up-the-web/"],["Anatel: medição de qualidade","https://sistemas.anatel.gov.br/anexar-api/publico/anexos/download/2e57ae3d304d842da1c2cc54e5d2826e"]]},
+   {
+    "slug": "teste-minha-conexao-ping-e-jitter",
+    "title": "Teste minha conexão: por que o ping e o jitter importam nas videochamadas",
+    "description": "Saiba o que medir além da velocidade quando o áudio corta, o jogo atrasa ou a chamada congela. Compare ping, jitter e upload.",
+    "intro": "A internet parece rápida para baixar arquivos, mas, na hora de conversar por vídeo, a voz chega atrasada. Se essa é a situação que levou você a procurar um teste da sua conexão, não olhe apenas o número em Mbps. O tempo de resposta e a regularidade da conexão ajudam a entender problemas que a velocidade de download pode esconder.",
+    "tool": "ping-test",
+    "sections": [
+     [
+      "Comece com a atividade que apresenta problema",
+      "Se o problema aparece durante uma chamada, anote se você ouve os outros normalmente, se eles ouvem você com cortes ou se a imagem congela para todos. Um envio lento pode afetar sua própria transmissão; oscilações no tempo de resposta também podem interromper a conversa. Faça uma medição em um momento tranquilo e outra quando a dificuldade costuma ocorrer, sem usar a chamada como único indicador."
+     ],
+     [
+      "O que dizem o ping e o jitter",
+      "O ping costuma representar o tempo de ida e volta de uma comunicação, em milissegundos. O jitter indica quanto esse tempo varia. Em um exemplo inventado, uma sequência de respostas de 25, 27 e 26 ms tende a ser mais uniforme do que outra de 15, 95 e 40 ms. Não existe um valor ideal universal: uma chamada, um jogo e um servidor de arquivos têm necessidades diferentes. O resultado do Godafe é uma estimativa de resposta HTTP ao ponto de teste, e não um ping ICMP até o servidor do seu jogo."
+     ],
+     [
+      "Experimente tirar o upload da disputa",
+      "Verifique se há um backup automático, envio de fotos ou sincronização de arquivos em andamento. Pause temporariamente uma transferência que você controla e faça a comparação. Se a resposta melhorar enquanto o download permanece parecido, o congestionamento durante o envio é uma hipótese a investigar. Antes de mexer nas configurações do roteador, teste o mesmo aparelho com cabo, se possível, ou próximo ao roteador."
+     ],
+     [
+      "Guarde um registro que faça sentido",
+      "Anote data, hora, tipo de conexão, download, upload, ping e jitter. Anote também o que estava acontecendo quando a falha apareceu. Repetir o mesmo teste em condições semelhantes ajuda mais do que escolher apenas o melhor número. Para comparar o serviço contratado, consulte o procedimento atual da Brasil Banda Larga/ESAQ indicado pela Anatel; os testes do Godafe são úteis para diagnóstico inicial, não constituem aferição oficial."
+     ]
+    ],
+    "sources": [
+     [
+      "Ministério da Educação: métricas de qualidade da conexão",
+      "https://medidor.educacaoconectada.mec.gov.br/"
+     ],
+     [
+      "Anatel: ferramentas de avaliação da qualidade",
+      "https://sistemas.anatel.gov.br/anexar-api/publico/anexos/download/2e57ae3d304d842da1c2cc54e5d2826e"
+     ]
+    ]
+   }
   ]
  },
  "es":{
@@ -47,7 +82,42 @@
     ["Routerstandort und Funkband","Stellen Sie den Router probeweise frei und möglichst zentral auf, statt ihn in einem Schrank oder hinter Metallflächen zu verstecken. Prüfen Sie danach erneut. Je nach Geräten und Umgebung kann 5 GHz in Routernähe mehr Durchsatz liefern, während 2,4 GHz auf größere Entfernung besser erreichbar sein kann. Pauschale Empfehlungen helfen weniger als ein Vergleich am tatsächlichen Nutzungsort."],
     ["WLAN oder Anschluss?","Führen Sie bei Möglichkeit eine Messung über Ethernet durch. Ist auch die Verbindung per Kabel langsam, ist ein neuer WLAN-Repeater möglicherweise nicht die Lösung. Ist die Kabelverbindung deutlich besser, können Abstand, Hindernisse, Funkbelegung und Geräteeigenschaften eine Rolle spielen. Ein Mesh-System kann Reichweite verbessern, garantiert aber nicht automatisch mehr Geschwindigkeit."],
     ["Signalbalken sind kein Speedtest","Die Signalstärke in dBm ist nicht dasselbe wie Datenrate. Der Browser kann die tatsächliche Funkfeldstärke nicht zuverlässig auslesen. Nutzen Sie bei Bedarf die WLAN-Anzeige Ihres Geräts oder ein geeignetes lokales Diagnosewerkzeug. Godafe misst den Datendurchsatz der verwendeten Verbindung; vergleichen Sie die Werte, statt daraus einen exakten Funkpegel abzuleiten."]
-   ],"sources":[["Cloudflare: Faktoren für unterschiedliche Messergebnisse","https://speed.cloudflare.com/about"],["Bundesnetzagentur: Messverfahren und Internetgeschwindigkeit","https://bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Internetgeschwindigkeit/start.html"]]}
+   ],"sources":[["Cloudflare: Faktoren für unterschiedliche Messergebnisse","https://speed.cloudflare.com/about"],["Bundesnetzagentur: Messverfahren und Internetgeschwindigkeit","https://bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Internetgeschwindigkeit/start.html"]]},
+   {
+    "slug": "lte-speedtest-mobilfunk-richtig-messen",
+    "title": "LTE-Speedtest: So messen Sie mobiles Internet sinnvoll",
+    "description": "Vergleichen Sie mobile Datenraten mit LTE oder 5G, erkennen Sie mögliche Standort- und Auslastungseffekte und prüfen Sie den Datentarif.",
+    "intro": "Im Zug läuft ein Video problemlos, zu Hause lädt dieselbe App über LTE kaum noch. Bei Mobilfunk ist die Geschwindigkeit nicht nur vom Tarif abhängig: Standort, Endgerät, Funkversorgung und Auslastung können das Ergebnis verändern. Wer den Mobilfunkanschluss beurteilen möchte, sollte deshalb gezielt messen, statt sich auf einen einzigen Spitzenwert zu verlassen.",
+    "tool": "internet-speed-test",
+    "sections": [
+     [
+      "Sicherstellen, dass wirklich das Mobilfunknetz gemessen wird",
+      "Schalten Sie am Smartphone das WLAN für die mobile Vergleichsmessung aus und prüfen Sie, ob mobile Daten aktiv sind. Beenden Sie größere Downloads und notieren Sie, welche Netztechnik das Gerät anzeigt. Bei einem LTE-Router bleibt das Smartphone dagegen im WLAN des Routers; dessen Funkverbindung und der Mobilfunkanschluss können beide den Wert beeinflussen. Beachten Sie auch das Datenvolumen: Geschwindigkeitsmessungen übertragen echte Daten."
+     ],
+     [
+      "Zwei Standorte, gleiche Bedingungen",
+      "Vergleichen Sie am selben Gerät eine Messung am üblichen Nutzungsort mit einer Messung an einem geeigneten Platz nahe dem Fenster. Wiederholen Sie beide an einem anderen Zeitpunkt. Angenommen, das Gerät liefert innen 18 Mbit/s und am Fenster 65 Mbit/s. Diese erfundenen Zahlen wären ein Hinweis, die Empfangssituation genauer zu prüfen. Sie beweisen jedoch nicht, dass allein die Signalstärke für den Unterschied verantwortlich ist."
+     ],
+     [
+      "Woran die Geschwindigkeit beim LTE-Advanced-Speedtest hängt",
+      "Auch wenn das Smartphone LTE+ anzeigt, ist damit keine bestimmte Datenrate garantiert. Geräte, Tarifgrenzen, Funkfrequenzen und die Anzahl weiterer Nutzer an der Funkzelle können die tatsächlich verfügbare Leistung beeinflussen. Wenn der Anschluss morgens schnell und abends langsam ist, kann eine höhere Netzauslastung eine mögliche Erklärung sein. Prüfen Sie, ob das gleiche Muster an mehreren Tagen auftritt, bevor Sie einen Anbieterwechsel erwägen."
+     ],
+     [
+      "Upload und Latenz nicht übersehen",
+      "Wer den Anschluss für Homeoffice oder Videotelefonie verwendet, sollte neben der Downloadrate auch Upload und Antwortzeit dokumentieren. Eine Messung im Browser beschreibt den aktuellen Übertragungsweg zum Testendpunkt; sie ermittelt weder die genaue Feldstärke noch die Kapazität einer einzelnen Funkzelle. Für eine unabhängige Orientierung in Deutschland stellt die Bundesnetzagentur mit ihrer Breitbandmessung auch ein Angebot für mobile Anschlüsse bereit. Prüfen Sie bei vertraglichen Fragen das dort aktuell beschriebene Verfahren."
+     ]
+    ],
+    "sources": [
+     [
+      "Bundesnetzagentur: Breitbandmessung für Mobilfunk und Festnetz",
+      "https://www.bundesnetzagentur.de/DE/Vportal/TK/InternetTelefon/Breitbandmessung/start.html"
+     ],
+     [
+      "Bundesnetzagentur: Breitbandmessung",
+      "https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Breitband/Breitbandmessung/start.html"
+     ]
+    ]
+   }
   ]
  },
  "fr":{
@@ -175,5 +245,89 @@
        ]
      }
    ]
+ },
+ "tr": {
+  "title": "İnternet ve Wi-Fi hız rehberleri",
+  "description": "İnternet bağlantınızı doğru ölçün, ADSL, fiber ve Wi-Fi performansını ayırt edin; gecikmeyi anlamlandırın.",
+  "sourcesLabel": "Kaynaklar ve ek bilgiler",
+  "byline": "Godafe editoryal rehberi",
+  "published": "Yayın tarihi: 25 Aralık 2026",
+  "relatedLabel": "Bağlantınızı test edin",
+  "allLabel": "Tüm rehberler",
+  "moreLabel": "Bunları da okuyun",
+  "method": "Örnek sayılar açıklama amaçlıdır; gerçek ölçüm sonuçları değildir. Godafe resmi bir ölçüm servisi veya internet sağlayıcısı değildir.",
+  "methodLabel": "Ölçüm yöntemi (İngilizce)",
+  "articles": [
+   {
+    "slug": "internet-hiz-testi-nasil-yapilir",
+    "title": "İnternet hız testi nasıl yapılır? ADSL, fiber ve Wi-Fi sonuçlarını karşılaştırın",
+    "description": "İndirme ve yükleme hızını, gecikmeyi ve Mbps değerlerini doğru okuyun; bağlantı türünüze göre adım adım ölçüm yapın.",
+    "intro": "Evde internet yavaşladığında modemi değiştirmek ya da daha yüksek hızlı bir tarifeye geçmek ilk akla gelen çözümler olabilir. Oysa sorun bilgisayarın bağlı olduğu kablosuz ağda da olabilir. İnternet hız testi yaparken nelere dikkat ettiğinizi bilmek, gereksiz masraf yapmadan önce doğru noktayı araştırmanıza yardımcı olur.",
+    "tool": "internet-speed-test",
+    "sections": [
+     [
+      "ADSL, fiber ve Wi-Fi aynı şeyi anlatmaz",
+      "ADSL veya fiber, internet bağlantısının eve ulaşmasında kullanılan erişim teknolojileridir. Wi-Fi ise evdeki cihazların modeme ya da yönlendiriciye kablosuz bağlanma biçimidir. Fiber bağlantı kullanırken de kablosuz ağda sorun yaşayabilirsiniz. İnternet hızını tarifeyle karşılaştırmak istiyorsanız, mümkünse doğrudan Ethernet kablosu ile bağlanan bir bilgisayarda ölçüm yapın."
+     ],
+     [
+      "Ölçüm için ortamı hazırlayın",
+      "Dosya indirme, bulut yedekleme ve video akışlarını geçici olarak durdurun. Diğer cihazların yoğun trafik oluşturup oluşturmadığını kontrol edin. Hız testini tamamlayana kadar bağlantıyı başka işlemlerle meşgul etmeyin. İlk ölçümde cihazı, saati ve bağlantı türünü not alın. Aynı koşullarda birkaç ölçüm daha yapmanız, tek bir yüksek ya da düşük sonuca göre karar vermenizi önler."
+     ],
+     [
+      "Kaç Mbps aldığınızı doğru yorumlayın",
+      "İndirme hızı, internetten cihazınıza veri aktarımını; yükleme hızı ise cihazınızdan internete yapılan aktarımı ifade eder. Mbps ile MB/s aynı birim değildir. Örneğin 80 Mbps hızın teorik dosya aktarım karşılığı saniyede 10 MB'dir. Gerçek aktarım, protokol yükü, sunucu ve diğer koşullar nedeniyle daha düşük olabilir. Bu sayılar yalnızca hesaplama örneğidir."
+     ],
+     [
+      "Hız beklediğinizden düşükse ne yapmalısınız?",
+      "Sonucu kablolu ve kablosuz ölçümlerle karşılaştırın. Özellikle akşamları tekrar eden bir sorun varsa başka saatlerde de test yaparak not tutun. Tarifenizde belirtilen koşulları inceleyin ve sorunun sürdüğü zamanlara ait sonuçlarla internet sağlayıcınıza başvurun. Türkiye'de BTK'nın hız testi uygulaması da ayrı bir ölçüm kaynağıdır. Godafe'nin tarayıcı içi testi, bağlantının test noktasına kadar olan anlık performansını anlamaya yarar; tek başına sözleşmedeki hizmetin sağlanmadığını kanıtlamaz."
+     ]
+    ],
+    "sources": [
+     [
+      "BTK: Hız Testi uygulaması ve ölçüm önerileri",
+      "https://hiztesti.btk.gov.tr/"
+     ],
+     [
+      "BTK Tüketici: İnternet hizmetleri",
+      "https://tuketici.btk.gov.tr/internet-hizmetleri"
+     ]
+    ]
+   },
+   {
+    "slug": "ping-neden-yuksek-oyun-ve-goruntulu-gorusme",
+    "title": "Ping neden yüksek? Oyun ve görüntülü görüşme için gecikmeyi ölçün",
+    "description": "Yüksek ping ve değişken gecikmenin nedenlerini araştırın; Wi-Fi, Ethernet ve internet trafiğini karşılaştırın.",
+    "intro": "Bir oyunda hareketiniz ekrana geç yansıyor ya da görüntülü görüşmede karşı tarafın sesi ara sıra kesiliyorsa, indirme hızınız yüksek olsa bile bağlantının tepki süresi sorun yaratabilir. Ping testinin amacı her durumda en küçük sayıyı elde etmek değil, gecikmenin hangi koşullarda arttığını anlamaktır.",
+    "tool": "ping-test",
+    "sections": [
+     [
+      "Ping ile indirme hızı farklı ölçümlerdir",
+      "İndirme hızı bir saniyede aktarılabilen veriyi anlatır. Ping ise bir isteğin yanıtının gelmesi için geçen süreyi ifade eder ve genellikle milisaniye ile gösterilir. Jitter, bu sürelerin ne kadar değiştiğini gösteren bir ölçüdür. Örneğin 25, 26 ve 27 ms değerleri, 15, 100 ve 35 ms değerlerinden daha düzenlidir. Örnekler gerçek ölçüm değildir. Godafe'nin tarayıcı testi HTTP yanıt sürelerini kullanır; oynadığınız oyunun sunucusuna yapılan ICMP ping ile aynı sonuç beklenmemelidir."
+     ],
+     [
+      "Önce bilgisayarı ve ev ağını kontrol edin",
+      "Arka plandaki dosya yüklemelerini ve büyük indirmeleri durdurup testi tekrarlayın. Sorun kablosuz bağlantıda ortaya çıkıyorsa, aynı cihazı yönlendiriciye yakın bir noktada deneyin. Varsa Ethernet kablosu ile aynı testi yapın; cihazın gerçekten kablo üzerinden bağlandığına dikkat edin. Böylece kablosuz ağ mı yoksa bağlantının başka bir bölümü mü gecikmeye katkıda bulunuyor, daha iyi anlayabilirsiniz."
+     ],
+     [
+      "Gecikmenin ne zaman arttığını bulun",
+      "Gün içinde bir kez sakin bir zamanda, bir kez de sorunun sık yaşandığı saatte ölçüm yapın. Bir aile üyesinin dosya yüklediği sırada sesiniz kesiliyorsa, bu durumu da not edin. Uygulama içindeki gecikme göstergesi ile tarayıcı testini ayrı ayrı değerlendirin. Farklı sunucular ve ağ yolları nedeniyle birbirine eşit olmaları gerekmez."
+     ],
+     [
+      "Sonuca göre küçük bir değişiklik yapın",
+      "Önce kablosuz bağlantıyı iyileştirmek, sonra yoğun dosya aktarımını farklı bir zamana almak gibi tek bir değişikliği deneyin. Ardından aynı yerde ölçümü tekrarlayın. Kablolu bağlantıda da gecikme sürekli yüksek kalıyorsa, sonuçları tarih ve saatleriyle birlikte sağlayıcınızla paylaşabilirsiniz. BTK'nın hız testi uygulaması da gecikme ölçümü sunar; karşılaştırırken kullanılan yöntemin farklı olabileceğini unutmayın."
+     ]
+    ],
+    "sources": [
+     [
+      "BTK: Hız ve gecikme ölçümü",
+      "https://hiztesti.btk.gov.tr/"
+     ],
+     [
+      "Cloudflare: internet hız ölçümünün açıklaması",
+      "https://speed.cloudflare.com/about"
+     ]
+    ]
+   }
+  ]
  }
 }
