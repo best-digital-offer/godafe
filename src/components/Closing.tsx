@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { isRunning, startTestInView, useTest } from "@/engine/store";
 import { useT } from "@/i18n";
-import { useNavLinks } from "./Header";
+import { useNavLinks, useNavigation } from "./Header";
 import { Logo } from "./Logo";
 
 /** The dial again, cropped by the panel edge. */
@@ -67,17 +67,17 @@ export function Cta() {
 }
 
 export function Footer() {
-  const t = useT();
+  const nav = useNavigation();
   const links = useNavLinks();
   return (
     <footer className="border-t border-line">
       <div className="shell flex flex-col gap-8 py-12 lg:flex-row lg:items-start lg:justify-between">
         <div>
           <Logo className="h-7" />
-          <p className="mt-4 max-w-sm text-mute">{t.footer.note}</p>
+          <p className="mt-4 max-w-sm text-mute">{nav.footerNote}</p>
           <p className="mt-2 text-sm text-mute">© {new Date().getFullYear()} GODAFE.COM</p>
         </div>
-        <nav aria-label={t.footer.nav}>
+        <nav aria-label={nav.label}>
           <ul className="flex flex-wrap gap-x-7">
             {links.map((l) => (
               <li key={l.href}>
@@ -88,9 +88,9 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <nav aria-label="Policies and support">
+        <nav aria-label={nav.label}>
           <ul className="flex flex-wrap gap-x-5">
-            {[["About", "/about/"], ["Contact", "/contact/"], ["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Cookies", "/cookies/"], ["Advertising", "/advertising-disclosure/"]].map(([label, href]) => (
+            {[[nav.about, "/about/"], [nav.contact, "/contact/"], [nav.privacy, "/privacy/"], [nav.terms, "/terms/"], [nav.cookies, "/cookies/"], [nav.advertising, "/advertising-disclosure/"]].map(([label, href]) => (
               <li key={href}><a href={href} className="flex min-h-11 items-center text-mute transition-colors hover:text-text">{label}</a></li>
             ))}
           </ul>
@@ -99,4 +99,5 @@ export function Footer() {
     </footer>
   );
 }
+
 

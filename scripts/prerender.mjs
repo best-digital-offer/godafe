@@ -286,7 +286,7 @@ const homepageIntro = `<main class="shell"><script type="application/ld+json">${
 const rootStart = template.indexOf('<div id="root">');
 const rootEnd = template.indexOf("\n    </div>", rootStart) + "\n    </div>".length;
 if (rootStart < 0 || rootEnd < 0) throw new Error("Could not locate homepage root in built HTML");
-await writeFile(path.join(root, "dist/index.html"), template.slice(0, rootStart) + `<div id="root">${homepageIntro}</div>` + template.slice(rootEnd));
+await writeFile(path.join(root, "dist/index.html"), template.slice(0, rootStart) + `<div id="root">${homepageIntro}<nav class="shell" aria-label="Choose your language"><h2>Choose your language</h2><ul>${langLinks("internet-speed-test")}</ul></nav></div>` + template.slice(rootEnd));
 for (const [slug, page] of Object.entries(legalPages)) {
   const canonical = `${origin}/${slug}/`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(page.title)} | Godafe</title>`);
@@ -316,5 +316,6 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
 await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n${staging ? "" : `\nSitemap: ${origin}/sitemap.xml\n`}`);
 console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} editorial guides, ${fileTools.length} file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+
 
 

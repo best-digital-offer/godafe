@@ -1,65 +1,82 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "motion/react";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
-import { LOCALES, setLocale, useLocale, useT, type Locale } from "@/i18n";
+import { setLocale, useLocale } from "@/i18n";
+import { getNavigation, pathLanguage } from "@/i18n/navigation";
 import { seoLocales } from "@/i18n/seo";
 import { toolPath } from "@/seo";
 import { Logo } from "./Logo";
 
+export function useNavigation() {
+  const selected = useLocale();
+  return getNavigation(pathLanguage() ?? (window.location.pathname === "/" ? selected : "en"));
+}
 export function useNavLinks() {
-  const { nav } = useT();
+  const nav = useNavigation();
+  const localized = pathLanguage();
+  if (localized && localized !== "en") return [
+    { href: toolPath("internet-speed-test", localized), label: nav.test },
+    { href: toolPath("wifi-speed-test", localized), label: nav.wifi },
+    { href: toolPath("ping-test", localized), label: nav.ping },
+    { href: "/tools/", label: nav.tools },
+    { href: "/guides/", label: nav.guide },
+  ];
   return [
     { href: "/", label: nav.home },
     { href: "/products/test", label: nav.test },
     { href: "/tools/", label: nav.tools },
-    { href: "/file-tools/", label: "File Tools" },
+    { href: "/file-tools/", label: nav.fileTools },
     { href: "/wifi-speed-test/", label: nav.wifi },
     { href: "/guides/", label: nav.guide },
   ];
 }
 
 function LanguageSelect() {
-  const t = useT();
-  const locale = useLocale();
+  const nav = useNavigation();
+  const savedLocale = useLocale();
   const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|products\/test)\/?$/);
   const toolSlug = localizedPath?.[2] === "products/test" ? "internet-speed-test" : localizedPath?.[2];
-  const localizedLocale = localizedPath?.[1] ?? (toolSlug ? "en" : undefined);
+  const selected = pathLanguage() ?? (window.location.pathname === "/" ? savedLocale : "en");
   const changeLocale = (value: string) => {
-    if (toolSlug && value in seoLocales) {
-      window.location.assign(toolPath(toolSlug, value));
+    if (!(value in seoLocales)) return;
+    if (value === "en" && !toolSlug && window.location.pathname === "/") {
+      setLocale("en");
       return;
     }
-    setLocale(value as Locale);
+    window.location.assign(toolPath(toolSlug ?? "internet-speed-test", value));
   };
   return (
-    <label className="relative flex items-center text-sm text-mute transition-colors hover:text-text">
-      <span className="sr-only">{t.nav.language}</span>
+    <label className="relative flex shrink-0 items-center rounded-lg border border-line text-sm text-mute transition-colors hover:text-text">
+      <span className="sr-only">{nav.language}</span>
       <Globe className="pointer-events-none absolute left-3 size-4 max-[359px]:hidden" aria-hidden="true" />
-      <select
-        value={localizedLocale ?? locale}
+      <select aria-label={nav.choose} title={nav.choose}
+        value={selected}
         onChange={(e) => changeLocale(e.target.value)}
-        className="h-11 appearance-none rounded-lg bg-transparent pr-7 pl-1 min-[360px]:pr-8 min-[360px]:pl-9 text-inherit [&>option]:bg-panel [&>option]:text-text"
+        className="h-11 max-w-[9rem] cursor-pointer appearance-none rounded-lg bg-transparent pr-7 pl-1 min-[360px]:pr-8 min-[360px]:pl-9 text-inherit [&>option]:bg-panel [&>option]:text-text"
       >
-        {localizedLocale
-          ? Object.entries(seoLocales).map(([code, l]) => (
-          <option key={code} value={code} lang={code}>
-            {l.name}
-          </option>
-          ))
-          : Object.entries(LOCALES).map(([code, l]) => (
-          <option key={code} value={code} lang={code}>
-            {l.name}
-          </option>
-          ))}
+        {Object.entries(seoLocales).map(([code, l]) => (
+          <option key={code} value={code} lang={code}>{l.name}</option>
+        ))}
       </select>
       <ChevronDown className="pointer-events-none absolute right-2.5 size-4" aria-hidden="true" />
     </label>
   );
 }
 
+export function LanguageDirectory() {
+  const nav = useNavigation();
+  return <section className="shell my-8" aria-labelledby="choose-language">
+    <div className="glass rounded-card px-5 py-5">
+      <h2 id="choose-language" className="wide mb-3 flex items-center gap-2 text-lg"><Globe className="size-5 text-cyan" aria-hidden="true"/>{nav.choose}</h2>
+      <div className="flex flex-wrap gap-2">{Object.entries(seoLocales).map(([code, language])=><a key={code} lang={code} hrefLang={code} href={toolPath("internet-speed-test",code)} className="rounded-lg border border-line px-3 py-2 text-sm text-mute hover:border-cyan hover:text-text focus-visible:outline-2 focus-visible:outline-cyan">{language.name}</a>)}</div>
+    </div>
+  </section>;
+}
+
 export function Header() {
-  const t = useT();
+  const nav = useNavigation();
   const links = useNavLinks();
+  const localized = pathLanguage();
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -92,13 +109,13 @@ export function Header() {
         href="#main"
         className="key absolute top-2 left-4 z-10 -translate-y-32 rounded-lg px-4 py-2 focus:translate-y-0"
       >
-        {t.nav.skip}
+        {nav.skip}
       </a>
       <div className="shell flex h-16 items-center justify-between gap-1 sm:gap-6">
-        <a href="#top" aria-label="Godafe" className="rounded-md">
+        <a href={localized && localized !== "en" ? toolPath("internet-speed-test", localized) : "/"} aria-label="Godafe" className="rounded-md">
           <Logo className="h-7 min-[360px]:h-8" />
         </a>
-        <nav aria-label={t.nav.label} className="hidden lg:block">
+        <nav aria-label={nav.label} className={localized && localized !== "en" ? "hidden xl:block" : "hidden lg:block"}>
           <ul className="flex items-center gap-1">
             {links.map((l) => (
               <li key={l.href}>
@@ -120,8 +137,8 @@ export function Header() {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="-mr-2.5 grid size-11 place-items-center rounded-lg lg:hidden"
+            aria-label={open ? nav.closeMenu : nav.openMenu}
+            className={`-mr-2.5 grid size-11 place-items-center rounded-lg ${localized && localized !== "en" ? "xl:hidden" : "lg:hidden"}`}
           >
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
@@ -131,12 +148,12 @@ export function Header() {
         {open && (
           <m.nav
             id="mobile-nav"
-            aria-label={t.nav.label}
+            aria-label={nav.label}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-line bg-ink lg:hidden"
+            className={`absolute inset-x-0 top-full overflow-hidden border-b border-line bg-ink ${localized && localized !== "en" ? "xl:hidden" : "lg:hidden"}`}
           >
             <ul className="shell py-3">
               {links.map((l) => (
@@ -153,5 +170,6 @@ export function Header() {
     </header>
   );
 }
+
 
 

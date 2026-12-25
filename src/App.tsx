@@ -3,7 +3,7 @@ import { Understand, Why } from "@/components/About";
 import { Cta, Footer } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
 import { Guide } from "@/components/Guide";
-import { Header } from "@/components/Header";
+import { Header, LanguageDirectory } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Results } from "@/components/Results";
 import { Tools } from "@/components/Tools";
@@ -43,6 +43,7 @@ export default function App() {
           <Header />
           <main id="main">
             <Hero />
+            <LanguageDirectory />
             <Results />
             <Understand />
             <Why />
@@ -59,6 +60,7 @@ export default function App() {
     </LazyMotion>
   );
 }
+
 
 
 
