@@ -40,16 +40,18 @@ function readLiteral(node) {
   if (ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "Set") return new Set(readLiteral(node.arguments[0]));
   throw new Error(`Unsupported tool catalogue syntax: ${node.getText(toolSource).slice(0, 80)}`);
 }
-const coreTools = readLiteral(findInitializer("tools"));
-const toolExplanations = readLiteral(findInitializer("explanations"));
+const networkSourceText = await readFile(path.join(root, "src/networkCatalogue.ts"), "utf8");
+const networkSource = ts.createSourceFile("networkCatalogue.ts", networkSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+const coreTools = readLiteral(findInitializer("tools", networkSource));
+const toolExplanations = readLiteral(findInitializer("explanations", networkSource));
 const guideTitles = readLiteral(findInitializer("guides"));
 const guideSlugs = readLiteral(findInitializer("guideSlugs"));
 const guideBodies = guideSlugs.map(slug => editorial[slug].summary);
 const asliSourceText = await readFile(path.join(root, "src/asliTools.ts"), "utf8");
 const asliSource = ts.createSourceFile("asliTools.ts", asliSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const fileTools = readLiteral(findInitializer("allAsliTools", asliSource));
-const fileToolSourceText = await readFile(path.join(root, "src/AsliToolPage.tsx"), "utf8");
-const fileToolSource = ts.createSourceFile("AsliToolPage.tsx", fileToolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const fileToolSourceText = await readFile(path.join(root, "src/fileToolAvailability.ts"), "utf8");
+const fileToolSource = ts.createSourceFile("fileToolAvailability.ts", fileToolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const csvFormats = readLiteral(findInitializer("csvFormats", fileToolSource));
 const pdfTools = readLiteral(findInitializer("pdfTools", fileToolSource));
 const rasterFormats = readLiteral(findInitializer("rasterFormats", fileToolSource));

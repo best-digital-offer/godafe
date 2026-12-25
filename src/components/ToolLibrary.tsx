@@ -1,6 +1,6 @@
-import { categories, explanations } from "@/ToolPage";
+import { categories, explanations } from "@/networkCatalogue";
 import { asliTools } from "@/asliTools";
-import { isAsliToolAvailable } from "@/AsliToolPage";
+import { isAsliToolAvailable } from "@/fileToolAvailability";
 
 /** Useful, tool-specific text and routes that help visitors choose the right check. */
 export function ToolLibrary() {
