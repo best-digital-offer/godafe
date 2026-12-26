@@ -8,7 +8,8 @@ for(const path of (await crawl(root)).filter(p=>p.endsWith("/index.html"))){
  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??"";
  const tag='https://www.googletagmanager.com/gtm.js?id=GTM-PK88KXG5';
  assert.equal(html.split(tag).length-1,1,path+" must contain one Google Tag Manager loader");
- assert(head.includes(tag)&&head.includes("window.dataLayer = window.dataLayer || []")&&head.includes("gtag('js', new Date())"),path+" missing Google Tag Manager initialization in head");
+ assert(head.trimStart().startsWith(`<script async src="${tag}"></script>`),path+" Google Tag Manager must immediately follow the opening head tag");
+ assert(head.includes("window.dataLayer = window.dataLayer || []")&&head.includes("function gtag(){dataLayer.push(arguments);}")&&head.includes("gtag('js', new Date())"),path+" missing Google Tag Manager initialization in head");
  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
  assert(canonical?.startsWith(origin+"/"),path+" wrong canonical");
  assert(!/noindex/i.test(html.match(/<meta name="robots"[^>]*>/)?.[0]??""),path+" noindex");
