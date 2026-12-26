@@ -49,3 +49,40 @@ Preserve existing /file-tools/pdf-merger/ and /file-tools/pdf-splitter/ in all 1
 Seven existing routes now have format-specific local converters and localized titles, descriptions, instructions, result labels and limitations in all 16 languages. They support multi-file selection except the single JPG-to-WebP page; JPG-to-WebP bulk remains the distinct batch-intent destination. JFIF-to-JPG defaults to retaining validated original JPEG bytes, with optional re-encoding. Each converted image has real dimensions and size, individual download, and ZIP for multiple successful results. JPG output uses a white background; PNG keeps alpha when present. Re-encoded images can lose metadata, and only one still image is exported per input. Related links connect formats in the same locale. No new SEO slugs, traffic promises, keyword stuffing, or fabricated regional search volumes.
 
 Validation uses generated JPEG, PNG and WebP fixtures with actual codecs, confirms byte-preserving JFIF, ZIP filename collisions, invalid signatures, limits and 112 localized pages. HEIC requires a browser test because the browser decoder is not exercised in Node.
+
+## Calculator research and implementation
+
+Semrush Keyword Overview bulk research, verified US, India and Saudi Arabia databases (country label and URL confirmed), 26 Dec 2026. Selected monthly search estimates; keyword difficulty where available.
+
+| Market | Keyword | Volume | KD |
+|---|---|---:|---:|
+| US | age calculator | 1220000 | 78 |
+| US | age calculator by date of birth | 40500 | 73 |
+| US | zakat calculator | 8100 | 32 |
+| US | salary tax calculator | 2900 | 68 |
+| US | tasbih counter | 1900 | 13 |
+| US | persian date converter | 210 | 12 |
+| US | hijri date converter | 170 | 34 |
+| US | gregorian to hijri | 140 | 2 |
+| India | age calculator | 3350000 | 73 |
+| India | date of birth calculator | 90500 | 50 |
+| India | tasbeeh counter | 22200 | 30 |
+| India | zakat calculator | 12100 | 38 |
+| India | salary tax calculator | 5400 | 66 |
+| India | उम्र कैलकुलेटर | 1600 | 31 |
+| India | age calculator in hindi | 1000 | 34 |
+| Saudi Arabia | حساب العمر | 550000 | 42 |
+| Saudi Arabia | تحويل التاريخ | 450000 | 23 |
+| Saudi Arabia | حاسبة العمر | 135000 | 41 |
+| Saudi Arabia | تحويل من هجري الى ميلادي | 90500 | 30 |
+| Saudi Arabia | حساب العمر بالهجري | 90500 | 36 |
+| Saudi Arabia | حساب العمر بالميلادي | 40500 | 14 |
+| Saudi Arabia | تحويل التاريخ الهجري | 18100 | 30 |
+| Saudi Arabia | تحويل من ميلادي الى هجري | 9900 | 22 |
+| Saudi Arabia | حاسبة الزكاة | 8100 | 16 |
+| Saudi Arabia | حساب الزكاة | 6600 | 15 |
+| Saudi Arabia | المسبحة الالكترونية | 2400 | 28 |
+
+Separate future opportunities: percentage calculator (US 3,350,000 / KD64; India 823,000 / KD57), days between dates (US 74,000 / KD67). Do not target percentage or date-difference calculator intent on unrelated tools. Do not target current country-specific tax law or take-home pay without a maintained jurisdiction-specific engine and official source verification.
+
+Implementation: five existing slugs, all 16 locales, 80 localized pages. Age/date tools support Gregorian, Umm al-Qura and tabular Hijri, and Persian calendars; reverse lookup uses the browser's Intl calendar engine and UTC day arithmetic for 1900–2100 Gregorian dates. End-of-month anniversaries clamp to the last valid day of the month. Calculated Hijri dates can differ from local crescent sightings. Tasbih target/count persist only in local storage when available. Zakat is an estimate from user-supplied values, nisab and rate, not a ruling. Salary tax uses custom marginal brackets, deductions and transparent breakdown; no invented jurisdiction-specific presets or take-home claims. Existing permalinks and staging noindex policy preserved.
