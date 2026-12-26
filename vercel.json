@@ -10,7 +10,7 @@
       "has": [
         {
           "type": "host",
-          "value": "godafe\\.vercel\\.app"
+          "value": "godafe.vercel.app"
         }
       ],
       "destination": "https://www.godafe.com/:path*",
