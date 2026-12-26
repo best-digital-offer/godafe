@@ -1,0 +1,12 @@
+export type Calendar="gregory"|"islamic-umalqura"|"islamic-civil"|"persian";
+export type DateParts={year:number;month:number;day:number};
+export const CALENDARS:Calendar[];
+export const MIN_DAY:number;
+export const MAX_DAY:number;
+export function calendarParts(day:number,calendar:Calendar):DateParts;
+export function calendarDay(parts:DateParts,calendar:Calendar):number;
+export function todayDay():number;
+export function formattedDate(day:number,calendar:Calendar,locale:string):string;
+export function calculateAge(birthDay:number,asOfDay:number,calendar:Calendar):{years:number;months:number;days:number;totalDays:number;nextBirthday:number|null};
+export function estimateZakat(input:{cash:number;metals:number;other:number;debts:number;nisab:number;rate:number}):{assets:number;net:number;eligible:boolean;due:number};
+export function estimateSalaryTax(input:{gross:number;deductions:number;brackets:number[][]}):{taxable:number;tax:number;afterTax:number;effective:number;breakdown:{from:number;to:number|null;rate:number;portion:number;tax:number}[]};

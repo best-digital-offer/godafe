@@ -1,3 +1,4 @@
+import {isCalculatorTool,calculatorDetails,calculatorSlugs} from "./calculatorCopy.mjs";
 import {isPhotoTool,photoDetails} from "./photoCopy.mjs";
 import {pdfPageCopy,isPdfPageTool} from "./pdfPageCopy.mjs";
 import {pdfCompressionCopy} from "./pdfCompressionCopy.mjs";
@@ -21,6 +22,7 @@ function formatName(key,locale){
 export function fileNote(slug,locale="en"){
  const c=constraints[fileLocale(locale)], t=fileText(locale);
  if(slug==="pdf-compressor")return c.compress;
+ if(isCalculatorTool(slug))return calculatorDetails(slug,locale).note;
  if(isPhotoTool(slug))return photoDetails(slug,locale).note;
  if(isPdfPageTool(slug)){const p=pdfPageCopy(locale);return p.note+" "+p.limits;}
  if(["jpg-to-word","png-to-word","jpg-to-excel"].includes(slug))return c.ocr;
@@ -53,6 +55,7 @@ export function localFileTool(item,locale="en"){
  if(slug==="pdf-compressor"){const c=pdfCompressionCopy(locale);return {slug,name:c.name,description:c.description,note:fileNote(slug,locale),title:c.title+" | Godafe"};}
  if(isPdfPageTool(slug)){const p=pdfPageCopy(locale),merge=slug==="pdf-merger";return {slug,name:merge?p.mergeName:p.splitName,description:merge?p.mergeDesc:p.splitDesc,note:fileNote(slug,locale),title:(merge?p.mergeTitle:p.splitTitle)+" | Godafe"};}
  if(isPhotoTool(slug)){const p=photoDetails(slug,locale);return {slug,name:p.name,description:p.description,note:p.note,title:p.title+" | Godafe"};}
+ if(isCalculatorTool(slug)){const p=calculatorDetails(slug,locale);return {slug,name:p.name,title:p.title+" | Godafe",description:p.description,note:p.note};}
  let localizedName=special[locale][slug],description;
  const parts=slug.split("-to-"),convert=parts.length===2;
  if(!localizedName&&convert)localizedName=fill(t.convert,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});
@@ -63,6 +66,7 @@ export function localFileTool(item,locale="en"){
  return {slug,name:localizedName,description,note:fileNote(slug,locale),title:`${localizedName} – ${t.online} | Godafe`};
 }
 export function relatedFileTools(items,slug){
+ if(isCalculatorTool(slug))return calculatorSlugs.filter(k=>k!==slug).flatMap(k=>items.filter(item=>item[0]===k));
  const group=fileCategory(slug),source=slug.split("-to-")[0].split("-")[0];
  const photoRelated={
   "heic-to-jpg":["heic-to-png","heic-to-webp","heic-to-pdf","jpg-to-webp","jfif-to-jpg","webp-to-jpg"],

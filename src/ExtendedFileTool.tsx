@@ -16,25 +16,9 @@ function sourceAccept(slug:string){
  if(slug.startsWith("html-"))return ".html,.htm";
  const e=slug.split("-")[0];return ["jpg","png","gif","heic","webp","avif","jfif","bmp"].includes(e)?e==="heic"?".heic,.heif":e==="jpg"?".jpg,.jpeg":"."+e:"."+e;
 }
-function Calculator({slug,locale}:{slug:string,locale:string}){
- const t=fileText(locale); const n=new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2});
- const zakat=slug==="zakat-calculator";const [amount,setAmount]=useState(""),[liabilities,setLiabilities]=useState(""),[threshold,setThreshold]=useState(""),[rate,setRate]=useState("2.5"),[brackets,setBrackets]=useState(""),[result,setResult]=useState("");
- function calculate(){try{
-  if(!amount.trim()||!Number.isFinite(+amount)||+amount<0)throw new Error("Enter a non-negative amount.");
-  if(zakat){if(!liabilities.trim()||!threshold.trim()||!rate.trim()||[liabilities,threshold,rate].some(v=>!Number.isFinite(+v)||+v<0)||+rate>100)throw new Error("Enter valid non-negative assumptions and a rate from 0 to 100.");
-   const net=Math.max(0,+amount-+liabilities),due=net>=+threshold?net*+rate/100:0;setResult(t.netAssets+": "+n.format(net)+" · "+t.estimatedZakat+": "+n.format(due));
-  }else{const b=brackets.trim().split(/\r?\n/).map(l=>l.split(/[:,]/).map(x=>Number(x.trim())));if(!brackets.trim()||!b.length||b[0][0]!==0||b.some((r,i)=>r.length!==2||r.some(x=>!Number.isFinite(x))||r[0]<0||r[1]<0||r[1]>100||i>0&&r[0]<=b[i-1][0]))throw new Error("Enter ascending thresholds starting at 0, each followed by a rate (0–100).");
-   let tax=0;for(let i=0;i<b.length;i++)tax+=Math.max(0,Math.min(+amount,b[i+1]?.[0]??+amount)-b[i][0])*b[i][1]/100;
-   setResult(t.estimatedTax+": "+n.format(tax)+" · "+t.afterTax+": "+n.format(+amount-tax)+" · "+t.effectiveRate+": "+n.format(+amount?100*tax/+amount:0)+"%.");
-  }
- }catch(e){setResult(locale==="en"?(e instanceof Error?e.message:String(e)):t.failed+" ("+(e instanceof Error?e.message:String(e))+")");}}
- const number=(label:string,v:string,set:(s:string)=>void)=><label className="block text-sm text-mute">{label}<input value={v} onChange={e=>set(e.target.value)} type="number" min="0" step="any" className={field}/></label>;
- return <section className="glass mt-8 max-w-2xl rounded-card p-6 space-y-4">{number(zakat?t.assets:t.salary,amount,setAmount)}{zakat?<>{number(t.debts,liabilities,setLiabilities)}{number(t.nisab,threshold,setThreshold)}{number(t.rate,rate,setRate)}</>:<label className="block text-sm text-mute">{t.brackets}<textarea value={brackets} onChange={e=>setBrackets(e.target.value)} className={field} rows={5} placeholder={"0:0\n10000:10\n50000:20"}/><span className="text-xs">{t.taxExample}</span></label>}<button className="key rounded-lg px-5 py-3" onClick={calculate}>{t.calc}</button><p aria-live="polite" className="text-cyan">{result}</p><p className="text-sm text-mute">{fileNote(slug,locale)}</p></section>;
-}
 export function ExtendedFileTool({slug,locale="en"}:{slug:string,locale?:string}){
  const t=fileText(locale);
  const [files,setFiles]=useState<File[]>([]),[opts,setOpts]=useState<Options>({}),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[result,setResult]=useState<{url:string;name:string;size:number}|null>(null);
- if(slug==="salary-tax-calculator"||slug==="zakat-calculator")return <Calculator slug={slug} locale={locale}/>;
  function clearResult(){if(result)URL.revokeObjectURL(result.url);setResult(null);}
  const num=(k:keyof Options,label:string,placeholder:string)=><label className="block text-sm text-mute">{label}<input type="number" min="0" value={(opts[k] as number|undefined)??""} onChange={e=>setOpts(o=>({...o,[k]:e.target.value===""?undefined:Number(e.target.value)}))} className={field} placeholder={placeholder}/></label>;
  const str=(k:keyof Options,label:string,placeholder:string)=><label className="block text-sm text-mute">{label}<input value={(opts[k] as string|undefined)??""} onChange={e=>setOpts(o=>({...o,[k]:e.target.value}))} className={field} placeholder={placeholder}/></label>;
