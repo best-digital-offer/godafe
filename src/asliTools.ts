@@ -25,6 +25,8 @@ const allAsliTools = [
  ["organize-pdf-pages","Organize PDF Pages","Reorder pages in a PDF document."],
  ["pdf-watermark","PDF Watermark","Add a text watermark to a PDF."],
  ["qr-code-generator","QR Code Generator","Create a QR code from text or a URL."],
+ ["percentage-calculator","Percentage Calculator","Calculate percentages, percentage change, discounts and increases."],
+ ["date-calculator","Date Calculator","Calculate days between dates or add and subtract calendar time."],
  ["age-calculator","Age Calculator","Calculate elapsed years, months and days from a birth date."],
  ["salary-tax-calculator","Salary Tax Calculator","Estimate salary tax; rates vary by jurisdiction and tax year."],
  ["zakat-calculator","Zakat Calculator","Estimate zakat from eligible wealth using your selected nisab assumptions."],

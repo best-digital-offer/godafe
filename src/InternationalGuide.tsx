@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import corpus from "@/content/international-guides.json";
 import { seoLocales } from "@/i18n/seo";
-import { toolPath, siteOrigin, isStaging } from "@/seo";
+import { toolPath, siteOrigin } from "@/seo";
 
 type Article = {slug:string;title:string;description:string;intro:string;tool:string;sections:string[][];sources:string[][]};
 type GuideGroup = {title:string;description:string;sourcesLabel:string;byline:string;published:string;relatedLabel:string;allLabel:string;moreLabel:string;method:string;methodLabel:string;articles:Article[]};
@@ -31,7 +31,6 @@ export function InternationalGuide({locale,slug=""}:{locale:keyof typeof seoLoca
   set("name","description",description);
   set("property","og:title",title);set("property","og:description",description);set("property","og:url",canonical);set("property","og:type",article?"article":"website");
   set("name","twitter:title",title);set("name","twitter:description",description);
-  if(isStaging)set("name","robots","noindex,follow");
   let link=document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if(!link){link=document.createElement("link");link.rel="canonical";document.head.append(link)}
   link.href=canonical;
