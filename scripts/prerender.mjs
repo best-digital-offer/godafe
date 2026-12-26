@@ -1,3 +1,4 @@
+import {pdfCompressionCopy} from "../src/pdfCompressionCopy.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
@@ -277,7 +278,9 @@ for(const locale of fileLanguages){
   const technical=locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
   const faq=[[t.privacyQ,t.privacyA],[t.reviewQ,t.reviewA]];
   const related=relatedFileTools(availableFileTools,slug);
-  const body=`<main id="main" class="shell py-12"><nav><a href="${home}">${escapeHtml(t.home)}</a> / <a href="${hub}">${escapeHtml(t.hub)}</a></nav><h1>${escapeHtml(d.name)}</h1><p>${escapeHtml(d.description)}</p><p><strong>${escapeHtml(t.available)}</strong></p><section><h2>${escapeHtml(fill(t.how,{name:d.name}))}</h2><ol>${[t.step1,t.step2,t.step3].map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol><h2>${escapeHtml(t.limits)}</h2><p>${escapeHtml(d.note)}</p>${technical}</section><section><h2>${escapeHtml(t.faq)}</h2>${faq.map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section><p><a href="${hub}">${escapeHtml(t.browse)}</a></p><section><h2>${escapeHtml(t.related)}</h2>${fileList(locale,related)}</section>${fileLanguageNav(slug,locale)}</main>`;
+  const pc=slug==="pdf-compressor"?pdfCompressionCopy(locale):null;
+  const compressionGuide=pc?`<section><h2>${escapeHtml(pc.howTitle)}</h2><p>${escapeHtml(pc.how)}</p><details><summary>${escapeHtml(pc.question)}</summary><p>${escapeHtml(pc.answer)}</p></details></section>`:"";
+  const body=`<main id="main" class="shell py-12"><nav><a href="${home}">${escapeHtml(t.home)}</a> / <a href="${hub}">${escapeHtml(t.hub)}</a></nav><h1>${escapeHtml(d.name)}</h1><p>${escapeHtml(d.description)}</p><p><strong>${escapeHtml(t.available)}</strong></p><section><h2>${escapeHtml(fill(t.how,{name:d.name}))}</h2><ol>${[t.step1,t.step2,t.step3].map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol><h2>${escapeHtml(t.limits)}</h2><p>${escapeHtml(d.note)}</p>${technical}</section>${compressionGuide}<section><h2>${escapeHtml(t.faq)}</h2>${faq.map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section><p><a href="${hub}">${escapeHtml(t.browse)}</a></p><section><h2>${escapeHtml(t.related)}</h2>${fileList(locale,related)}</section>${fileLanguageNav(slug,locale)}</main>`;
   const schema={"@context":"https://schema.org","@type":"WebApplication",name:d.name,description:d.description,url:origin+filePath(slug,locale),inLanguage:locale,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",browserRequirements:"Requires JavaScript",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}};
   await writeFilePage(locale,slug,fileHtml(locale,slug,d.title,d.description,body,schema));
  }
