@@ -9,6 +9,14 @@ function NotFound() { return <><Header/><main id="main" className="shell py-20">
 export default async function loadApp() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
   if (slug === "products/test") { const { ToolPage } = await import("@/ToolPage"); return <ToolPage slug="internet-speed-test" canonicalPath="/products/test" />; }
+  const calcMatch=slug.match(/^(?:([a-z]{2})\/)?(download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator)$/);
+  if(calcMatch){
+    const [,locale="en",calcSlug]=calcMatch;
+    if(!(locale in seoLocales))return <NotFound/>;
+    if(calcMatch[1]==="en"){window.location.replace(`/${calcSlug}/`);return null;}
+    const {NetworkCalculator}=await import("@/NetworkCalculator");
+    return <NetworkCalculator slug={calcSlug} locale={locale as keyof typeof seoLocales}/>;
+  }
   const fileMatch=slug.match(/^(?:([a-z]{2})\/)?file-tools(?:\/([a-z0-9-]+))?$/);
   if(fileMatch){
     const [,locale="en",fileToolSlug=""]=fileMatch;
