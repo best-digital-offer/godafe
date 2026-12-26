@@ -1,0 +1,10 @@
+export const PDF_IMAGE_LIMITS:{file:number;total:number;images:number;pdfPages:number;selected:number;pagePixels:number;totalPixels:number;output:number};
+export const RESOLUTIONS:number[];
+export type ImagePdfOptions={size:"fit"|"a4"|"letter";orientation:"auto"|"portrait"|"landscape";margin:0|10|20};
+export function checkImagePdfFiles(files:File[],max?:number):void;
+export function selectPdfPages(range:string,total:number):number[];
+export function pageGeometry(w:number,h:number,options:ImagePdfOptions):{W:number;H:number;x:number;y:number;width:number;height:number};
+export function createImagePdf(files:File[],options:ImagePdfOptions,prepare:(file:File,index:number)=>Promise<{bytes:Uint8Array;kind:"jpg"|"png";width:number;height:number}>,onProgress?:(i:number,total:number)=>void):Promise<{bytes:Uint8Array;pages:number}>;
+export function rasterSize(width:number,height:number,dpi:number):{width:number;height:number};
+export function rasterFilename(name:string,page:number,kind:"jpg"|"png"):string;
+export function zipRasterFiles(items:{blob:Blob;name:string}[]):Promise<Blob>;

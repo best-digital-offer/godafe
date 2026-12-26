@@ -33,7 +33,7 @@ assert.throws(()=>offset("1900-01-01",{days:1},-1));assert.throws(()=>offset("21
 assert.deepEqual(mathDateLocales,fileLanguages);
 for(const l of fileLanguages){
  const t=mathDateCopy(l);assert(Object.values(t).every(v=>typeof v==="string"&&v.length));
- assert(fileText(l).hubDesc.includes("157"));
+ assert(fileText(l).hubDesc.includes("158"));
  if(l!=="en"){assert.notEqual(t.percentName,mathDateCopy("en").percentName);assert.notEqual(t.dateName,mathDateCopy("en").dateName);}
  for(const slug of mathDateSlugs){
   const details=mathDateDetails(slug,l),html=await readFile("dist"+filePath(slug,l)+"index.html","utf8");

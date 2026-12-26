@@ -1,3 +1,4 @@
+import {isPdfImageTool,pdfImageDetails} from "../src/pdfImageCopy.mjs";
 import {isMathDateTool} from "../src/mathDateCopy.mjs";
 import {isCalculatorTool,calculatorCopy} from "../src/calculatorCopy.mjs";
 import {isPhotoTool,photoDetails} from "../src/photoCopy.mjs";
@@ -279,7 +280,7 @@ for(const locale of fileLanguages){
   const [slug,name,description]=item,d=localFileTool(item,locale);
   const how=fileGuide(slug,name,description);
   const ppc=pdfPageCopy(locale);
-  const technical=(isCalculatorTool(slug)||isMathDateTool(slug))?`<p>${escapeHtml(calculatorCopy(locale).privacy)}</p>`:isPhotoTool(slug)?`<p>${escapeHtml(photoDetails(slug,locale).guide)}</p>`:isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
+  const technical=(isCalculatorTool(slug)||isMathDateTool(slug))?`<p>${escapeHtml(calculatorCopy(locale).privacy)}</p>`:isPdfImageTool(slug)?`<p>${escapeHtml(pdfImageDetails(slug,locale).guide)}</p>`:isPhotoTool(slug)?`<p>${escapeHtml(photoDetails(slug,locale).guide)}</p>`:isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
   const faq=[[t.privacyQ,t.privacyA],[t.reviewQ,t.reviewA]];
   const related=relatedFileTools(availableFileTools,slug);
   const pc=slug==="pdf-compressor"?pdfCompressionCopy(locale):null;

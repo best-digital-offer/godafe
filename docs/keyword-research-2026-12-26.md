@@ -94,3 +94,11 @@ Implementation: five existing slugs, all 16 locales, 80 localized pages. Age/dat
 
 ### Production domain launch
 Dynadot delivered godafe.com and its Vercel-managed nameservers were verified. The Vercel project has a permanent apex-to-www redirect and the www hostname serves the site; use https://www.godafe.com as the canonical origin. All public pages are indexable and advertise the production sitemap, with the temporary Vercel hostname redirected path-for-path. No blanket 404-to-home redirect: keep existing valid historical URLs and map missing URLs only to relevant replacements.
+
+### Image to PDF and PDF to image
+The shared Semrush session had expired during this pass, and no existing Godafe project was available from OpenSEO's project list. No new search volume or difficulty is claimed. The next implementation targets distinct conversion intents rather than creating duplicate pages:
+- Upgrade existing JPG to PDF, PNG to PDF, and PDF to JPG permalinks; add a standalone PDF to PNG tool.
+- Support ordered multi-image PDFs with A4, Letter or fit-to-image paper, orientation, margins, JPEG quality, and lossless PNG input. PDF raster output supports selected pages, 72/150/200/300 DPI, individual downloads and ZIP.
+- Browser-local handling with explicit file, page and pixel limits; PDF rasterization does not preserve selectable text. PNG-to-PDF retains the raster image, not editable vectors.
+- Localized interface, titles, descriptions, help, examples/limits and cross-links across all 16 existing languages (64 pages for these four intents). Total: 158 file tools, 2,544 localized tool and directory pages, 2,686 production sitemap URLs.
+- Verified real PDF generation and PDF.js raster output against image fixtures, selection, resolution, ordering, ZIP, localized static pages and production SEO checks. Revisit regional keyword opportunities when a research session is available.
