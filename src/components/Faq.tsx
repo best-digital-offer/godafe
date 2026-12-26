@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { m } from "motion/react";
 import { Plus } from "lucide-react";
 import { useLocale, useT } from "@/i18n";
 import { SectionHeading } from "./SectionHeading";
@@ -47,17 +46,14 @@ export function Faq() {
                     />
                   </button>
                 </h3>
-                <m.div
+                <div
                   id={`faq-a${i}`}
                   role="region"
                   aria-labelledby={`faq-q${i}`}
-                  initial={false}
-                  animate={isOpen ? { height: "auto", visibility: "visible" } : { height: 0, transitionEnd: { visibility: "hidden" } }}
-                  transition={{ duration: 0.26, ease: [0.2, 0.8, 0.2, 1], visibility: { duration: 0 } }}
-                  className="overflow-hidden"
+                  hidden={!isOpen} className="overflow-hidden"
                 >
                   <p className="max-w-[68ch] pb-6 text-[1.05rem] text-mute">{a}</p>
-                </m.div>
+                </div>
               </div>
             );
           })}
