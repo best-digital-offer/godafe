@@ -9,12 +9,17 @@ function NotFound() { return <><Header/><main id="main" className="shell py-20">
 export default async function loadApp() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
   if (slug === "products/test") { const { ToolPage } = await import("@/ToolPage"); return <ToolPage slug="internet-speed-test" canonicalPath="/products/test" />; }
-  if (slug === "file-tools") { const { AsliToolPage } = await import("@/AsliToolPage"); return <AsliToolPage slug="" />; }
-  if (slug.startsWith("file-tools/")) {
-    const fileToolSlug = slug.replace(/^file-tools\/?/, "");
-    const { asliTools } = await import("@/asliTools");
-    if (asliTools.some(([toolSlug]) => toolSlug === fileToolSlug)) { const { AsliToolPage } = await import("@/AsliToolPage"); return <AsliToolPage slug={fileToolSlug} />; }
-    return <NotFound />;
+  const fileMatch=slug.match(/^(?:([a-z]{2})\/)?file-tools(?:\/([a-z0-9-]+))?$/);
+  if(fileMatch){
+    const [,locale="en",fileToolSlug=""]=fileMatch;
+    if(!(locale in seoLocales))return <NotFound/>;
+    if(fileMatch[1]==="en"){window.location.replace(`/file-tools/${fileToolSlug?fileToolSlug+"/":""}`);return null;}
+    const {asliTools}=await import("@/asliTools");
+    if(!fileToolSlug||asliTools.some(([id])=>id===fileToolSlug)){
+      const {AsliToolPage}=await import("@/AsliToolPage");
+      return <AsliToolPage slug={fileToolSlug} locale={locale}/>;
+    }
+    return <NotFound/>;
   }
   const internationalGuideMatch = slug.match(/^([a-z]{2})\/guides(?:\/([a-z0-9-]+))?$/);
   if(internationalGuideMatch){
