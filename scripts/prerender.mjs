@@ -1,3 +1,4 @@
+import {networkDiagnosticSlugs,networkDiagnosticLocales,diagnosticDetails,diagnosticReferences,isNetworkDiagnostic} from "../src/networkDiagnosticCopy.mjs";
 import {networkCalculatorSlugs,networkCalcLocales,networkCalcDetails,isNetworkCalculator} from "../src/networkCalcCopy.mjs";
 import {isPdfImageTool,pdfImageDetails} from "../src/pdfImageCopy.mjs";
 import {isMathDateTool} from "../src/mathDateCopy.mjs";
@@ -66,6 +67,7 @@ const {extendedToolGuide}=await import(`data:text/javascript;base64,${Buffer.fro
 const extendedTools=readLiteral(findInitializer("extendedTools",fileToolSource));
 const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "percentage-calculator", "date-calculator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug) || extendedTools.includes(slug);
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
+const localizedRoutes=[...new Set([...tools,...networkCalculatorSlugs,...networkDiagnosticSlugs])];
 const toolPath = (slug, locale = "en") => locale === "en" ? (slug === "internet-speed-test" ? "/products/test" : `/${slug}/`) : `/${locale}/${slug}/`;
 const kind = slug => slug === "wifi-speed-test" ? "wifi" : slug === "ping-test" ? "ping" : "speed";
 const langLinks = slug => Object.entries(seoLocales).map(([code, value]) => `<li><a lang="${code}" hreflang="${code}" href="${toolPath(slug, code)}">${escapeHtml(value.name)}</a></li>`).join("");
@@ -85,7 +87,7 @@ function setMeta(html, attribute, name, content) {
 
 async function renderPage(locale, slug) {
   const localeData = seoLocales[locale];
-  const calc=isNetworkCalculator(slug),details=calc?networkCalcDetails(slug,locale):null;
+  const calc=isNetworkCalculator(slug),diag=isNetworkDiagnostic(slug),details=calc?networkCalcDetails(slug,locale):diag?diagnosticDetails(slug,locale):null;
   const [title, description] = details?[details.title+" | Godafe",details.description]:localeData[kind(slug)];
   const canonical = origin + toolPath(slug, locale);
   const displayTitle = title.replace(/\s*\|\s*Godafe\s*$/i, "");
@@ -125,17 +127,19 @@ async function renderPage(locale, slug) {
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script id="godafe-tool-schema" type="application/ld+json">${JSON.stringify(schema)}</script>`);
 
-  const related = (calc?["internet-speed-test",...networkCalculatorSlugs]:[...tools,...networkCalculatorSlugs]).filter(item=>item!==slug).map(item => {
-    const name=isNetworkCalculator(item)?networkCalcDetails(item,locale).title:localeData[kind(item)][0].replace(/\s*\|\s*Godafe\s*$/i,"");
+  const related = (calc?["internet-speed-test",...networkCalculatorSlugs]:diag?["internet-speed-test",...networkDiagnosticSlugs]:localizedRoutes).filter(item=>item!==slug).map(item => {
+    const name=isNetworkCalculator(item)?networkCalcDetails(item,locale).title:isNetworkDiagnostic(item)?diagnosticDetails(item,locale).title:localeData[kind(item)][0].replace(/\s*\|\s*Godafe\s*$/i,"");
     return `<li><a href="${toolPath(item,locale)}">${escapeHtml(name)}</a></li>`;
   }).join("");
   const copy = localized[locale];
-  const calcCopy=networkCalcLocales[locale];
-  const landingGuide = (details?[[calcCopy.methodLabel,details.method],[calcCopy.exampleLabel,details.example]]:copy[kind(slug)]).map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join("");
-  const extra = !calc && locale === "en" ? '<li><a href="/download-speed-test/">Download speed test</a></li><li><a href="/upload-speed-test/">Upload speed test</a></li><li><a href="/network-speed-test/">Network speed test</a></li><li><a href="/methodology/">Testing methodology</a></li>' : "";
-  const localGuideGroup=calc?undefined:internationalGuides[locale];
+  const calcCopy=networkCalcLocales[locale],diagCopy=networkDiagnosticLocales[locale];
+  const landingGuide = (details?[[diag?diagCopy.methodLabel:calcCopy.methodLabel,details.method],[diag?diagCopy.exampleLabel:calcCopy.exampleLabel,details.example]]:copy[kind(slug)]).map(([heading, body]) => `<section><h2>${escapeHtml(heading)}</h2><p>${escapeHtml(body)}</p></section>`).join("");
+  const extra = !calc && !diag && locale === "en" ? '<li><a href="/download-speed-test/">Download speed test</a></li><li><a href="/upload-speed-test/">Upload speed test</a></li><li><a href="/network-speed-test/">Network speed test</a></li><li><a href="/methodology/">Testing methodology</a></li>' : "";
+  const localGuideGroup=calc||diag?undefined:internationalGuides[locale];
   const localGuideLinks=localGuideGroup?`<section><h2>${escapeHtml(localGuideGroup.title)}</h2><ul>${localGuideGroup.articles.map(a=>`<li><a href="/${locale}/guides/${a.slug}/">${escapeHtml(a.title)}</a></li>`).join("")}</ul><a href="/${locale}/guides/">${escapeHtml(localGuideGroup.allLabel)}</a></section>`:"";
-  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(calc?calcCopy.limits:copy.limits)}</p>${landingGuide}${localGuideLinks}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
+  const diagnosticExtra=diag?`<section><h2>${escapeHtml(diagCopy.limitsLabel)}</h2><p>${escapeHtml(details.limits)}</p></section>${slug==="packet-loss-test"?`<section><h2>ICMP — ${escapeHtml(diagCopy.missing)}</h2><p>${escapeHtml(details.manual)}</p><pre dir="ltr">Windows: ping -n 20 192.168.1.1
+macOS / Linux: ping -c 20 192.168.1.1</pre></section>`:""}<section><h2>${escapeHtml(diagCopy.references)}</h2><ul>${diagnosticReferences(slug).map(([label,url])=>`<li><a href="${url}">${escapeHtml(label)}</a></li>`).join("")}</ul></section>`:"";
+  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p>${diag?"":`<p>${escapeHtml(calc?calcCopy.limits:copy.limits)}</p>`}${landingGuide}${diagnosticExtra}${localGuideLinks}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
   html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, staticContent);
 
   const output = path.join(root, "dist", ...toolPath(slug, locale).split("/").filter(Boolean), "index.html");
@@ -144,7 +148,7 @@ async function renderPage(locale, slug) {
 }
 
 for (const locale of Object.keys(seoLocales)) {
-  for (const slug of [...tools,...networkCalculatorSlugs]) await renderPage(locale, slug);
+  for (const slug of localizedRoutes) await renderPage(locale, slug);
 }
 const coreGroups = [
   ["Speed tests", coreTools.slice(0, 10)], ["Network diagnostics", coreTools.slice(10, 20)],
@@ -166,7 +170,7 @@ const guidePage = (slug, name, description) => {
   return `<main class="shell py-12"><script type="application/ld+json">${schema}</script><p><a href="/">Home</a> / <a href="/tools/">Tools</a> / ${escapeHtml(name)}</p><h1>${escapeHtml(name)}</h1><p>${escapeHtml(description)}</p><section><h2>How the ${escapeHtml(name.toLowerCase())} works</h2><p>${escapeHtml(method)}</p></section><section><h2>How to use this tool</h2><ol><li>Read the measurement method and its limits.</li><li>Enter the requested value or start the check.</li><li>Review the result with its units and repeat under similar conditions if needed.</li></ol></section><section><h2>Frequently asked questions</h2><h3>How does the ${escapeHtml(name.toLowerCase())} work?</h3><p>${escapeHtml(method)}</p><h3>${escapeHtml(faqQuestion)}</h3><p>${escapeHtml(faqAnswer)}</p></section><p>See the <a href="/methodology/">testing methodology</a>, <a href="/privacy/">privacy policy</a>, or <a href="/contact/">contact Godafe</a>.</p></main>`;
 };
 for (const [slug, name, description] of coreTools) {
-  if (tools.includes(slug)||isNetworkCalculator(slug)) continue;
+  if (tools.includes(slug)||isNetworkCalculator(slug)||isNetworkDiagnostic(slug)) continue;
   const title = `${name} | Godafe`;
   const desc = `${description} ${explain(slug, description)}`.slice(0, 155);
   const canonical = `${origin}/${slug}/`;
@@ -359,7 +363,7 @@ for(const [locale,group] of Object.entries(internationalGuides)){
 }
 
 const sitemapPaths = new Set(["/", "/tools/", "/guides/", "/file-tools/"]);
-for (const locale of Object.keys(seoLocales)) for (const slug of [...tools,...networkCalculatorSlugs]) sitemapPaths.add(toolPath(slug, locale));
+for (const locale of Object.keys(seoLocales)) for (const slug of localizedRoutes) sitemapPaths.add(toolPath(slug, locale));
 for (const [slug] of coreTools) if (!tools.includes(slug)) sitemapPaths.add(`/${slug}/`);
 for (const slug of guideSlugs) sitemapPaths.add(`/guide-${slug}/`);
 for (const [locale,group] of Object.entries(internationalGuides)) { sitemapPaths.add(internationalPath(locale)); for(const article of group.articles)sitemapPaths.add(internationalPath(locale,article.slug)); }
@@ -368,7 +372,7 @@ for(const locale of fileLanguages){sitemapPaths.add(filePath("",locale));for(con
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...sitemapPaths].map(item=>`  <url><loc>${origin}${item}</loc></url>`).join("\n") + "\n</urlset>\n";
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
 await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n\nSitemap: ${origin}/sitemap.xml\n`);
-console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages and ${Object.keys(seoLocales).length*networkCalculatorSlugs.length} localized network calculator pages, ${coreTools.length} core tool guides, ${guideSlugs.length} English editorial guides, ${Object.values(internationalGuides).reduce((count,g)=>count+g.articles.length,0)} localized articles and ${Object.keys(internationalGuides).length} localized guide hubs, ${availableFileTools.length*fileLanguages.length} localized file tool pages and ${Object.keys(legalPages).length} policy pages.`);
+console.log(`Pre-rendered ${Object.keys(seoLocales).length * (networkDiagnosticSlugs.length+2)} localized speed and diagnostic pages and ${Object.keys(seoLocales).length*networkCalculatorSlugs.length} localized network calculator pages, ${coreTools.length} core tool guides, ${guideSlugs.length} English editorial guides, ${Object.values(internationalGuides).reduce((count,g)=>count+g.articles.length,0)} localized articles and ${Object.keys(internationalGuides).length} localized guide hubs, ${availableFileTools.length*fileLanguages.length} localized file tool pages and ${Object.keys(legalPages).length} policy pages.`);
 
 
 

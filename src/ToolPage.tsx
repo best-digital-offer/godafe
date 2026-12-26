@@ -11,6 +11,8 @@ import { getNavigation } from "@/i18n/navigation";
 import { GuideLinks, guideGroups, internationalGuidePath } from "@/InternationalGuide";
 import { networkCalculatorSlugs, networkCalcDetails } from "@/networkCalcCopy.mjs";
 
+import { networkDiagnosticSlugs, diagnosticDetails } from "@/networkDiagnosticCopy.mjs";
+
 const editorial = editorialData as Record<string, {summary:string;sections:string[][];sources:string[][];related:string[]}>;
 type Translation = {label:string;links:string;limits:string;check:string;failed:string;response:string;copy:string;copied:string;speed:string[][];wifi:string[][];ping:string[][];};
 const translations = localData as Record<string, Translation>;
@@ -21,7 +23,7 @@ function LocalContent({slug,locale}:{slug:string;locale:string}) {
  return <section className="mt-12 max-w-3xl" aria-label={copy.label}>
  {copy[translationKey(slug)].map(([heading,body])=><section className="mt-8" key={heading}><h2 className="wide text-2xl">{heading}</h2><p className="mt-3 leading-relaxed text-mute">{body}</p></section>)}
  <nav className="mt-8" aria-label={copy.links}><h2 className="wide text-xl">{copy.links}</h2><ul className="mt-3 flex flex-wrap gap-4">{related.map(x=><li key={x}><a className="text-cyan underline" href={toolPath(x,locale)}>{seoLocales[locale as keyof typeof seoLocales][translationKey(x)][0].replace(/\s*\|\s*Godafe\s*$/i,"")}</a></li>)}{locale==="en"&&[["Download speed test","/download-speed-test/"],["Upload speed test","/upload-speed-test/"],["Network speed test","/network-speed-test/"],["Testing methodology","/methodology/"]].map(([name,href])=><li key={href}><a className="text-cyan underline" href={href}>{name}</a></li>)}</ul></nav>
- <nav className="mt-8" aria-label={copy.links}><ul className="flex flex-wrap gap-4">{networkCalculatorSlugs.map(x=><li key={x}><a className="text-cyan underline" href={toolPath(x,locale)}>{networkCalcDetails(x,locale).title}</a></li>)}</ul></nav>
+ <nav className="mt-8" aria-label={copy.links}><ul className="flex flex-wrap gap-4">{networkDiagnosticSlugs.filter(x=>x!=="ping-test").map(x=><li key={x}><a className="text-cyan underline" href={toolPath(x,locale)}>{diagnosticDetails(x,locale).title}</a></li>)}{networkCalculatorSlugs.map(x=><li key={x}><a className="text-cyan underline" href={toolPath(x,locale)}>{networkCalcDetails(x,locale).title}</a></li>)}</ul></nav>
  <nav className="mt-8 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-5" aria-label={getNavigation(locale as keyof typeof seoLocales).choose}>{languageEntries(slug).map(({code,name,href})=><a key={code} lang={code} hrefLang={code} href={href} className={locale===code?"font-semibold text-text":"text-mute underline"}>{name}</a>)}</nav></section>;
 }
 function EditorialArticle({index}:{index:number}) {
