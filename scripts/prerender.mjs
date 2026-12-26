@@ -1,3 +1,4 @@
+import {isMathDateTool} from "../src/mathDateCopy.mjs";
 import {isCalculatorTool,calculatorCopy} from "../src/calculatorCopy.mjs";
 import {isPhotoTool,photoDetails} from "../src/photoCopy.mjs";
 import {pdfPageCopy,isPdfPageTool} from "../src/pdfPageCopy.mjs";
@@ -13,12 +14,11 @@ const compiled = ts.transpileModule(seoSource, {
   compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const { seoLocales } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`);
-const origin = process.env.VITE_SITE_URL === "https://godafe.com" ? "https://godafe.com" : "https://godafe.vercel.app";
-const staging = origin !== "https://godafe.com";
+const origin = "https://www.godafe.com";
 const localized = JSON.parse(await readFile(path.join(root, "src/content/localized.json"), "utf8"));
 const editorial = JSON.parse(await readFile(path.join(root, "src/content/editorial.json"), "utf8"));
 const internationalGuides = JSON.parse(await readFile(path.join(root, "src/content/international-guides.json"), "utf8"));
-const template = (await readFile(path.join(root, "dist/index.html"), "utf8")).replaceAll("https://godafe.vercel.app", origin).replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="' + (staging ? "noindex,follow" : "index,follow,max-image-preview:large") + '" />');
+const template = (await readFile(path.join(root, "dist/index.html"), "utf8"));
 const legalPages = JSON.parse(await readFile(path.join(root, "src/legalPages.json"), "utf8"));
 const toolSourceText = await readFile(path.join(root, "src/ToolPage.tsx"), "utf8");
 const toolSource = ts.createSourceFile("ToolPage.tsx", toolSourceText, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -62,7 +62,7 @@ const pdfTools = readLiteral(findInitializer("pdfTools", fileToolSource));
 const rasterFormats = readLiteral(findInitializer("rasterFormats", fileToolSource));
 const {extendedToolGuide}=await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(fileToolSourceText,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString("base64")}`);
 const extendedTools=readLiteral(findInitializer("extendedTools",fileToolSource));
-const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug) || extendedTools.includes(slug);
+const fileToolAvailable = (slug) => (slug.startsWith("csv-to-") && csvFormats.includes(slug.slice("csv-to-".length))) || pdfTools.includes(slug) || ["csv-converter-hub", "qr-code-generator", "percentage-calculator", "date-calculator", "age-calculator", "date-converter", "tasbih-counter"].includes(slug) || rasterFormats.has(slug) || extendedTools.includes(slug);
 const tools = ["internet-speed-test", "wifi-speed-test", "ping-test"];
 const toolPath = (slug, locale = "en") => locale === "en" ? (slug === "internet-speed-test" ? "/products/test" : `/${slug}/`) : `/${locale}/${slug}/`;
 const kind = slug => slug === "wifi-speed-test" ? "wifi" : slug === "ping-test" ? "ping" : "speed";
@@ -261,7 +261,7 @@ function fileHtml(locale,slug,title,description,body,schema){
  const canonical=origin+filePath(slug,locale);
  html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${escapeHtml(title)}</title>`);
  for(const [attr,name,value] of [
-   ["name","description",description],["name","robots",staging?"noindex,follow":"index,follow"],
+   ["name","description",description],["name","robots","index,follow,max-image-preview:large"],
    ["property","og:type","website"],["property","og:site_name","Godafe"],["property","og:url",canonical],["property","og:title",title],["property","og:description",description],["property","og:locale",localeIds[locale]??"en_US"],["name","twitter:title",title],["name","twitter:description",description]
  ])html=setMeta(html,attr,name,value);
  html=html.replace(/<link\s+rel="canonical"[^>]*>/i,`<link rel="canonical" href="${canonical}" />`);
@@ -279,12 +279,12 @@ for(const locale of fileLanguages){
   const [slug,name,description]=item,d=localFileTool(item,locale);
   const how=fileGuide(slug,name,description);
   const ppc=pdfPageCopy(locale);
-  const technical=isCalculatorTool(slug)?`<p>${escapeHtml(calculatorCopy(locale).privacy)}</p>`:isPhotoTool(slug)?`<p>${escapeHtml(photoDetails(slug,locale).guide)}</p>`:isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
+  const technical=(isCalculatorTool(slug)||isMathDateTool(slug))?`<p>${escapeHtml(calculatorCopy(locale).privacy)}</p>`:isPhotoTool(slug)?`<p>${escapeHtml(photoDetails(slug,locale).guide)}</p>`:isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
   const faq=[[t.privacyQ,t.privacyA],[t.reviewQ,t.reviewA]];
   const related=relatedFileTools(availableFileTools,slug);
   const pc=slug==="pdf-compressor"?pdfCompressionCopy(locale):null;
   const compressionGuide=pc?`<section><h2>${escapeHtml(pc.howTitle)}</h2><p>${escapeHtml(pc.how)}</p><details><summary>${escapeHtml(pc.question)}</summary><p>${escapeHtml(pc.answer)}</p></details></section>`:"";
-  const body=`<main id="main" class="shell py-12"><nav><a href="${home}">${escapeHtml(t.home)}</a> / <a href="${hub}">${escapeHtml(t.hub)}</a></nav><h1>${escapeHtml(d.name)}</h1><p>${escapeHtml(d.description)}</p><p><strong>${escapeHtml(t.available)}</strong></p><section><h2>${escapeHtml(fill(t.how,{name:d.name}))}</h2>${isCalculatorTool(slug)?"":`<ol>${[t.step1,t.step2,t.step3].map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol>`}<h2>${escapeHtml(t.limits)}</h2><p>${escapeHtml(d.note)}</p>${technical}</section>${compressionGuide}${isCalculatorTool(slug)?"":`<section><h2>${escapeHtml(t.faq)}</h2>${faq.map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section>`}<p><a href="${hub}">${escapeHtml(t.browse)}</a></p><section><h2>${escapeHtml(t.related)}</h2>${fileList(locale,related)}</section>${fileLanguageNav(slug,locale)}</main>`;
+  const body=`<main id="main" class="shell py-12"><nav><a href="${home}">${escapeHtml(t.home)}</a> / <a href="${hub}">${escapeHtml(t.hub)}</a></nav><h1>${escapeHtml(d.name)}</h1><p>${escapeHtml(d.description)}</p><p><strong>${escapeHtml(t.available)}</strong></p><section><h2>${escapeHtml(fill(t.how,{name:d.name}))}</h2>${(isCalculatorTool(slug)||isMathDateTool(slug))?"":`<ol>${[t.step1,t.step2,t.step3].map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol>`}<h2>${escapeHtml(t.limits)}</h2><p>${escapeHtml(d.note)}</p>${technical}</section>${compressionGuide}${(isCalculatorTool(slug)||isMathDateTool(slug))?"":`<section><h2>${escapeHtml(t.faq)}</h2>${faq.map(([q,a])=>`<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section>`}<p><a href="${hub}">${escapeHtml(t.browse)}</a></p><section><h2>${escapeHtml(t.related)}</h2>${fileList(locale,related)}</section>${fileLanguageNav(slug,locale)}</main>`;
   const schema={"@context":"https://schema.org","@type":"WebApplication",name:d.name,description:d.description,url:origin+filePath(slug,locale),inLanguage:locale,applicationCategory:"UtilitiesApplication",operatingSystem:"Any",browserRequirements:"Requires JavaScript",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0",priceCurrency:"USD"}};
   await writeFilePage(locale,slug,fileHtml(locale,slug,d.title,d.description,body,schema));
  }
@@ -364,7 +364,7 @@ for (const slug of Object.keys(legalPages)) sitemapPaths.add(`/${slug}/`);
 for(const locale of fileLanguages){sitemapPaths.add(filePath("",locale));for(const [slug] of availableFileTools)sitemapPaths.add(filePath(slug,locale));}
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [...sitemapPaths].map(item=>`  <url><loc>${origin}${item}</loc></url>`).join("\n") + "\n</urlset>\n";
 await writeFile(path.join(root, "dist/sitemap.xml"), sitemap);
-await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n${staging ? "" : `\nSitemap: ${origin}/sitemap.xml\n`}`);
+await writeFile(path.join(root, "dist/robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /backend/\n\nSitemap: ${origin}/sitemap.xml\n`);
 console.log(`Pre-rendered ${Object.keys(seoLocales).length * tools.length} localized diagnostics pages, ${coreTools.length} core tool guides, ${guideSlugs.length} English editorial guides, ${Object.values(internationalGuides).reduce((count,g)=>count+g.articles.length,0)} localized articles and ${Object.keys(internationalGuides).length} localized guide hubs, ${availableFileTools.length*fileLanguages.length} localized file tool pages and ${Object.keys(legalPages).length} policy pages.`);
 
 

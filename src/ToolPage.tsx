@@ -6,7 +6,7 @@ import { seoLocales } from "@/i18n/seo";
 import legalPages from "@/legalPages.json";
 import editorialData from "@/content/editorial.json";
 import localData from "@/content/localized.json";
-import { siteOrigin, isStaging, toolPath, languageEntries, localizedTools } from "@/seo";
+import { siteOrigin, toolPath, languageEntries, localizedTools } from "@/seo";
 import { getNavigation } from "@/i18n/navigation";
 import { GuideLinks, guideGroups, internationalGuidePath } from "@/InternationalGuide";
 
@@ -155,7 +155,6 @@ export function ToolPage({slug,seoLocale,canonicalPath}:{slug:string;seoLocale?:
   document.documentElement.dir=language==="ar"?"rtl":"ltr";
   const setMeta=(key:"name"|"property",name:string,value:string)=>{let tag=document.querySelector<HTMLMetaElement>(`meta[${key}="${name}"]`);if(!tag){tag=document.createElement("meta");tag.setAttribute(key,name);document.head.append(tag)}tag.content=value;};
   setMeta("name","description",description);
-  if(isStaging)setMeta("name","robots","noindex,follow");
   setMeta("property","og:type",article?"article":"website");setMeta("property","og:url",url);setMeta("property","og:title",title);setMeta("property","og:description",description);setMeta("property","og:image",siteOrigin+"/og-image.png");
   setMeta("name","twitter:title",title);setMeta("name","twitter:description",description);
   let canonical=document.querySelector<HTMLLinkElement>('link[rel="canonical"]');if(!canonical){canonical=document.createElement("link");canonical.rel="canonical";document.head.append(canonical);}canonical.href=url;

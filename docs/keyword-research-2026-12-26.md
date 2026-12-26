@@ -86,3 +86,11 @@ Semrush Keyword Overview bulk research, verified US, India and Saudi Arabia data
 Separate future opportunities: percentage calculator (US 3,350,000 / KD64; India 823,000 / KD57), days between dates (US 74,000 / KD67). Do not target percentage or date-difference calculator intent on unrelated tools. Do not target current country-specific tax law or take-home pay without a maintained jurisdiction-specific engine and official source verification.
 
 Implementation: five existing slugs, all 16 locales, 80 localized pages. Age/date tools support Gregorian, Umm al-Qura and tabular Hijri, and Persian calendars; reverse lookup uses the browser's Intl calendar engine and UTC day arithmetic for 1900–2100 Gregorian dates. End-of-month anniversaries clamp to the last valid day of the month. Calculated Hijri dates can differ from local crescent sightings. Tasbih target/count persist only in local storage when available. Zakat is an estimate from user-supplied values, nisab and rate, not a ruling. Salary tax uses custom marginal brackets, deductions and transparent breakdown; no invented jurisdiction-specific presets or take-home claims. Existing permalinks and staging noindex policy preserved.
+
+### Next implementation: percentage and date arithmetic
+- Added dedicated percentage calculator (percentage of a number, part/total, percentage change, discount and markup) and date calculator (days between dates, weekday count, date addition/subtraction).
+- Combine date calculator and days-between-dates search intents in one page instead of competing near-duplicate URLs.
+- Localized controls, descriptions and worked examples in all 16 existing languages. Regional keyword volumes above are research estimates, not ranking or traffic guarantees.
+
+### Production domain launch
+Dynadot delivered godafe.com and its Vercel-managed nameservers were verified. The Vercel project has a permanent apex-to-www redirect and the www hostname serves the site; use https://www.godafe.com as the canonical origin. All public pages are indexable and advertise the production sitemap, with the temporary Vercel hostname redirected path-for-path. No blanket 404-to-home redirect: keep existing valid historical URLs and map missing URLs only to relevant replacements.

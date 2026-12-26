@@ -6,6 +6,17 @@
   },
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "godafe\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://www.godafe.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/internet-speed-test",
       "destination": "/products/test",
       "permanent": true
