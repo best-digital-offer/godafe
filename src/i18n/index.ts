@@ -15,6 +15,7 @@ const KEY = "godafe-locale";
 const isLocale = (v: string | null): v is Locale => !!v && Object.keys(LOCALES).includes(v);
 
 function initialLocale(): Locale {
+  if (typeof window === "undefined") return "en";
   const fromUrl = new URLSearchParams(location.search).get("lang");
   if (isLocale(fromUrl)) return fromUrl;
   try {
@@ -30,6 +31,7 @@ let locale = initialLocale();
 const listeners = new Set<() => void>();
 
 function applyToDocument() {
+  if (typeof window === "undefined") return;
   if (location.pathname.replace(/\/+$/, "") !== "") return;
   const { meta } = LOCALES[locale].dict;
   document.documentElement.lang = locale;
@@ -54,7 +56,7 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-export const useLocale = () => useSyncExternalStore(subscribe, () => locale);
+export const useLocale = () => useSyncExternalStore(subscribe, () => locale, () => "en" as Locale);
 export const useT = (): Dictionary => LOCALES[useLocale()].dict;
 
 /** Speeds keep useful precision when slow and drop it when fast. */
