@@ -26,7 +26,7 @@ const labels: Record<SiteLanguage, Labels> = {
 
 export function pathLanguage(): SiteLanguage | null {
  const path = window.location.pathname;
- const match = path.match(/^\/([a-z]{2})\/(?:internet-speed-test|wifi-speed-test|ping-test|file-tools(?:\/[a-z0-9-]+)?|guides(?:\/[a-z0-9-]+)?)\/?$/);
+ const match = path.match(/^\/([a-z]{2})\/(?:internet-speed-test|wifi-speed-test|ping-test|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|file-tools(?:\/[a-z0-9-]+)?|guides(?:\/[a-z0-9-]+)?)\/?$/);
  return match && match[1] in seoLocales ? match[1] as SiteLanguage : null;
 }
 export function getNavigation(language: SiteLanguage) {

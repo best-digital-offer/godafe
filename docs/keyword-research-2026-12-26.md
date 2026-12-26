@@ -102,3 +102,37 @@ The shared Semrush session had expired during this pass, and no existing Godafe 
 - Browser-local handling with explicit file, page and pixel limits; PDF rasterization does not preserve selectable text. PNG-to-PDF retains the raster image, not editable vectors.
 - Localized interface, titles, descriptions, help, examples/limits and cross-links across all 16 existing languages (64 pages for these four intents). Total: 158 file tools, 2,544 localized tool and directory pages, 2,686 production sitemap URLs.
 - Verified real PDF generation and PDF.js raster output against image fixtures, selection, resolution, ordering, ZIP, localized static pages and production SEO checks. Revisit regional keyword opportunities when a research session is available.
+
+## Network calculators and diagnostic intent — multilingual research
+
+Verified the country label and URL database in Semrush Keyword Overview bulk analyses via the user's existing browser session (26 December 2026). Search volumes are monthly estimates; KD is Semrush's difficulty percentage, not a guarantee. Terms lacking difficulty were not treated as low difficulty.
+
+| Market | Keyword | Volume | KD |
+|---|---|---:|---:|
+| Australia | mbps to mb/s | 1900 | 33 |
+| Australia | mbps to megabytes | 880 | 37 |
+| Australia | download time calculator | 1000 | 47 |
+| Australia | bandwidth calculator | 90 | 4 |
+| Germany | download rechner | 2400 | 19 |
+| Germany | downloadzeit rechner | 260 | 20 |
+| Germany | downloadzeit berechnen | 210 | 13 |
+| Germany | mbps in mbit | 1600 | 24 |
+| Germany | mbit/s in mb/s | 260 | 26 |
+| Germany | paketverlust test | 590 | 24 |
+| France | mbps en mo/s | 1000 | 22 |
+| France | calcul temps téléchargement | 110 | 13 |
+| France | calculateur temps de téléchargement | 70 | 19 |
+| France | test perte de paquets | 90 | 26 |
+| Brazil | calculadora de download | 260 | 7 |
+| Brazil | calcular tempo de download | 110 | 18 |
+| Brazil | mbps em mb/s | 170 | 34 |
+| Brazil | teste perda de pacotes | 210 | 16 |
+| Brazil | teste de ping | 5400 | 35 |
+| Spain | mbps a megabytes | 390 | 17 |
+| Spain | mbps a mb/s | 260 | 17 |
+| Japan | ダウンロード 時間 計算 | 170 | 13 |
+| Japan | ping 測定 | 9900 | 38 |
+
+Decision: improve download time, upload time, Mbps-to-MB/s and bandwidth calculations on the four existing English routes and add 60 translated equivalents (16 languages total, 64 pages). Each has a local interactive calculator, locale-specific title and meta description, units, methodology, worked example and limitations. Link all four from the localized speed, WiFi and ping pages and reciprocally link them to the speed test and each other. The language picker retains the selected calculator. Mbps and Mbit/s are equivalent rate units; do not imply a file-size conversion without a time basis. Do not generate many parallel pages for unit variants. Packet-loss topics are deferred; a browser can measure failed web requests but not accurate IP-level packet loss. The other supported languages use natural equivalents, not fabricated keyword metrics.
+
+Historical backlink recheck: Semrush's Indexed Pages report returned 35 historical URLs. The HTTPS root had 2,682 backlinks from 1,937 referring domains; the old Shopify products/collections had no listed backlinks in this report. The organic ranking reports attributed nearly all US (1,945 of 1,946 keywords) and Australian (472 of 472 keywords) estimated traffic to /products/test. The site keeps that URL with a real speed test. No unrelated product redirects or blanket 404 redirect. Semrush labels the broader backlink network suspicious, and almost all referring domains were in the AS 0–10 band. Actual post-launch traffic needs Search Console and analytics evidence.
