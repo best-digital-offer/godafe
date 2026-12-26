@@ -36,7 +36,7 @@ export function useNavLinks() {
 function LanguageSelect() {
   const nav = useNavigation();
   const savedLocale = useLocale();
-  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|products\/test)\/?$/);
+  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|latency-test|jitter-test|packet-loss-test|wifi-troubleshooter|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|products\/test)\/?$/);
   const fileMatch=window.location.pathname.match(/^\/(?:[a-z]{2}\/)?file-tools(?:\/([a-z0-9-]+))?\/?$/);
   const toolSlug = localizedPath?.[2] === "products/test" ? "internet-speed-test" : localizedPath?.[2];
   const selected = pathLanguage() ?? (window.location.pathname === "/" ? savedLocale : "en");
