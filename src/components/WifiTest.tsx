@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DoorOpen, Router } from "lucide-react";
 import { isRunning, startTestInView, useTest } from "@/engine/store";
 import { formatNumber, useLocale, useT } from "@/i18n";
@@ -28,7 +28,8 @@ export function WifiTest() {
   const locale = useLocale();
   const result = useTest((s) => s.result);
   const running = useTest((s) => isRunning(s.phase));
-  const [saved, setSaved] = useState(load);
+  const [saved, setSaved] = useState<Saved>({});
+  useEffect(() => { setSaved(load()); }, []);
 
   const store = (next: Saved) => {
     setSaved(next);

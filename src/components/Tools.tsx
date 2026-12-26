@@ -171,8 +171,10 @@ interface NetworkInformation extends EventTarget {
 function ConnectionDetails() {
   const { tools } = useT();
   const t = tools.connection;
+  const [clientReady, setClientReady] = useState(false);
   const [, refresh] = useState(0);
-  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  const connection = clientReady ? (navigator as Navigator & { connection?: NetworkInformation }).connection : undefined;
+  useEffect(() => setClientReady(true), []);
 
   useEffect(() => {
     const update = () => refresh((n) => n + 1);
@@ -186,10 +188,10 @@ function ConnectionDetails() {
     };
   }, [connection]);
 
-  const page = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const page = clientReady ? performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined : undefined;
   const hidden = <span className="text-mute">{t.hidden}</span>;
   const rows = [
-    [t.status, navigator.onLine ? t.online : t.offline],
+    [t.status, clientReady ? (navigator.onLine ? t.online : t.offline) : hidden],
     [t.type, connection?.type ?? connection?.effectiveType?.toUpperCase() ?? hidden],
     [t.protocol, page?.nextHopProtocol?.toUpperCase() || hidden],
     [t.saver, connection?.saveData === undefined ? hidden : connection.saveData ? t.on : t.off],
