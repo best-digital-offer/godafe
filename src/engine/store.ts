@@ -83,4 +83,4 @@ const subscribe = (l: () => void) => {
 };
 
 export const useTest = <T,>(select: (s: TestState) => T): T =>
-  useSyncExternalStore(subscribe, () => select(state));
+  useSyncExternalStore(subscribe, () => select(state), () => select(INITIAL));
