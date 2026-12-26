@@ -1,4 +1,3 @@
-import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import { Understand, Why } from "@/components/About";
 import { Cta, Footer } from "@/components/Closing";
 import { Faq } from "@/components/Faq";
@@ -12,8 +11,6 @@ import { WifiTest } from "@/components/WifiTest";
 
 export function HomePage() {
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
         <div id="top">
           <Header />
           <main id="main">
@@ -31,7 +28,5 @@ export function HomePage() {
           </main>
           <Footer />
         </div>
-      </MotionConfig>
-    </LazyMotion>
   );
 }
