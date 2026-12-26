@@ -26,12 +26,12 @@ const labels: Record<SiteLanguage, Labels> = {
 
 export function pathLanguage(): SiteLanguage | null {
  const path = window.location.pathname;
- const match = path.match(/^\/([a-z]{2})\/(?:internet-speed-test|wifi-speed-test|ping-test|guides(?:\/[a-z0-9-]+)?)\/?$/);
+ const match = path.match(/^\/([a-z]{2})\/(?:internet-speed-test|wifi-speed-test|ping-test|file-tools(?:\/[a-z0-9-]+)?|guides(?:\/[a-z0-9-]+)?)\/?$/);
  return match && match[1] in seoLocales ? match[1] as SiteLanguage : null;
 }
 export function getNavigation(language: SiteLanguage) {
  const [languageLabel,label,skip,home,test,wifi,ping,tools,fileTools,guide,openMenu,closeMenu,footerNote,about,contact,privacy,terms,cookies,advertising,englishOnly,choose] = labels[language];
  const english = (s:string) => language === "en" ? s : `${s} (${englishOnly})`;
- return {language:languageLabel,label,skip,home,test,wifi,ping,tools:english(tools),fileTools:english(fileTools),guide:hasLocalGuides(language)?guide:english(guide),openMenu,closeMenu,footerNote,about:english(about),contact:english(contact),privacy:english(privacy),terms:english(terms),cookies:english(cookies),advertising:english(advertising),choose};
+ return {language:languageLabel,label,skip,home,test,wifi,ping,tools:english(tools),fileTools,guide:hasLocalGuides(language)?guide:english(guide),openMenu,closeMenu,footerNote,about:english(about),contact:english(contact),privacy:english(privacy),terms:english(terms),cookies:english(cookies),advertising:english(advertising),choose};
 }
 

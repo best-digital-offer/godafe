@@ -26,7 +26,7 @@ export function ToolLibrary() {
         </div>
         <details className="glass mt-5 rounded-card p-5">
           <summary className="cursor-pointer font-semibold">Browse all {asliTools.length} file, document, image and utility tools</summary>
-          <p className="mt-3 text-sm text-mute">Each link opens a guide that states whether processing currently works in the browser. Tools marked guide only need their conversion engine before they can process files.</p>
+          <p className="mt-3 text-sm text-mute">Choose a browser-based converter or utility. Each tool explains its supported formats, privacy and limits.</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {asliTools.map(([slug, name, description]) => <a key={slug} href={`/file-tools/${slug}/`} className="rounded-xl border border-line p-4 hover:border-cyan">
               <span className="wide font-semibold underline decoration-cyan underline-offset-4">{name}</span>

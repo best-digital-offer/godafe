@@ -1,0 +1,60 @@
+import {copy,special,constraints,fields} from "./fileLocaleData.mjs";
+export const fileLanguages=Object.keys(copy);
+export const filePath=(slug="",locale="en")=>`${locale==="en"?"":"/"+locale}/file-tools/${slug?slug+"/":""}`;
+export const fileLocale=(locale="en")=>copy[locale]?locale:"en";
+export const fileText=(locale="en")=>({...copy[fileLocale(locale)],...fields[fileLocale(locale)]});
+export const fill=(template,values)=>template.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??""));
+const formats={word:"Word (DOCX)",excel:"Excel (XLSX)",powerpoint:"PowerPoint (PPTX)",ppt:"PPTX",markdown:"Markdown",python:"Python",latex:"LaTeX",vcard:"vCard (VCF)",base64:"Base64",pdfa:"PDF/A-2b",doc:"RTF",ai:"SVG",tiff:"TIFF",webp:"WebP",epub:"EPUB"};
+export function fileCategory(slug){
+ if(/calculator|zakat|date-converter|tasbih|qr-code-generator/.test(slug))return "other";
+ if(/^(jpg|png|webp|avif|heic|jfif|bmp|gif|video)-/.test(slug))return "images";
+ return "docs";
+}
+function formatName(key,locale){
+ const t=fileText(locale);
+ const localized={"bank-statement":t.bankStatement,"images-zip":t.imagesZip,"video":t.video,"qr-code":t.qrCode};
+ return localized[key]??formats[key]??key.toUpperCase();
+}
+export function fileNote(slug,locale="en"){
+ const c=constraints[fileLocale(locale)], t=fileText(locale);
+ if(slug==="pdf-compressor")return c.compress;
+ if(["jpg-to-word","png-to-word","jpg-to-excel"].includes(slug))return c.ocr;
+ if(["pdf-to-word","pdf-to-excel","bank-statement-to-excel"].includes(slug))return c.extractPDF+(slug==="bank-statement-to-excel"?" "+c.financial:"");
+ if(slug.endsWith("-to-pdfa"))return c.archive;
+ if(["ppt-to-doc","ppt-to-keynote","ppt-to-google-slides"].includes(slug))return c.flatten;
+ if(slug.endsWith("-to-svg")||slug==="heic-to-ai")return c.svg;
+ if(/^((ofx|qbo|qfx|iif|qif)-to-|csv-to-qbo)/.test(slug))return c.financial;
+ if(/^(gif-|video-to-gif|ppt-to-video|ppt-to-gif)/.test(slug))return c.gif;
+ if(/^epub-|^ebook-converter$/.test(slug))return c.ebook;
+ if(/^ipynb-/.test(slug))return c.notebook;
+ if(slug==="salary-tax-calculator")return c.calcTax;
+ if(slug==="zakat-calculator")return c.calcZakat;
+ if(slug==="pdf-summarizer")return c.summarize;
+ if(slug==="jpg-to-png-transparent")return c.transparent;
+ if(slug.startsWith("heic-"))return c.heic;
+ if(/^word-|^excel-|^ppt-/.test(slug))return c.office;
+ if(/^csv-/.test(slug))return t.csvHeader;
+ if(/^pdf-|^remove-pdf|^organize-pdf/.test(slug))return t.pdfNote;
+ if(slug==="date-converter")return t.calendarNote;
+ if(slug==="tasbih-counter")return t.counterNote;
+ if(slug==="qr-code-generator")return t.qrLocal;
+ if(slug==="age-calculator")return t.selectBirth;
+ if(fileCategory(slug)==="images")return t.rasterNote;
+ return t.genericNote;
+}
+export function localFileTool(item,locale="en"){
+ const [slug,name,desc]=item;
+ locale=fileLocale(locale);const t=fileText(locale);
+ let localizedName=special[locale][slug],description;
+ const parts=slug.split("-to-"),convert=parts.length===2;
+ if(!localizedName&&convert)localizedName=fill(t.convert,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});
+ localizedName??=name;
+ if(locale==="en"){localizedName=special.en[slug]??name;description=desc;}
+ else if(convert&&!special[locale][slug])description=fill(t.convertDesc,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});
+ else description=localizedName+". "+t.local;
+ return {slug,name:localizedName,description,note:fileNote(slug,locale),title:`${localizedName} – ${t.online} | Godafe`};
+}
+export function relatedFileTools(items,slug){
+ const group=fileCategory(slug),source=slug.split("-to-")[0].split("-")[0];
+ return items.filter(x=>x[0]!==slug).map(x=>({x,score:(x[0].startsWith(source+"-")?5:0)+(fileCategory(x[0])===group?1:0)})).sort((a,b)=>b.score-a.score).filter(x=>x.score).slice(0,6).map(x=>x.x);
+}

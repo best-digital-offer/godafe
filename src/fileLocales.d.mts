@@ -1,0 +1,11 @@
+export type FileToolTuple=readonly [string,string,string];
+export type FileToolLocale={slug:string;name:string;description:string;note:string;title:string};
+export const fileLanguages:string[];
+export function filePath(slug?:string,locale?:string):string;
+export function fileLocale(locale?:string):string;
+export function fileText(locale?:string):Record<string,string>;
+export function fill(template:string,values:Record<string,string>):string;
+export function fileCategory(slug:string):"docs"|"images"|"other";
+export function fileNote(slug:string,locale?:string):string;
+export function localFileTool(item:FileToolTuple,locale?:string):FileToolLocale;
+export function relatedFileTools<T extends FileToolTuple>(items:readonly T[],slug:string):T[];

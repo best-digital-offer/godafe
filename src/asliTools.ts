@@ -1,5 +1,4 @@
-/** Separate directory based on the public AsliTools categories. File conversions
- * are explicitly marked as requiring their conversion engine until integrated. */
+/** Godafe's browser-based file tools and utilities. Availability is defined in fileToolAvailability. */
 const allAsliTools = [
  ["pdf-merger","PDF Merger","Combine multiple PDF files into one document."],
  ["pdf-splitter","PDF Splitter","Separate a PDF into selected page ranges."],
