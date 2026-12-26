@@ -6,7 +6,7 @@ let checked=0;
 for(const path of (await crawl(root)).filter(p=>p.endsWith("/index.html"))){
  const html=await readFile(path,"utf8");
  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??"";
- const tag='https://www.googletagmanager.com/gtm.js?id=GTM-PK88KXG5';
+ const tag='https://www.googletagmanager.com/gtm.js?id=GTM-KGDQ5GZC';
  assert.equal(html.split(tag).length-1,1,path+" must contain one Google Tag Manager loader");
  assert(head.trimStart().startsWith(`<script async src="${tag}"></script>`),path+" Google Tag Manager must immediately follow the opening head tag");
  assert(head.includes("window.dataLayer = window.dataLayer || []")&&head.includes("function gtag(){dataLayer.push(arguments);}")&&head.includes("gtag('js', new Date())"),path+" missing Google Tag Manager initialization in head");
