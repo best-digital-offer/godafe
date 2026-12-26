@@ -1,3 +1,4 @@
+import {pdfCompressionCopy} from "./pdfCompressionCopy.mjs";
 import {copy,special,constraints,fields} from "./fileLocaleData.mjs";
 export const fileLanguages=Object.keys(copy);
 export const filePath=(slug="",locale="en")=>`${locale==="en"?"":"/"+locale}/file-tools/${slug?slug+"/":""}`;
@@ -45,6 +46,7 @@ export function fileNote(slug,locale="en"){
 export function localFileTool(item,locale="en"){
  const [slug,name,desc]=item;
  locale=fileLocale(locale);const t=fileText(locale);
+ if(slug==="pdf-compressor"){const c=pdfCompressionCopy(locale);return {slug,name:c.name,description:c.description,note:fileNote(slug,locale),title:c.title+" | Godafe"};}
  let localizedName=special[locale][slug],description;
  const parts=slug.split("-to-"),convert=parts.length===2;
  if(!localizedName&&convert)localizedName=fill(t.convert,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});

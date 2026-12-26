@@ -1,0 +1,1 @@
+export function pdfCompressionCopy(locale:string):Record<"name"|"title"|"description"|"target"|"auto"|"presets"|"original"|"output"|"reduction"|"met"|"miss"|"kept"|"already"|"render"|"encode"|"invalid"|"howTitle"|"how"|"question"|"answer",string>;

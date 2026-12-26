@@ -1,6 +1,7 @@
 import {canvas,ctx,canvasBlob,out,zipped,stem,flatten,Output,b64} from "./fileEngineCommon";
-import {makeDocx,makeXlsx,canvasesPdf} from "./fileDocumentEngine";
+import {makeDocx,makeXlsx} from "./fileDocumentEngine";
 import {decodeImage} from "./fileImageEngine";
+import {compressRenderedPages,originalResult,type CompressionResult} from "./pdfCompression.mjs";
 
 async function getPdf(file:File){
   const pdfjs=await import("pdfjs-dist");const {default:worker}=await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
@@ -10,6 +11,42 @@ async function getPdf(file:File){
 export async function pdfPages(file:File,scale=1.5):Promise<HTMLCanvasElement[]>{
   const doc=await getPdf(file);try{if(doc.numPages>50)throw new Error("This local rendering tool supports up to 50 PDF pages.");const pages:HTMLCanvasElement[]=[];let pixels=0;
   for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i),v=p.getViewport({scale});pixels+=v.width*v.height;if(pixels>70_000_000)throw new Error("PDF rendering exceeds the browser memory limit.");const c=canvas(Math.ceil(v.width),Math.ceil(v.height));await p.render({canvasContext:ctx(c),viewport:v}).promise;pages.push(c);p.cleanup();}return pages;}finally{await doc.destroy();}
+}
+// Rasterizes locally, keeping original PDF page proportions and physical dimensions.
+export async function compressPdf(file:File,targetBytes:number|null,onProgress?:(stage:"render"|"encode",current:number,total:number)=>void):Promise<CompressionResult>{
+  if(file.size>25*1024*1024)throw new Error("Limit: 25 MB per file.");
+  if(targetBytes!==null&&(!Number.isSafeInteger(targetBytes)||targetBytes<10000||targetBytes>25600000))throw new Error("Invalid target size.");
+  const doc=await getPdf(file),pages:{canvas:HTMLCanvasElement;widthPt:number;heightPt:number}[]=[];
+  try{
+    if(doc.numPages<1||doc.numPages>50)throw new Error("This local rendering tool supports 1–50 PDF pages.");
+    // If an already-small PDF parses, keep the original instead of damaging quality.
+    if(targetBytes!==null&&file.size<=targetBytes)return originalResult(file,targetBytes);
+    for(let i=1;i<=doc.numPages;i++){
+      onProgress?.("render",i,doc.numPages);
+      const p=await doc.getPage(i);
+      try{
+        const base=p.getViewport({scale:1});
+        const scale=Math.min(1.5,1800/Math.max(base.width,base.height),Math.sqrt(36_000_000/(doc.numPages*base.width*base.height)));
+        const v=p.getViewport({scale});
+        const c=canvas(Math.max(1,Math.ceil(v.width)),Math.max(1,Math.ceil(v.height)));
+        pages.push({canvas:c,widthPt:base.width,heightPt:base.height});
+        await p.render({canvasContext:ctx(c),viewport:v,background:"#fff"}).promise;
+      }finally{p.cleanup();}
+    }
+    return await compressRenderedPages(file,pages,targetBytes,async(page,factor,quality)=>{
+      const source=page.canvas;
+      const scaled=canvas(Math.max(1,Math.round(source.width*factor)),Math.max(1,Math.round(source.height*factor)));
+      try{
+        const context=ctx(scaled);
+        context.fillStyle="#fff";context.fillRect(0,0,scaled.width,scaled.height);
+        context.drawImage(source,0,0,scaled.width,scaled.height);
+        return new Uint8Array(await (await canvasBlob(scaled,"image/jpeg",quality)).arrayBuffer());
+      }finally{scaled.width=scaled.height=1;}
+    },(i,total)=>onProgress?.("encode",i,total));
+  }finally{
+    for(const p of pages)p.canvas.width=p.canvas.height=1;
+    await doc.destroy();
+  }
 }
 async function extractPdf(file:File):Promise<string[][]>{
   const doc=await getPdf(file);try{if(doc.numPages>100)throw new Error("This tool supports up to 100 pages.");const rows:string[][]=[];
@@ -41,9 +78,9 @@ export async function pdfEngine(slug:string,files:File[]):Promise<Output>{
   }
   if(slug==="pdf-to-pdfa"){const {archivalPdf}=await import("./fileArchivePdf");return archivalPdf(await pdfPages(file,1.8),name+"-pdfa-candidate.pdf");}
   if(slug==="pdf-compressor"){
-    const pages=await pdfPages(file,1);const result=await canvasesPdf(pages,name+"-compressed.pdf",.62);
-    if(result.blob.size>=file.size)throw new Error("Raster compression did not produce a smaller file. Your original may already be optimized.");
-    return result;
+    const result=await compressPdf(file,null);
+    if(result.original)throw new Error("Raster compression did not produce a smaller file. Your original may already be optimized.");
+    return out(result.blob,name+"-compressed.pdf","application/pdf");
   }
   if(slug==="pdf-to-jpg"||slug==="pdf-to-cbz"){
     const pages=await pdfPages(file);const target=slug==="pdf-to-cbz"?"png":"jpg",mime=target==="png"?"image/png":"image/jpeg";
