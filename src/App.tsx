@@ -1,3 +1,4 @@
+import { getPathname } from "@/routeContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Closing";
 import { seoLocales } from "@/i18n/seo";
@@ -7,7 +8,7 @@ import { seoLocales } from "@/i18n/seo";
 function NotFound() { return <><Header/><main id="main" className="shell py-20"><h1 className="wide text-4xl">Page not found</h1><p className="mt-4 text-mute">This page is no longer available. Try the internet speed test, or browse our network tools.</p><div className="mt-7 flex flex-wrap gap-4"><a className="text-cyan underline" href="/products/test">Internet speed test</a><a className="text-cyan underline" href="/tools/">All network tools</a><a className="text-cyan underline" href="/">Home</a></div></main><Footer/></>; }
 
 export default async function loadApp() {
-  const slug = location.pathname.replace(/^\/+|\/+$/g, "");
+  const slug = getPathname().replace(/^\/+|\/+$/g, "");
   if (slug === "products/test") { const { ToolPage } = await import("@/ToolPage"); return <ToolPage slug="internet-speed-test" canonicalPath="/products/test" />; }
   const localNetworkMatch=slug.match(/^(?:([a-z]{2})\/)?(network-speed-test|ip-ping-test|traceroute|port-checker|wifi-signal-strength|wifi-channel-guide|wifi-speed-guide)$/);
   if(localNetworkMatch){
