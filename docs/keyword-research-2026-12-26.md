@@ -22,3 +22,24 @@ No competitor-branded terms are targeted. Multiple query variants can overlap.
 | Brazil | comprimir pdf online | 4,400 | 39 | same tool |
 
 Decision: enhance the one existing canonical route in all 16 languages instead of creating near-identical target-size pages. Users can choose a preset or enter a custom byte target; results are measured and the UI explicitly reports a missed target. Localized guides describe trade-offs and what to do when a size limit cannot be met. Portuguese copy emphasizes the language used in Brazil and Spanish uses wording applicable to Spain and Mexico. Search metrics for the other supported languages were not checked in this round. Next research clusters: PDF merge and split, HEIC/JFIF/WebP conversion, calculators.
+
+## PDF page tools and image conversion — further research
+
+Semrush Keyword Overview bulk analysis, US database, 26 Dec 2026. Estimated monthly searches and keyword difficulty (not expected site traffic or a guarantee).
+
+| Keyword | Volume | KD |
+|---|---:|---:|
+| heic to jpg | 201000 | 61 |
+| webp to png | 201000 | 59 |
+| merge pdf | 135000 | 67 |
+| combine pdf | 110000 | 75 |
+| pdf merger | 90500 | 52 |
+| webp to jpg | 90500 | 53 |
+| heic to png | 40500 | 37 |
+| split pdf | 33100 | 43 |
+| pdf splitter | 27100 | 46 |
+| jfif to jpg | 12100 | 32 |
+| jpg to webp | 6600 | 67 |
+| extract pages from pdf | 3600 | 51 |
+
+Preserve existing /file-tools/pdf-merger/ and /file-tools/pdf-splitter/ in all 16 language versions. Target distinct intent on these pages; use natural equivalent terms rather than duplicate near-identical pages. The country selector was inconsistent in some later non-English bulk reports, so those figures are deliberately omitted; localized copy uses natural terminology without claiming verified regional volume. Image-conversion terms are research for the next implementation.

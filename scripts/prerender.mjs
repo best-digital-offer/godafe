@@ -1,3 +1,4 @@
+import {pdfPageCopy,isPdfPageTool} from "../src/pdfPageCopy.mjs";
 import {pdfCompressionCopy} from "../src/pdfCompressionCopy.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -275,7 +276,8 @@ for(const locale of fileLanguages){
  for(const item of availableFileTools){
   const [slug,name,description]=item,d=localFileTool(item,locale);
   const how=fileGuide(slug,name,description);
-  const technical=locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
+  const ppc=pdfPageCopy(locale);
+  const technical=isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
   const faq=[[t.privacyQ,t.privacyA],[t.reviewQ,t.reviewA]];
   const related=relatedFileTools(availableFileTools,slug);
   const pc=slug==="pdf-compressor"?pdfCompressionCopy(locale):null;

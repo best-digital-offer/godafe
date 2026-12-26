@@ -1,3 +1,4 @@
+import {pdfPageCopy,isPdfPageTool} from "./pdfPageCopy.mjs";
 import {pdfCompressionCopy} from "./pdfCompressionCopy.mjs";
 import {copy,special,constraints,fields} from "./fileLocaleData.mjs";
 export const fileLanguages=Object.keys(copy);
@@ -19,6 +20,7 @@ function formatName(key,locale){
 export function fileNote(slug,locale="en"){
  const c=constraints[fileLocale(locale)], t=fileText(locale);
  if(slug==="pdf-compressor")return c.compress;
+ if(isPdfPageTool(slug)){const p=pdfPageCopy(locale);return p.note+" "+p.limits;}
  if(["jpg-to-word","png-to-word","jpg-to-excel"].includes(slug))return c.ocr;
  if(["pdf-to-word","pdf-to-excel","bank-statement-to-excel"].includes(slug))return c.extractPDF+(slug==="bank-statement-to-excel"?" "+c.financial:"");
  if(slug.endsWith("-to-pdfa"))return c.archive;
@@ -47,6 +49,7 @@ export function localFileTool(item,locale="en"){
  const [slug,name,desc]=item;
  locale=fileLocale(locale);const t=fileText(locale);
  if(slug==="pdf-compressor"){const c=pdfCompressionCopy(locale);return {slug,name:c.name,description:c.description,note:fileNote(slug,locale),title:c.title+" | Godafe"};}
+ if(isPdfPageTool(slug)){const p=pdfPageCopy(locale),merge=slug==="pdf-merger";return {slug,name:merge?p.mergeName:p.splitName,description:merge?p.mergeDesc:p.splitDesc,note:fileNote(slug,locale),title:(merge?p.mergeTitle:p.splitTitle)+" | Godafe"};}
  let localizedName=special[locale][slug],description;
  const parts=slug.split("-to-"),convert=parts.length===2;
  if(!localizedName&&convert)localizedName=fill(t.convert,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});
