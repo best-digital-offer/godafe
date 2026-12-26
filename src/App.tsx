@@ -41,6 +41,14 @@ export default async function loadApp() {
     const {NetworkDiagnostic}=await import("@/NetworkDiagnostic");
     return <NetworkDiagnostic slug={diagSlug} locale={locale as keyof typeof seoLocales}/>;
   }
+  const planningMatch=slug.match(/^(?:([a-z]{2})\/)?(data-transfer-calculator|gb-download-time-calculator|internet-speed-requirements|streaming-speed-calculator|gaming-speed-calculator)$/);
+  if(planningMatch){
+    const [,locale="en",planningSlug]=planningMatch;
+    if(!(locale in seoLocales))return <NotFound/>;
+    if(planningMatch[1]==="en"){window.location.replace(`/${planningSlug}/`);return null;}
+    const {BandwidthPlanning}=await import("@/BandwidthPlanning");
+    return <BandwidthPlanning slug={planningSlug} locale={locale as keyof typeof seoLocales}/>;
+  }
   const calcMatch=slug.match(/^(?:([a-z]{2})\/)?(download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator)$/);
   if(calcMatch){
     const [,locale="en",calcSlug]=calcMatch;
