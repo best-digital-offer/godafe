@@ -1,0 +1,10 @@
+export type IP={version:4|6;canonical:string;expanded:string;special:boolean};
+export type DNSRecord={name:string;type:string;ttl:number;value:string};
+export type DNSResult={status:string;code:number;records:DNSRecord[];truncated:boolean};
+export const recordTypes:string[],typeCodes:Record<string,number>,resolvers:Record<string,string>;
+export function normalizeName(input:string):string|null;
+export function parseIP(input:string):IP|null;
+export function reverseName(input:string):string|null;
+export function dnsStatus(status:number):string;
+export function normalizeDNS(data:unknown):DNSResult;
+export function compareDNS(a:DNSResult|null,b:DNSResult|null,type:string):"unknown"|"empty"|"different"|"match";
