@@ -1,3 +1,4 @@
+import { getPathname } from "@/routeContext";
 import { seoLocales } from "./seo";
 import guideContent from "@/content/international-guides.json";
 export const hasLocalGuides = (code:string) => Object.prototype.hasOwnProperty.call(guideContent,code);
@@ -25,7 +26,7 @@ const labels: Record<SiteLanguage, Labels> = {
 };
 
 export function pathLanguage(): SiteLanguage | null {
- const path = window.location.pathname;
+ const path = getPathname();
  const match = path.match(/^\/([a-z]{2})\/(?:internet-speed-test|wifi-speed-test|ping-test|download-speed-test|upload-speed-test|broadband-speed-test|mobile-internet-speed-test|network-speed-test|ip-ping-test|traceroute|port-checker|wifi-signal-strength|wifi-channel-guide|wifi-speed-guide|network-quality-test|internet-connection-test|isp-speed-test|adsl-speed-test|internet-speed-troubleshooter|dns-lookup|dns-propagation-checker|what-is-my-ip|ip-address-lookup|ipv4-checker|ipv6-checker|ip-location|my-isp|latency-test|jitter-test|packet-loss-test|wifi-troubleshooter|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|data-transfer-calculator|gb-download-time-calculator|internet-speed-requirements|streaming-speed-calculator|gaming-speed-calculator|file-tools(?:\/[a-z0-9-]+)?|guides(?:\/[a-z0-9-]+)?)\/?$/);
  return match && match[1] in seoLocales ? match[1] as SiteLanguage : null;
 }
