@@ -59,7 +59,7 @@ try{
   for(const slug of photoSlugs){
    const p=photoDetails(slug,locale),d=localFileTool([slug,"",""],locale);
    assert.equal(p.name,d.name);assert.equal(d.title,p.title+" | Godafe");
-   const html=await readFile("dist"+filePath(slug,locale)+"index.html","utf8");
+   const html=(await readFile("dist"+filePath(slug,locale)+"index.html","utf8")).replaceAll("&#x27;","&#39;");
    for(const value of [p.name,p.title,p.description,p.guide,p.note])assert(html.includes(value)||html.includes(esc(value)),locale+" "+slug+" "+value.slice(0,50));
    count++;
   }
