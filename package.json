@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/prepare-file-assets.mjs && vite",
     "dev:server": "node server/index.mjs",
-    "build": "node scripts/prepare-file-assets.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/prepare-file-assets.mjs && vite build && node scripts/prerender.mjs && vite build --ssr src/prerender-entry.tsx --outDir .ssr-build && node scripts/render-app.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
