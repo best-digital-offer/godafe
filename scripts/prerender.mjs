@@ -1,3 +1,4 @@
+import {isPlanningTool,planningReferences} from "../src/bandwidthPlanningCopy.mjs";
 import {connectionSlugs,connectionDetails,connectionRelated,connectionReferences,isConnectionTool} from "../src/connectionCopy.mjs";
 import {speedFocusSlugs,speedFocusDetails,speedFocusRelated,speedFocusReferences,isSpeedFocus} from "../src/speedFocusCopy.mjs";
 import {networkLookupSlugs,lookupDetails,lookupReferences,isNetworkLookup} from "../src/networkLookupCopy.mjs";
@@ -130,7 +131,7 @@ async function renderPage(locale, slug) {
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
     `<script id="godafe-tool-schema" type="application/ld+json">${JSON.stringify(schema)}</script>`);
 
-  const related = (calc?["internet-speed-test",...networkCalculatorSlugs]:diag?["internet-speed-test","dns-lookup","what-is-my-ip",...networkDiagnosticSlugs]:lookup?["internet-speed-test",...networkLookupSlugs]:focus?speedFocusRelated(slug):connection?connectionRelated(slug):localizedRoutes).filter(item=>item!==slug).map(item => {
+  const related = (calc?["internet-speed-test",...networkCalculatorSlugs,...(slug==="gaming-speed-calculator"?["ping-test","jitter-test"]:[])]:diag?["internet-speed-test","dns-lookup","what-is-my-ip",...networkDiagnosticSlugs]:lookup?["internet-speed-test",...networkLookupSlugs]:focus?speedFocusRelated(slug):connection?connectionRelated(slug):localizedRoutes).filter(item=>item!==slug).map(item => {
     const name=isNetworkCalculator(item)?networkCalcDetails(item,locale).title:isNetworkDiagnostic(item)?diagnosticDetails(item,locale).title:isNetworkLookup(item)?lookupDetails(item,locale).title:isSpeedFocus(item)?speedFocusDetails(item,locale).title:isConnectionTool(item)?connectionDetails(item,locale).title:localeData[kind(item)][0].replace(/\s*\|\s*Godafe\s*$/i,"");
     return `<li><a href="${toolPath(item,locale)}">${escapeHtml(name)}</a></li>`;
   }).join("");
@@ -142,7 +143,8 @@ async function renderPage(locale, slug) {
   const localGuideLinks=localGuideGroup?`<section><h2>${escapeHtml(localGuideGroup.title)}</h2><ul>${localGuideGroup.articles.map(a=>`<li><a href="/${locale}/guides/${a.slug}/">${escapeHtml(a.title)}</a></li>`).join("")}</ul><a href="/${locale}/guides/">${escapeHtml(localGuideGroup.allLabel)}</a></section>`:"";
   const diagnosticExtra=(diag||lookup||focus||connection)?`<section><h2>${escapeHtml(diagCopy.limitsLabel)}</h2><p>${escapeHtml(details.limits)}</p></section>${slug==="packet-loss-test"?`<section><h2>ICMP — ${escapeHtml(diagCopy.missing)}</h2><p>${escapeHtml(details.manual)}</p><pre dir="ltr">Windows: ping -n 20 192.168.1.1
 macOS / Linux: ping -c 20 192.168.1.1</pre></section>`:""}<section><h2>${escapeHtml(diagCopy.references)}</h2><ul>${(lookup?lookupReferences(slug):focus?speedFocusReferences(locale):connection?connectionReferences(slug,locale):diagnosticReferences(slug)).map(([label,url])=>`<li><a href="${url}">${escapeHtml(label)}</a></li>`).join("")}</ul></section>`:"";
-  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p>${diag||lookup||focus||connection?"":`<p>${escapeHtml(calc?calcCopy.limits:copy.limits)}</p>`}${landingGuide}${diagnosticExtra}${localGuideLinks}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
+  const planningExtra=isPlanningTool(slug)&&planningReferences(slug).length?`<section><h2>${escapeHtml(diagCopy.references)}</h2><ul>${planningReferences(slug).map(([name,url])=>`<li><a href="${escapeHtml(url)}">${escapeHtml(name)}</a></li>`).join("")}</ul></section>`:"";
+  const staticContent = `<div id="root"><main><h1>${escapeHtml(displayTitle)}</h1><p>${escapeHtml(description)}</p>${diag||lookup||focus||connection?"":`<p>${escapeHtml(calc?(details?.limits??calcCopy.limits):copy.limits)}</p>`}${landingGuide}${diagnosticExtra}${planningExtra}${localGuideLinks}<nav aria-label="${escapeHtml(copy.links)}"><h2>${escapeHtml(copy.links)}</h2><ul>${related}${extra}</ul></nav><nav aria-label="Languages"><ul>${langLinks(slug)}</ul></nav></main></div>`;
   html = html.replace(/<div id="root">[\s\S]*?\n    <\/div>/, staticContent);
 
   const output = path.join(root, "dist", ...toolPath(slug, locale).split("/").filter(Boolean), "index.html");

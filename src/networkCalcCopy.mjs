@@ -1,4 +1,5 @@
-export const networkCalculatorSlugs=["download-time-calculator","upload-time-calculator","mbps-to-mbs","bandwidth-calculator"];
+import {planningSlugs,isPlanningTool,planningDetails} from "./bandwidthPlanningCopy.mjs";
+export const networkCalculatorSlugs=["download-time-calculator","upload-time-calculator","mbps-to-mbs","bandwidth-calculator",...planningSlugs];
 // Titles, descriptions, interface labels and worked explanations are shared by the interactive and static pages.
 const rows={
  en:["Download Time Calculator","Estimate how long a file takes to download using its size and your measured download speed.","Upload Time Calculator","Estimate the time to upload a file or backup using your actual upload speed.","Mbps to MB/s Converter","Convert megabits per second (Mbps) to megabytes per second (MB/s), or the reverse.","Bandwidth Calculator","Calculate the minimum data rate needed to transfer a file within a specified time.","File size","Download speed","Upload speed","Transfer deadline","Speed","Result","Enter positive numbers","How the calculation works","Worked example","Related network tools","Time = file size in bits ÷ speed in bits per second. With decimal units, 1 GB = 1,000 MB; 1 GiB = 1,024 MiB.","A 2 GB file at 100 Mbps takes about 160 seconds (2 min 40 sec) before transmission overhead.","A 2 GB backup at 20 Mbps takes about 800 seconds (13 min 20 sec). Use your upload result, not your download result.","A byte contains eight bits, so divide Mbps by 8 to get MB/s; multiply MB/s by 8 to get Mbps. Mbps is a rate, not a file size.","100 Mbps = 12.5 MB/s; a connection advertised at 100 Mbps does not download 100 megabytes each second.","Required bandwidth = file size in bits ÷ available time in seconds.","To transfer 2 GB in 5 minutes, you need about 53.33 Mbps of sustained throughput before overhead.","These are ideal estimates, not a speed test. Real transfers may take longer because of shared connections, protocol overhead, server limits or changing throughput. Inputs are calculated locally.","Check your connection speed","Seconds","Minutes","Hours"],
@@ -22,6 +23,7 @@ const fields=["downloadTitle","downloadDesc","uploadTitle","uploadDesc","convert
 export const networkCalcLocales=Object.fromEntries(Object.entries(rows).map(([code,row])=>[code,Object.fromEntries(fields.map((f,i)=>[f,row[i]]))]));
 export function networkCalcDetails(slug,locale="en"){
  const c=networkCalcLocales[locale]??networkCalcLocales.en;
+ if(isPlanningTool(slug))return planningDetails(slug,locale);
  const i=networkCalculatorSlugs.indexOf(slug);
  if(i===0)return {title:c.downloadTitle,description:c.downloadDesc,method:c.timeMethod,example:c.downloadExample};
  if(i===1)return {title:c.uploadTitle,description:c.uploadDesc,method:c.timeMethod,example:c.uploadExample};
