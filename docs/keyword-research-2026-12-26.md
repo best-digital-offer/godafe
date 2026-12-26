@@ -43,3 +43,9 @@ Semrush Keyword Overview bulk analysis, US database, 26 Dec 2026. Estimated mont
 | extract pages from pdf | 3600 | 51 |
 
 Preserve existing /file-tools/pdf-merger/ and /file-tools/pdf-splitter/ in all 16 language versions. Target distinct intent on these pages; use natural equivalent terms rather than duplicate near-identical pages. The country selector was inconsistent in some later non-English bulk reports, so those figures are deliberately omitted; localized copy uses natural terminology without claiming verified regional volume. Image-conversion terms are research for the next implementation.
+
+## Image conversion implementation
+
+Seven existing routes now have format-specific local converters and localized titles, descriptions, instructions, result labels and limitations in all 16 languages. They support multi-file selection except the single JPG-to-WebP page; JPG-to-WebP bulk remains the distinct batch-intent destination. JFIF-to-JPG defaults to retaining validated original JPEG bytes, with optional re-encoding. Each converted image has real dimensions and size, individual download, and ZIP for multiple successful results. JPG output uses a white background; PNG keeps alpha when present. Re-encoded images can lose metadata, and only one still image is exported per input. Related links connect formats in the same locale. No new SEO slugs, traffic promises, keyword stuffing, or fabricated regional search volumes.
+
+Validation uses generated JPEG, PNG and WebP fixtures with actual codecs, confirms byte-preserving JFIF, ZIP filename collisions, invalid signatures, limits and 112 localized pages. HEIC requires a browser test because the browser decoder is not exercised in Node.

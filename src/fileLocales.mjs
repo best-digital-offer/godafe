@@ -1,3 +1,4 @@
+import {isPhotoTool,photoDetails} from "./photoCopy.mjs";
 import {pdfPageCopy,isPdfPageTool} from "./pdfPageCopy.mjs";
 import {pdfCompressionCopy} from "./pdfCompressionCopy.mjs";
 import {copy,special,constraints,fields} from "./fileLocaleData.mjs";
@@ -20,6 +21,7 @@ function formatName(key,locale){
 export function fileNote(slug,locale="en"){
  const c=constraints[fileLocale(locale)], t=fileText(locale);
  if(slug==="pdf-compressor")return c.compress;
+ if(isPhotoTool(slug))return photoDetails(slug,locale).note;
  if(isPdfPageTool(slug)){const p=pdfPageCopy(locale);return p.note+" "+p.limits;}
  if(["jpg-to-word","png-to-word","jpg-to-excel"].includes(slug))return c.ocr;
  if(["pdf-to-word","pdf-to-excel","bank-statement-to-excel"].includes(slug))return c.extractPDF+(slug==="bank-statement-to-excel"?" "+c.financial:"");
@@ -50,6 +52,7 @@ export function localFileTool(item,locale="en"){
  locale=fileLocale(locale);const t=fileText(locale);
  if(slug==="pdf-compressor"){const c=pdfCompressionCopy(locale);return {slug,name:c.name,description:c.description,note:fileNote(slug,locale),title:c.title+" | Godafe"};}
  if(isPdfPageTool(slug)){const p=pdfPageCopy(locale),merge=slug==="pdf-merger";return {slug,name:merge?p.mergeName:p.splitName,description:merge?p.mergeDesc:p.splitDesc,note:fileNote(slug,locale),title:(merge?p.mergeTitle:p.splitTitle)+" | Godafe"};}
+ if(isPhotoTool(slug)){const p=photoDetails(slug,locale);return {slug,name:p.name,description:p.description,note:p.note,title:p.title+" | Godafe"};}
  let localizedName=special[locale][slug],description;
  const parts=slug.split("-to-"),convert=parts.length===2;
  if(!localizedName&&convert)localizedName=fill(t.convert,{a:formatName(parts[0],locale),b:formatName(parts[1],locale)});
@@ -61,5 +64,15 @@ export function localFileTool(item,locale="en"){
 }
 export function relatedFileTools(items,slug){
  const group=fileCategory(slug),source=slug.split("-to-")[0].split("-")[0];
+ const photoRelated={
+  "heic-to-jpg":["heic-to-png","heic-to-webp","heic-to-pdf","jpg-to-webp","jfif-to-jpg","webp-to-jpg"],
+  "heic-to-png":["heic-to-jpg","heic-to-webp","heic-to-pdf","webp-to-png","png-to-jpg","png-to-webp"],
+  "jfif-to-jpg":["jfif-to-png","jfif-to-webp","jfif-to-pdf","heic-to-jpg","webp-to-jpg","jpg-to-webp"],
+  "webp-to-jpg":["webp-to-png","jpg-to-webp","jpg-to-webp-bulk","webp-to-gif","heic-to-jpg","jfif-to-jpg"],
+  "webp-to-png":["webp-to-jpg","png-to-webp","png-to-jpg","heic-to-png","jpg-to-webp","webp-to-gif"],
+  "jpg-to-webp":["jpg-to-webp-bulk","webp-to-jpg","webp-to-png","png-to-webp","heic-to-webp","jfif-to-webp"],
+  "jpg-to-webp-bulk":["jpg-to-webp","webp-to-jpg","webp-to-png","png-to-webp","heic-to-webp","jfif-to-webp"]
+ };
+ if(photoRelated[slug])return photoRelated[slug].flatMap(key=>items.filter(item=>item[0]===key));
  return items.filter(x=>x[0]!==slug).map(x=>({x,score:(x[0].startsWith(source+"-")?5:0)+(fileCategory(x[0])===group?1:0)})).sort((a,b)=>b.score-a.score).filter(x=>x.score).slice(0,6).map(x=>x.x);
 }
