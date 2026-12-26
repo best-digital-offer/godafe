@@ -1,3 +1,4 @@
+import {isPhotoTool,photoDetails} from "../src/photoCopy.mjs";
 import {pdfPageCopy,isPdfPageTool} from "../src/pdfPageCopy.mjs";
 import {pdfCompressionCopy} from "../src/pdfCompressionCopy.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -277,7 +278,7 @@ for(const locale of fileLanguages){
   const [slug,name,description]=item,d=localFileTool(item,locale);
   const how=fileGuide(slug,name,description);
   const ppc=pdfPageCopy(locale);
-  const technical=isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
+  const technical=isPhotoTool(slug)?`<p>${escapeHtml(photoDetails(slug,locale).guide)}</p>`:isPdfPageTool(slug)?`<p>${escapeHtml(slug==="pdf-merger"?ppc.mergeGuide:ppc.splitGuide)}</p>`:locale==="en"?`<p>${escapeHtml(how)}</p>`:`<details><summary>${escapeHtml(t.details)}</summary><p lang="en" dir="ltr">${escapeHtml(how)}</p></details>`;
   const faq=[[t.privacyQ,t.privacyA],[t.reviewQ,t.reviewA]];
   const related=relatedFileTools(availableFileTools,slug);
   const pc=slug==="pdf-compressor"?pdfCompressionCopy(locale):null;
