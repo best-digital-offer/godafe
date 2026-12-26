@@ -3,7 +3,7 @@ import { readFile, readdir } from "node:fs/promises";
 import {fileLanguages,filePath,fileText} from "../src/fileLocales.mjs";
 import assert from "node:assert/strict";
 const root="dist",slugs=(await readdir(root+"/file-tools",{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
-assert.equal(slugs.length,157);assert.equal(fileLanguages.length,16);
+assert.equal(slugs.length,158);assert.equal(fileLanguages.length,16);
 const sitemap=await readFile(root+"/sitemap.xml","utf8");
 const sample=await readFile(root+"/file-tools/index.html","utf8");
 const origin=new URL(sample.match(/<link rel="canonical" href="([^"]+)"/)[1]).origin;

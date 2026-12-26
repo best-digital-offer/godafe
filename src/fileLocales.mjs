@@ -1,3 +1,4 @@
+import {isPdfImageTool,pdfImageDetails} from "./pdfImageCopy.mjs";
 import {isMathDateTool,mathDateDetails,mathDateSlugs} from "./mathDateCopy.mjs";
 import {isCalculatorTool,calculatorDetails,calculatorSlugs} from "./calculatorCopy.mjs";
 import {isPhotoTool,photoDetails} from "./photoCopy.mjs";
@@ -23,6 +24,7 @@ function formatName(key,locale){
 export function fileNote(slug,locale="en"){
  const c=constraints[fileLocale(locale)], t=fileText(locale);
  if(slug==="pdf-compressor")return c.compress;
+ if(isPdfImageTool(slug))return pdfImageDetails(slug,locale).note;
  if(isMathDateTool(slug))return mathDateDetails(slug,locale).note;
  if(isCalculatorTool(slug))return calculatorDetails(slug,locale).note;
  if(isPhotoTool(slug))return photoDetails(slug,locale).note;
@@ -54,6 +56,7 @@ export function fileNote(slug,locale="en"){
 export function localFileTool(item,locale="en"){
  const [slug,name,desc]=item;
  locale=fileLocale(locale);const t=fileText(locale);
+ if(isPdfImageTool(slug)){const p=pdfImageDetails(slug,locale);return {slug,name:p.name,title:p.title+" | Godafe",description:p.description,note:p.note};}
  if(slug==="pdf-compressor"){const c=pdfCompressionCopy(locale);return {slug,name:c.name,description:c.description,note:fileNote(slug,locale),title:c.title+" | Godafe"};}
  if(isPdfPageTool(slug)){const p=pdfPageCopy(locale),merge=slug==="pdf-merger";return {slug,name:merge?p.mergeName:p.splitName,description:merge?p.mergeDesc:p.splitDesc,note:fileNote(slug,locale),title:(merge?p.mergeTitle:p.splitTitle)+" | Godafe"};}
  if(isPhotoTool(slug)){const p=photoDetails(slug,locale);return {slug,name:p.name,description:p.description,note:p.note,title:p.title+" | Godafe"};}
@@ -70,6 +73,7 @@ export function localFileTool(item,locale="en"){
 }
 export function relatedFileTools(items,slug){
  if(isCalculatorTool(slug)||isMathDateTool(slug))return [...mathDateSlugs,...calculatorSlugs].filter(k=>k!==slug).flatMap(k=>items.filter(item=>item[0]===k));
+ if(isPdfImageTool(slug))return ["jpg-to-pdf","png-to-pdf","pdf-to-jpg","pdf-to-png","pdf-compressor","pdf-merger","pdf-splitter"].filter(k=>k!==slug).flatMap(k=>items.filter(item=>item[0]===k)).slice(0,6);
  const group=fileCategory(slug),source=slug.split("-to-")[0].split("-")[0];
  const photoRelated={
   "heic-to-jpg":["heic-to-png","heic-to-webp","heic-to-pdf","jpg-to-webp","jfif-to-jpg","webp-to-jpg"],
