@@ -1,11 +1,14 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import loadApp from "./App";
 
 const root = document.getElementById("root")!;
 void loadApp().then((page) => {
-  createRoot(root).render(<StrictMode>{page}</StrictMode>);
+  if (page === null) return;
+  const tree = <StrictMode>{page}</StrictMode>;
+  if (root.dataset.rendered === "app") hydrateRoot(root, tree);
+  else createRoot(root).render(tree);
 }).catch((error: unknown) => {
   console.error("Godafe route could not load", error);
   // Preserve server-generated content if a route chunk fails to download.

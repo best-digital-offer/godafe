@@ -57,8 +57,9 @@ function initialCounter(){
 }
 function Tasbih({locale}:{locale:string}){
  const c=calculatorCopy(locale),t=fileText(locale),fmt=new Intl.NumberFormat(locale);
- const [state,setState]=useState(initialCounter),[targetText,setTargetText]=useState(String(state.target));
- useEffect(()=>{try{localStorage.setItem(COUNTER_KEY,JSON.stringify(state));}catch{}},[state]);
+ const [state,setState]=useState({count:0,target:33}),[targetText,setTargetText]=useState("33"),[restored,setRestored]=useState(false);
+ useEffect(()=>{const saved=initialCounter();setState(saved);setTargetText(String(saved.target));setRestored(true);},[]);
+ useEffect(()=>{if(restored)try{localStorage.setItem(COUNTER_KEY,JSON.stringify(state));}catch{}},[state,restored]);
  const setTarget=(target:number)=>{setTargetText(String(target));setState(s=>({...s,target}));};
  const valid=Number.isInteger(Number(targetText))&&Number(targetText)>0&&Number(targetText)<=COUNT_MAX;
  return <section className={panel+" text-center"}>

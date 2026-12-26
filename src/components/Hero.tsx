@@ -55,7 +55,7 @@ function TestPanel() {
   const error = useTest((s) => s.error);
   const serverName = useTest((s) => s.serverName);
   const running = isRunning(phase);
-  const [use3d, setUse3d] = useState(true);
+  const [use3d, setUse3d] = useState(false);
   const [failed, setFailed] = useState(false);
 
   return (

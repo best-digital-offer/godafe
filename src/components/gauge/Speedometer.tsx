@@ -1,5 +1,4 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
 import { useTest } from "@/engine/store";
 import { formatNumber, useLocale, useT } from "@/i18n";
 import { speedToFraction } from "@/lib/quality";
@@ -24,22 +23,11 @@ class Guard extends Component<{ onFail: () => void; children: ReactNode }, { fai
 export function Speedometer({ use3d, onFail }: { use3d: boolean; onFail: () => void }) {
   const t = useT();
   const locale = useLocale();
-  const reducedMotion = useReducedMotion() ?? false;
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => { if (!use3d) return; const query=window.matchMedia("(prefers-reduced-motion: reduce)"); const sync=()=>setReducedMotion(query.matches); sync(); query.addEventListener("change",sync); return ()=>query.removeEventListener("change",sync); }, [use3d]);
   const phase = useTest((s) => s.phase);
   const live = useTest((s) => s.live);
-  const [idle, setIdle] = useState(false);
   const [ready, setReady] = useState(false);
-
-  // Let the page paint and become usable before building the 3D scene.
-  useEffect(() => {
-    const begin = () => void document.fonts.ready.then(() => setIdle(true));
-    if ("requestIdleCallback" in window) {
-      const id = requestIdleCallback(begin, { timeout: 1500 });
-      return () => cancelIdleCallback(id);
-    }
-    const id = setTimeout(begin, 300);
-    return () => clearTimeout(id);
-  }, []);
 
   useEffect(() => {
     if (!use3d) setReady(false);
@@ -61,7 +49,7 @@ export function Speedometer({ use3d, onFail }: { use3d: boolean; onFail: () => v
       className="relative aspect-square w-full [container-type:inline-size]"
     >
       {!ready && <GaugeSvg fraction={fraction} phase={phase} />}
-      {use3d && idle && (
+      {use3d && (
         <Guard onFail={onFail}>
           <Suspense fallback={null}>
             <Gauge3D

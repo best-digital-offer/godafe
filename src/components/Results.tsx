@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import { useEffect, useState } from "react";
 import {
   Activity as ActivityIcon,
   ArrowDown,
@@ -34,26 +33,9 @@ const METRICS = [
   { id: "jitter", unit: "ms", Icon: ActivityIcon, color: "text-[#9fc3e8]", bar: "bg-[#9fc3e8]" },
 ] as const;
 
-/** Counts up to a finished measurement. */
+/** Display the actual measured value without scheduling an animation loop. */
 function AnimatedValue({ value, locale }: { value: number; locale: Locale }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    const el = ref.current!;
-    const final = formatNumber(value, locale);
-    if (reduced) {
-      el.textContent = final;
-      return;
-    }
-    const run = animate(0, value, {
-      duration: 0.9,
-      ease: [0.2, 0.8, 0.2, 1],
-      onUpdate: (v) => (el.textContent = formatNumber(v, locale)),
-      onComplete: () => (el.textContent = final),
-    });
-    return () => run.stop();
-  }, [value, locale, reduced]);
-  return <span ref={ref} />;
+  return <span>{formatNumber(value, locale)}</span>;
 }
 
 function MetricTile({ metric }: { metric: (typeof METRICS)[number] }) {

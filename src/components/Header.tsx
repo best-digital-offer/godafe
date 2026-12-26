@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "motion/react";
+import { getPathname } from "@/routeContext";
 import { ChevronDown, Globe, Menu, X } from "lucide-react";
 import { setLocale, useLocale } from "@/i18n";
 import { getNavigation, pathLanguage, hasLocalGuides } from "@/i18n/navigation";
@@ -10,7 +10,7 @@ import { Logo } from "./Logo";
 
 export function useNavigation() {
   const selected = useLocale();
-  return getNavigation(pathLanguage() ?? (window.location.pathname === "/" ? selected : "en"));
+  return getNavigation(pathLanguage() ?? (getPathname() === "/" ? selected : "en"));
 }
 export function useNavLinks() {
   const nav = useNavigation();
@@ -36,18 +36,18 @@ export function useNavLinks() {
 function LanguageSelect() {
   const nav = useNavigation();
   const savedLocale = useLocale();
-  const localizedPath = window.location.pathname.match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|download-speed-test|upload-speed-test|broadband-speed-test|mobile-internet-speed-test|network-speed-test|ip-ping-test|traceroute|port-checker|wifi-signal-strength|wifi-channel-guide|wifi-speed-guide|network-quality-test|internet-connection-test|isp-speed-test|adsl-speed-test|internet-speed-troubleshooter|dns-lookup|dns-propagation-checker|what-is-my-ip|ip-address-lookup|ipv4-checker|ipv6-checker|ip-location|my-isp|latency-test|jitter-test|packet-loss-test|wifi-troubleshooter|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|data-transfer-calculator|gb-download-time-calculator|internet-speed-requirements|streaming-speed-calculator|gaming-speed-calculator|products\/test)\/?$/);
-  const fileMatch=window.location.pathname.match(/^\/(?:[a-z]{2}\/)?file-tools(?:\/([a-z0-9-]+))?\/?$/);
+  const localizedPath = getPathname().match(/^\/(?:([a-z]{2})\/)?(internet-speed-test|wifi-speed-test|ping-test|download-speed-test|upload-speed-test|broadband-speed-test|mobile-internet-speed-test|network-speed-test|ip-ping-test|traceroute|port-checker|wifi-signal-strength|wifi-channel-guide|wifi-speed-guide|network-quality-test|internet-connection-test|isp-speed-test|adsl-speed-test|internet-speed-troubleshooter|dns-lookup|dns-propagation-checker|what-is-my-ip|ip-address-lookup|ipv4-checker|ipv6-checker|ip-location|my-isp|latency-test|jitter-test|packet-loss-test|wifi-troubleshooter|download-time-calculator|upload-time-calculator|mbps-to-mbs|bandwidth-calculator|data-transfer-calculator|gb-download-time-calculator|internet-speed-requirements|streaming-speed-calculator|gaming-speed-calculator|products\/test)\/?$/);
+  const fileMatch=getPathname().match(/^\/(?:[a-z]{2}\/)?file-tools(?:\/([a-z0-9-]+))?\/?$/);
   const toolSlug = localizedPath?.[2] === "products/test" ? "internet-speed-test" : localizedPath?.[2];
-  const selected = pathLanguage() ?? (window.location.pathname === "/" ? savedLocale : "en");
+  const selected = pathLanguage() ?? (getPathname() === "/" ? savedLocale : "en");
   const changeLocale = (value: string) => {
     if (!(value in seoLocales)) return;
     if(fileMatch){window.location.assign(filePath(fileMatch[1]??"",value));return;}
-    if (value === "en" && !toolSlug && window.location.pathname === "/") {
+    if (value === "en" && !toolSlug && getPathname() === "/") {
       setLocale("en");
       return;
     }
-    if(/\/guides(?:\/|$)/.test(window.location.pathname) && (value==="en" || hasLocalGuides(value))) {window.location.assign(value==="en"?"/guides/":`/${value}/guides/`);return;}
+    if(/\/guides(?:\/|$)/.test(getPathname()) && (value==="en" || hasLocalGuides(value))) {window.location.assign(value==="en"?"/guides/":`/${value}/guides/`);return;}
     window.location.assign(toolPath(toolSlug ?? "internet-speed-test", value));
   };
   return (
@@ -149,15 +149,10 @@ export function Header() {
           </button>
         </div>
       </div>
-      <AnimatePresence>
         {open && (
-          <m.nav
+          <nav
             id="mobile-nav"
             aria-label={nav.label}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
             className={`absolute inset-x-0 top-full overflow-hidden border-b border-line bg-ink ${localized && localized !== "en" ? "2xl:hidden" : "lg:hidden"}`}
           >
             <ul className="shell py-3">
@@ -169,9 +164,8 @@ export function Header() {
                 </li>
               ))}
             </ul>
-          </m.nav>
+          </nav>
         )}
-      </AnimatePresence>
     </header>
   );
 }
