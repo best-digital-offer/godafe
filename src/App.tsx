@@ -9,6 +9,14 @@ function NotFound() { return <><Header/><main id="main" className="shell py-20">
 export default async function loadApp() {
   const slug = location.pathname.replace(/^\/+|\/+$/g, "");
   if (slug === "products/test") { const { ToolPage } = await import("@/ToolPage"); return <ToolPage slug="internet-speed-test" canonicalPath="/products/test" />; }
+  const focusMatch=slug.match(/^(?:([a-z]{2})\/)?(download-speed-test|upload-speed-test|broadband-speed-test|mobile-internet-speed-test)$/);
+  if(focusMatch){
+    const [,locale="en",focusSlug]=focusMatch;
+    if(!(locale in seoLocales))return <NotFound/>;
+    if(focusMatch[1]==="en"){window.location.replace(`/${focusSlug}/`);return null;}
+    const {SpeedFocus}=await import("@/SpeedFocus");
+    return <SpeedFocus slug={focusSlug} locale={locale as keyof typeof seoLocales}/>;
+  }
   const lookupMatch=slug.match(/^(?:([a-z]{2})\/)?(dns-lookup|dns-propagation-checker|what-is-my-ip|ip-address-lookup|ipv4-checker|ipv6-checker|ip-location|my-isp)$/);
   if(lookupMatch){
     const [,locale="en",lookupSlug]=lookupMatch;
